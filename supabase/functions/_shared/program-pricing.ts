@@ -1,8 +1,12 @@
-// 2026년 10월 기본과정 지역별 가격·기수·수동 결제 규칙
+// 기본과정 지역별 가격·기수·수동 결제 규칙
 // program_key는 무중단 호환을 위해 july 값을 유지하고 실제 기수는 cohort_key로 분리한다.
 
 export const BASIC_COURSE_PROGRAM_KEY = 'enneagram_basic_july';
+/** @deprecated 2026년 10월 기수. 신규 접수는 2027 연 3회 기수를 사용한다. */
 export const BASIC_COURSE_OCTOBER_2026_COHORT_KEY = 'enneagram_basic_2026_10';
+export const BASIC_COURSE_SPRING_2027_COHORT_KEY = 'enneagram_basic_2027_02';
+export const BASIC_COURSE_SUMMER_2027_COHORT_KEY = 'enneagram_basic_2027_06';
+export const BASIC_COURSE_AUTUMN_2027_COHORT_KEY = 'enneagram_basic_2027_10';
 export const BASIC_COURSE_MAX_SEATS = 14;
 
 /** @deprecated 기존 Edge Function 호환용 */
@@ -78,6 +82,22 @@ export function basicCourseOctoberProductName(): string {
   return 'ER 성경적 에니어그램 기본과정 8주 (2026년 10월)';
 }
 
+export function basicCourseProductName(cohortKey?: string): string {
+  if (cohortKey === BASIC_COURSE_SPRING_2027_COHORT_KEY) {
+    return 'ER 성경적 에니어그램 기본과정 8주 (2027 Spring)';
+  }
+  if (cohortKey === BASIC_COURSE_SUMMER_2027_COHORT_KEY) {
+    return 'ER 성경적 에니어그램 기본과정 8주 (2027 여름)';
+  }
+  if (cohortKey === BASIC_COURSE_AUTUMN_2027_COHORT_KEY) {
+    return 'ER 성경적 에니어그램 기본과정 8주 (2027 가을)';
+  }
+  if (cohortKey === BASIC_COURSE_OCTOBER_2026_COHORT_KEY) {
+    return basicCourseOctoberProductName();
+  }
+  return 'ER 성경적 에니어그램 기본과정 8주';
+}
+
 /** @deprecated 기존 Edge Function 호환용 */
 export function basicCourseJulyProductName(): string {
   return basicCourseOctoberProductName();
@@ -110,6 +130,6 @@ export function basicCourseManualPaymentFromEnv(name: string): BasicCourseManual
       || Deno.env.get('BASIC_COURSE_BANK_INSTRUCTIONS')
       || BASIC_COURSE_KR_BANK_INSTRUCTIONS_DEFAULT
     ).trim(),
-    memoHint: `ER Basic October - ${safeName}`,
+    memoHint: `ER Basic Course - ${safeName}`,
   };
 }

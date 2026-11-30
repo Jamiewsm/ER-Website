@@ -199,6 +199,8 @@ async function handleApplySubmit(event, source, successPayload) {
   if (role) extraLines.push('역할·직분: ' + role);
   if (country) extraLines.push('거주 국가: ' + country);
   if (preferredTime) extraLines.push('희망 시간대: ' + preferredTime);
+  var earlyCohortKey = (formData.get('cohort_key') || '').toString().trim();
+  if (earlyCohortKey) extraLines.push('희망 기수: ' + earlyCohortKey);
   if (isFullTimeMinistry) {
     extraLines.push('전임 사역자 및 사모: 해당');
     if (ministryContext) extraLines.push('사역 정보: ' + ministryContext);
@@ -230,22 +232,42 @@ async function handleApplySubmit(event, source, successPayload) {
   var requestedProgramKey = successPayload && successPayload.focus
     ? String(successPayload.focus).trim()
     : '';
-  var isOctoberBasicCourse = requestedProgramKey === 'enneagram_basic_october'
-    || requestedProgramKey === 'basic_course_october';
+  var isBasicCourseApplication = (typeof isBasicCourseFocus === 'function' && isBasicCourseFocus(requestedProgramKey))
+    || requestedProgramKey === 'enneagram_basic_october'
+    || requestedProgramKey === 'basic_course_october'
+    || requestedProgramKey === 'enneagram_basic_july'
+    || requestedProgramKey === 'basic_course_july'
+    || requestedProgramKey === 'enneagram_basic'
+    || requestedProgramKey === 'enneagram_basic_spring'
+    || requestedProgramKey === 'enneagram_basic_summer'
+    || requestedProgramKey === 'enneagram_basic_autumn'
+    || Boolean(window.ERProgramCatalog && window.ERProgramCatalog.isBasicCourseFocusKey
+      && window.ERProgramCatalog.isBasicCourseFocusKey(requestedProgramKey));
+  var selectedCohortKey = (formData.get('cohort_key') || '').toString().trim();
+  var resolvedCohort = window.ERProgramCatalog && typeof window.ERProgramCatalog.resolveBasicCourseCohort === 'function'
+    ? window.ERProgramCatalog.resolveBasicCourseCohort(selectedCohortKey || requestedProgramKey)
+    : null;
+  if (resolvedCohort && resolvedCohort.key) selectedCohortKey = resolvedCohort.key;
   // 오래된 일반 폼의 선택지도 필수 입력 없는 기본과정 요청을 보내지 않는다.
   var basicCategory = /기본과정|basic/i.test(category);
-  if (basicCategory && !isOctoberBasicCourse) {
-    if (!setApplySubmitStatus('기본과정은 기수별 전용 안내에서 신청해 주세요. 아래 기본과정·다음 기수 안내를 확인해 주세요.', 'error')) {
+  if (basicCategory && !isBasicCourseApplication) {
+    if (!setApplySubmitStatus('기본과정은 기수별 전용 안내에서 신청해 주세요. 아래 기본과정 기수 신청을 확인해 주세요.', 'error')) {
       alert('기본과정은 기수별 전용 안내에서 신청해 주세요.');
     }
     return;
   }
-  if (isOctoberBasicCourse) {
+  if (isBasicCourseApplication) {
     var recruitmentOpen = typeof isBasicCourseRecruitmentOpen === 'function'
       ? isBasicCourseRecruitmentOpen()
       : Boolean(window.ERProgramCatalog && window.ERProgramCatalog.isBasicCourseRecruitmentOpen && window.ERProgramCatalog.isBasicCourseRecruitmentOpen());
     if (!recruitmentOpen) {
-      if (typeof renderSection === 'function') renderSection('apply', { track: 'paid', focus: 'enneagram_basic_october' });
+      if (typeof renderSection === 'function') renderSection('apply', { track: 'paid', focus: 'enneagram_basic' });
+      return;
+    }
+    if (!selectedCohortKey) {
+      if (!setApplySubmitStatus('희망 기수를 선택해 주세요.', 'error')) {
+        alert('희망 기수를 선택해 주세요.');
+      }
       return;
     }
   }
@@ -263,19 +285,19 @@ async function handleApplySubmit(event, source, successPayload) {
     }
     return;
   }
-  if (isOctoberBasicCourse && !phone) {
+  if (isBasicCourseApplication && !phone) {
     if (!setApplySubmitStatus('전화번호를 입력해 주세요. (연락 및 현금영수증 발급 용도)', 'error')) {
       alert('전화번호를 입력해 주세요.');
     }
     return;
   }
-  if (isOctoberBasicCourse && isFullTimeMinistry && !ministryContext) {
+  if (isBasicCourseApplication && isFullTimeMinistry && !ministryContext) {
     if (!setApplySubmitStatus('지역, 교회, 선교지 또는 소속 단체 등 사역 정보를 입력해 주세요.', 'error')) {
       alert('사역 정보를 입력해 주세요.');
     }
     return;
   }
-  if (isOctoberBasicCourse && isProxyApplication && (!proxyName || !proxyRelationship || !proxyContact || !payerName)) {
+  if (isBasicCourseApplication && isProxyApplication && (!proxyName || !proxyRelationship || !proxyContact || !payerName)) {
     if (!setApplySubmitStatus('대리 신청자 이름, 수강자와의 관계, 연락처, 결제자·입금자명을 모두 입력해 주세요.', 'error')) {
       alert('대리 신청 정보를 모두 입력해 주세요.');
     }
@@ -302,7 +324,7 @@ async function handleApplySubmit(event, source, successPayload) {
 
   // 기존 운영 Edge Function과의 무중단 호환을 위해 program_key는 유지하고,
   // 실제 기수는 cohort_key로 별도 전송한다.
-  var programKey = isOctoberBasicCourse ? 'enneagram_basic_july' : requestedProgramKey;
+  var programKey = isBasicCourseApplication ? 'enneagram_basic_july' : requestedProgramKey;
   var payload = {
     name: name,
     contact: contact,
@@ -312,7 +334,7 @@ async function handleApplySubmit(event, source, successPayload) {
     user_id: (window.state && window.state.user) ? window.state.user.id : null,
     turnstile_token: turnstileToken,
     program_key: programKey || undefined,
-    cohort_key: isOctoberBasicCourse ? 'enneagram_basic_2026_10' : undefined,
+    cohort_key: isBasicCourseApplication ? selectedCohortKey : undefined,
     phone: phone || undefined,
     country: country || undefined,
     preferred_time: preferredTime || undefined,

@@ -51,6 +51,31 @@
 }
 
 .bc-poster-frame {
-  background: #EEF3E6;
-  border: 1px solid rgba(101, 116, 83, 0.25);
+  /* er-greenDeep — 흰 글씨와 AA 대비를 맞춘 딥 세이지 */
+  background: #30451F;
+  border: 1px solid rgba(48, 69, 31, 0.45);
+  color: #FFFDF8;
+}
+
+.bc-poster-frame .bc-poster-eyebrow {
+  color: #F0EDE4; /* er-greenTint */
+}
+
+.bc-poster-frame .bc-poster-lead {
+  color: rgba(255, 253, 248, 0.82);
+}
+
+.bc-poster-frame .bc-poster-chip {
+  border: 1px solid rgba(255, 253, 248, 0.28);
+  background: rgba(255, 253, 248, 0.12);
+  color: #FFFDF8;
+}
+
+.bc-cohort-card {
+  background: rgba(255, 253, 248, 0.92);
+  border: 1px solid rgba(226, 216, 200, 0.9);
+}
+
+.bc-cohort-card[data-open="false"] {
+  opacity: 0.72;
 }

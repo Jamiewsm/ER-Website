@@ -66,11 +66,35 @@ function renderInstagramThankYouButtons(mode = 'both') {
 
 function isBasicCourseFocus(focus) {
     const normalizedFocus = String(focus || '').trim();
+    if (typeof window !== 'undefined' && window.ERProgramCatalog && typeof window.ERProgramCatalog.isBasicCourseFocusKey === 'function') {
+        return window.ERProgramCatalog.isBasicCourseFocusKey(normalizedFocus);
+    }
     return normalizedFocus === 'enneagram_basic_july'
         || normalizedFocus === 'basic_course_july'
         || normalizedFocus === 'enneagram_basic_october'
         || normalizedFocus === 'basic_course_october'
-        || normalizedFocus === 'enneagram_basic';
+        || normalizedFocus === 'enneagram_basic'
+        || normalizedFocus === 'enneagram_basic_spring'
+        || normalizedFocus === 'enneagram_basic_summer'
+        || normalizedFocus === 'enneagram_basic_autumn';
+}
+
+function getBasicCourseCohortsForApply() {
+    if (typeof window !== 'undefined' && window.ERProgramCatalog && typeof window.ERProgramCatalog.getBasicCourseCohorts === 'function') {
+        return window.ERProgramCatalog.getBasicCourseCohorts();
+    }
+    return [];
+}
+
+function resolveBasicCourseCohortForApply(focus) {
+    let resolved = null;
+    if (typeof window !== 'undefined' && window.ERProgramCatalog && typeof window.ERProgramCatalog.resolveBasicCourseCohort === 'function') {
+        resolved = window.ERProgramCatalog.resolveBasicCourseCohort(focus);
+    }
+    // 마감된 기수 딥링크는 열린 기수로 대체해 포스터·셀렉트·제출 기수를 일치시킨다.
+    if (resolved?.open) return resolved;
+    const open = getBasicCourseCohortsForApply().find((cohort) => cohort.open);
+    return open || resolved || null;
 }
 
 function toggleApplyDetails(checkbox, targetId) {
@@ -104,7 +128,7 @@ function isBasicCourseRecruitmentOpen() {
     if (typeof window !== 'undefined' && window.ERProgramCatalog && typeof window.ERProgramCatalog.isJulyBasicRecruitmentOpen === 'function') {
         return window.ERProgramCatalog.isJulyBasicRecruitmentOpen();
     }
-    return Date.now() <= Date.parse('2026-09-28T23:59:59-07:00');
+    return getBasicCourseCohortsForApply().some((cohort) => cohort.open);
 }
 
 /** @deprecated 호환용 — isBasicCourseRecruitmentOpen 사용 */
@@ -330,16 +354,42 @@ function renderOrganizationProgramApply(submitSource, focus) {
     `;
 }
 
-function renderBasicCourseApply(submitSource) {
+function renderBasicCourseApply(submitSource, focus) {
+    const cohorts = getBasicCourseCohortsForApply();
+    const openCohorts = cohorts.filter((cohort) => cohort.open);
+    // catalog가 로드된 뒤에만 '전부 마감' 화면을 쓴다. (미로드 시 빈 배열이면 폼을 유지)
+    if (cohorts.length > 0 && openCohorts.length === 0) {
+        return renderBasicCourseClosed();
+    }
+    const selected = resolveBasicCourseCohortForApply(focus) || openCohorts[0] || cohorts[0] || null;
+    const selectedKey = selected?.key || '';
+    const posterEyebrow = selected?.eyebrow || 'Year-round · 3 cohorts';
+    const posterLead = selected
+        ? `${selected.startShortKo} · 온라인 Zoom · 정원 8명`
+        : '봄 · 여름 · 가을 · 온라인 Zoom · 정원 8명';
+    const periodLabel = selected
+        ? `${selected.startKo} 개강 · 8주`
+        : '연 3회 · 각 8주';
+    const cohortOptions = openCohorts.length
+        ? openCohorts
+        : [
+            { key: 'enneagram_basic_2027_02', labelKo: '2027 Spring 반', startShortKo: '2월 초 개강' },
+            { key: 'enneagram_basic_2027_06', labelKo: '2027 여름반', startShortKo: '6월 개강' },
+            { key: 'enneagram_basic_2027_10', labelKo: '2027 가을반', startShortKo: '10월 개강' }
+        ];
+    const cohortSelectHtml = cohortOptions.map((cohort) => `
+                                <option value="${escapeApplyAttribute(cohort.key)}" ${cohort.key === selectedKey ? 'selected' : ''}>${escapeApplyAttribute(cohort.labelKo)} · ${escapeApplyAttribute(cohort.startShortKo)}</option>
+                            `).join('');
+
     return `
         <div class="course-apply-page min-h-screen bg-er-base px-4 pb-12 pt-6 md:px-6 md:py-10">
             <div class="mx-auto grid max-w-6xl gap-5 lg:grid-cols-[minmax(300px,0.92fr)_minmax(430px,1fr)] lg:items-start">
                 <section class="overflow-hidden rounded-lg border border-er-accentLight bg-white shadow-soft">
                     <div class="grid gap-0 md:grid-cols-[0.78fr_1fr] lg:grid-cols-1">
-                        <div class="course-apply-poster-wrap flex min-h-48 flex-col items-center justify-center bg-er-dark px-8 py-10 text-center text-white sm:min-h-60 lg:min-h-[28rem]">
-                            <span class="text-[11px] font-bold uppercase tracking-[0.28em] text-er-greenTint">October 2026</span>
+                        <div class="course-apply-poster-wrap flex min-h-48 flex-col items-center justify-center bg-er-greenDeep px-8 py-10 text-center text-white sm:min-h-60 lg:min-h-[28rem]">
+                            <span class="text-[11px] font-bold uppercase tracking-[0.28em] text-er-greenTint">${posterEyebrow}</span>
                             <p class="mt-4 font-display text-3xl font-extrabold leading-tight break-keep">성경적 에니어그램<br>기본과정 8주</p>
-                            <p class="mt-4 text-sm text-white/75 break-keep">10월 첫주 개강 · 온라인 Zoom · 정원 8명</p>
+                            <p class="mt-4 text-sm text-white/80 break-keep">${posterLead}</p>
                         </div>
                         <div class="p-5 sm:p-6">
                             <h1 class="text-[1.65rem] font-bold leading-tight text-er-dark sm:text-3xl">성경적 에니어그램 기본과정 8주</h1>
@@ -347,10 +397,10 @@ function renderBasicCourseApply(submitSource) {
                                 관계 속에서 드러나는 나를 이해하는 시간
                             </p>
                             <p class="mt-4 text-sm leading-relaxed text-gray-600 break-keep">
-                                내 안의 패턴을 이해하고, 하나님 안에서 본래의 나로 회복되는 여정을 시작합니다.
+                                내 안의 패턴을 이해하고, 하나님 안에서 본래의 나로 회복되는 여정을 시작합니다. 매년 Spring·여름·가을 세 번 개강합니다.
                             </p>
                             <div class="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-er-accentLight pt-4 text-sm text-er-dark">
-                                <p><span class="block text-[11px] text-er-muted">기간</span>2026년 10월 첫주 개강 · 8주</p>
+                                <p><span class="block text-[11px] text-er-muted">기간</span>${periodLabel}</p>
                                 <p><span class="block text-[11px] text-er-muted">방식</span>온라인 Zoom</p>
                                 <p><span class="block text-[11px] text-er-muted">구성</span>교재 + 강의 + 1:1 멘토링</p>
                                 <p><span class="block text-[11px] text-er-muted">정원</span>8명</p>
@@ -365,11 +415,19 @@ function renderBasicCourseApply(submitSource) {
                 <section class="rounded-lg border border-er-accentLight bg-white p-5 shadow-soft sm:p-7">
                     <h2 class="text-lg font-bold text-er-dark">기본과정 신청 정보</h2>
                     <p class="mb-6 mt-2 text-sm leading-relaxed text-er-primary break-keep">
-                        신청 접수와 결제 안내를 한 통의 메일로 보내드립니다. 한국은 원화, 해외는 USD 기준이며, 사역자 항목에 체크하시면 50% 할인 금액을 안내합니다. 담당자가 결제 내역과 수강 가능 여부를 확인한 뒤 등록을 확정합니다.
+                        희망 기수를 선택한 뒤 신청해 주세요. 접수와 결제 안내를 한 통의 메일로 보내드립니다. 한국은 원화, 해외는 USD 기준이며, 사역자 항목에 체크하시면 50% 할인 금액을 안내합니다.
                     </p>
 
-                    <form id="apply-form" class="space-y-5" data-submit-source="${escapeApplyAttribute(submitSource)}" data-apply-focus="enneagram_basic_october" onsubmit="handleApplyFormSubmit(event)">
+                    <form id="apply-form" class="space-y-5" data-submit-source="${escapeApplyAttribute(submitSource)}" data-apply-focus="enneagram_basic" onsubmit="handleApplyFormSubmit(event)">
                         <input type="hidden" name="category" value="성경적 에니어그램 기본과정 8주 ($330 / ₩450,000)">
+
+                        <div>
+                            <label for="apply-cohort" class="mb-2 block text-sm font-bold text-gray-700">희망 기수</label>
+                            <select id="apply-cohort" name="cohort_key" required class="w-full rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-er-accent">
+                                ${cohortSelectHtml}
+                            </select>
+                            <p class="mt-2 text-xs text-gray-500 break-keep">연 3회(2월 초 · 6월 · 10월) 개강합니다. 정원은 기수별 8명입니다.</p>
+                        </div>
 
                         <div>
                             <label for="apply-name" class="mb-2 block text-sm font-bold text-gray-700">수강자 이름</label>
@@ -558,8 +616,8 @@ function renderBasicCourseApply(submitSource) {
 }
 
 /** @deprecated 호환용 — renderBasicCourseApply 사용 */
-function renderJulyBasicCourseApply(submitSource) {
-    return renderBasicCourseApply(submitSource);
+function renderJulyBasicCourseApply(submitSource, focus) {
+    return renderBasicCourseApply(submitSource, focus);
 }
 
 function renderBasicCourseClosed() {
@@ -568,10 +626,10 @@ function renderBasicCourseClosed() {
             <div class="mx-auto max-w-xl">
                 <section class="overflow-hidden rounded-lg border border-er-accentLight bg-white p-6 shadow-soft sm:p-8 text-center">
                     <span class="inline-flex rounded-full bg-er-greenTint px-3 py-1 text-[11px] font-bold text-er-green ring-1 ring-[#dce7cd]">모집 마감</span>
-                    <h1 class="mt-4 text-[1.65rem] font-bold leading-tight text-er-dark sm:text-3xl break-keep">2026년 10월 기본과정 모집이 마감되었습니다</h1>
+                    <h1 class="mt-4 text-[1.65rem] font-bold leading-tight text-er-dark sm:text-3xl break-keep">현재 모집 중인 기본과정 기수가 없습니다</h1>
                     <p class="mt-4 text-sm leading-relaxed text-er-primary break-keep">
-                        이번 기수 신청 기간이 종료되었습니다.<br>
-                        과정 소개와 다음 기수 소식은 아래에서 확인하실 수 있습니다.
+                        기본과정은 매년 Spring·여름·가을에 열립니다.<br>
+                        과정 소개와 다음 개강 일정은 아래에서 확인하실 수 있습니다.
                     </p>
                     <div class="mt-8 grid gap-3">
                         <a href="/basic-course.html" class="w-full rounded-lg bg-er-dark py-3.5 text-sm font-bold text-white transition-colors hover:bg-gray-800">과정 안내 보기</a>
@@ -618,10 +676,19 @@ function renderApply(payload = null) {
             category: 'Enneagram for Parenting 4주 ($120)',
             message: 'Enneagram for Parenting 4주 워크샵 신청합니다.'
         },
+        enneagram_basic: {
+            track: 'paid',
+            title: '성경적 에니어그램 기본과정 8주 신청',
+            desc: '연 3회(봄·여름·가을) · 정원 8명 · 온라인 기본과정 신청을 남겨 주세요.',
+            bannerTitle: '성경적 에니어그램 기본과정 8주',
+            bannerBody: '9가지 유형의 핵심 동기와 패턴을 배우고, 관계와 회복의 관점으로 삶에 적용하는 온라인 과정입니다.',
+            category: '성경적 에니어그램 기본과정 8주 ($330 / ₩450,000)',
+            message: '성경적 에니어그램 기본과정 8주 신청합니다.'
+        },
         enneagram_basic_july: {
             track: 'paid',
             title: '성경적 에니어그램 기본과정 8주 신청',
-            desc: '10월 첫주 개강 · 정원 8명 · 온라인 기본과정 신청을 남겨 주세요.',
+            desc: '연 3회(봄·여름·가을) · 정원 8명 · 온라인 기본과정 신청을 남겨 주세요.',
             bannerTitle: '성경적 에니어그램 기본과정 8주',
             bannerBody: '9가지 유형의 핵심 동기와 패턴을 배우고, 관계와 회복의 관점으로 삶에 적용하는 온라인 과정입니다.',
             category: '성경적 에니어그램 기본과정 8주 ($330 / ₩450,000)',
@@ -630,11 +697,38 @@ function renderApply(payload = null) {
         enneagram_basic_october: {
             track: 'paid',
             title: '성경적 에니어그램 기본과정 8주 신청',
-            desc: '10월 첫주 개강 · 정원 8명 · 온라인 기본과정 신청을 남겨 주세요.',
+            desc: '연 3회(봄·여름·가을) · 정원 8명 · 온라인 기본과정 신청을 남겨 주세요.',
             bannerTitle: '성경적 에니어그램 기본과정 8주',
             bannerBody: '9가지 유형의 핵심 동기와 패턴을 배우고, 관계와 회복의 관점으로 삶에 적용하는 온라인 과정입니다.',
             category: '성경적 에니어그램 기본과정 8주 ($330 / ₩450,000)',
             message: '성경적 에니어그램 기본과정 8주 신청합니다.'
+        },
+        enneagram_basic_spring: {
+            track: 'paid',
+            title: '성경적 에니어그램 기본과정 8주 신청',
+            desc: '2027 Spring 반 · 2월 초 개강 · 정원 8명',
+            bannerTitle: '성경적 에니어그램 기본과정 8주',
+            bannerBody: '9가지 유형의 핵심 동기와 패턴을 배우고, 관계와 회복의 관점으로 삶에 적용하는 온라인 과정입니다.',
+            category: '성경적 에니어그램 기본과정 8주 ($330 / ₩450,000)',
+            message: '성경적 에니어그램 기본과정 8주 Spring 반 신청합니다.'
+        },
+        enneagram_basic_summer: {
+            track: 'paid',
+            title: '성경적 에니어그램 기본과정 8주 신청',
+            desc: '2027 여름반 · 6월 개강 · 정원 8명',
+            bannerTitle: '성경적 에니어그램 기본과정 8주',
+            bannerBody: '9가지 유형의 핵심 동기와 패턴을 배우고, 관계와 회복의 관점으로 삶에 적용하는 온라인 과정입니다.',
+            category: '성경적 에니어그램 기본과정 8주 ($330 / ₩450,000)',
+            message: '성경적 에니어그램 기본과정 8주 여름반 신청합니다.'
+        },
+        enneagram_basic_autumn: {
+            track: 'paid',
+            title: '성경적 에니어그램 기본과정 8주 신청',
+            desc: '2027 가을반 · 10월 개강 · 정원 8명',
+            bannerTitle: '성경적 에니어그램 기본과정 8주',
+            bannerBody: '9가지 유형의 핵심 동기와 패턴을 배우고, 관계와 회복의 관점으로 삶에 적용하는 온라인 과정입니다.',
+            category: '성경적 에니어그램 기본과정 8주 ($330 / ₩450,000)',
+            message: '성경적 에니어그램 기본과정 8주 가을반 신청합니다.'
         },
         couple: {
             track: 'paid',
@@ -717,7 +811,7 @@ function renderApply(payload = null) {
     }
     if (isJulyBasicCourseFocus(focus)) {
         if (!isJulyBasicRecruitmentOpen()) return renderJulyBasicCourseClosed();
-        return renderJulyBasicCourseApply(submitSource);
+        return renderJulyBasicCourseApply(submitSource, focus);
     }
     const testSummary = fromTest && state.latestTestResult
         ? `약식 테스트 결과: ${state.latestTestResult.finalLabel}, 코어 ${state.latestTestResult.coreType}번, 날개 ${state.latestTestResult.wingLabel}, 하위유형 ${state.latestTestResult.subtypeSummary}, 본능 ${state.latestTestResult.instinctSummary}`
@@ -823,7 +917,7 @@ function renderApply(payload = null) {
                                 </select>
                                 <div class="absolute right-4 top-3.5 text-gray-400 pointer-events-none"><i class="fas fa-chevron-down"></i></div>
                             </div>
-                            ${!isSupportTrack && !isMinistryTrack ? '<p class="mt-2 text-xs leading-relaxed text-er-muted">기본과정은 기수별 전용 안내에서 신청합니다. <a href="/#apply?track=paid&focus=enneagram_basic_october" class="font-bold text-er-green underline underline-offset-2">기본과정·다음 기수 안내</a></p>' : ''}
+                            ${!isSupportTrack && !isMinistryTrack ? '<p class="mt-2 text-xs leading-relaxed text-er-muted">기본과정은 기수별 전용 안내에서 신청합니다. <a href="/#apply?track=paid&focus=enneagram_basic" class="font-bold text-er-green underline underline-offset-2">기본과정 기수 신청</a></p>' : ''}
                         </div>
                         
                         <div>

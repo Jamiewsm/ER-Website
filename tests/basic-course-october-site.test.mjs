@@ -34,12 +34,16 @@ test('October public copy keeps capacity at eight without exposing internal clas
     assert.doesNotMatch(source, /A\/B|A반|B반|분반|지원 13명/);
   }
   assert.match(catalog, /정원 수로 폼을 자동 폐쇄하지 않는다/);
+  assert.match(catalog, /enneagram_basic_2027_02/);
+  assert.match(catalog, /enneagram_basic_2027_06/);
+  assert.match(catalog, /enneagram_basic_2027_10/);
 });
 
 test('October application route uses October focus and collects region-aware payment preferences', () => {
-  assert.match(landing, /focus=enneagram_basic_october/);
+  assert.match(landing, /focus=enneagram_basic(?:_spring|_summer|_autumn)?/);
   assert.doesNotMatch(landing, /focus=enneagram_basic_july/);
-  assert.match(apply, /data-apply-focus="enneagram_basic_october"/);
+  assert.match(apply, /data-apply-focus="enneagram_basic"/);
+  assert.match(apply, /name="cohort_key" required/);
   assert.match(apply, /name="payment_region" required/);
   assert.match(apply, /name="payment_preference" required/);
   assert.match(apply, /name="installment_preference"/);

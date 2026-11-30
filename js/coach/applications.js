@@ -13,9 +13,21 @@ function formatProgramApplicationStatus(status) {
   return PROGRAM_APPLICATION_STATUS_LABELS[status] || status || '-';
 }
 
-function isOctoberBasicCourseApplication(row) {
+const BASIC_COURSE_MANAGED_COHORT_KEYS = [
+  'enneagram_basic_2026_10',
+  'enneagram_basic_2027_02',
+  'enneagram_basic_2027_06',
+  'enneagram_basic_2027_10'
+];
+
+function isBasicCourseApplication(row) {
   return row?.program_key === 'enneagram_basic_july'
-    && row.cohort_key === 'enneagram_basic_2026_10';
+    && BASIC_COURSE_MANAGED_COHORT_KEYS.includes(String(row.cohort_key || ''));
+}
+
+/** @deprecated 호환용 — isBasicCourseApplication 사용 */
+function isOctoberBasicCourseApplication(row) {
+  return isBasicCourseApplication(row);
 }
 
 async function coachFunctionFetch(path, body) {
@@ -56,19 +68,30 @@ async function loadProgramApplications() {
   const listEl = document.getElementById('coach-admin-applications-list');
   if (listEl) listEl.innerHTML = renderListSkeleton(4);
 
-  let { data, error } = await supabaseClient.rpc('admin_list_program_applications_by_cohort', {
-    p_program_key: 'enneagram_basic_july',
-    p_cohort_key: 'enneagram_basic_2026_10',
-    p_limit: 100
-  });
+  // 기수별 RPC를 병렬로 모아 2026·2027 기본과정 신청을 한 목록에 표시한다.
+  const cohortResults = await Promise.all(BASIC_COURSE_MANAGED_COHORT_KEYS.map((cohortKey) =>
+    supabaseClient.rpc('admin_list_program_applications_by_cohort', {
+      p_program_key: 'enneagram_basic_july',
+      p_cohort_key: cohortKey,
+      p_limit: 100
+    })
+  ));
 
-  // Supabase migration이 site 배포보다 늦게 적용되는 동안에도 목록은 계속 열린다.
-  if (error) {
+  let data = [];
+  let error = null;
+  const cohortRpcFailed = cohortResults.some((result) => result.error);
+  if (!cohortRpcFailed) {
+    data = cohortResults.flatMap((result) => result.data || []);
+  } else {
+    // Supabase migration이 site 배포보다 늦게 적용되는 동안에도 목록은 계속 열린다.
     const legacyResult = await supabaseClient.rpc('admin_list_program_applications', {
       p_program_key: 'enneagram_basic_july',
-      p_limit: 100
+      p_limit: 200
     });
-    data = (legacyResult.data || []).filter((row) => String(row.created_at || '') >= '2026-08-27');
+    data = (legacyResult.data || []).filter((row) =>
+      BASIC_COURSE_MANAGED_COHORT_KEYS.includes(String(row.cohort_key || ''))
+      || String(row.created_at || '') >= '2026-08-27'
+    );
     error = legacyResult.error;
   }
 
@@ -79,11 +102,12 @@ async function loadProgramApplications() {
     return;
   }
 
+  data.sort((a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')));
   state.programApplications = data || [];
   if (!listEl) return;
 
   if (!state.programApplications.length) {
-    listEl.innerHTML = '<p class="text-sm text-gray-500">10월 기본과정 신청이 아직 없습니다.</p>';
+    listEl.innerHTML = '<p class="text-sm text-gray-500">기본과정 신청이 아직 없습니다.</p>';
     return;
   }
 
@@ -107,10 +131,13 @@ async function loadProgramApplications() {
       ? '<p class="text-xs text-er-primary mt-1">등록 준비 완료 · 결제 확인 대기</p>'
       : '';
 
-    const isOctoberBasic = isOctoberBasicCourseApplication(row);
-    const canSendRegistration = isOctoberBasic && (status === 'received' || status === 'contacted' || status === 'payment_pending');
+    const isBasicCourse = isBasicCourseApplication(row);
+    const canSendRegistration = isBasicCourse && (status === 'received' || status === 'contacted' || status === 'payment_pending');
     const registrationBtn = canSendRegistration
       ? `<button type="button" onclick="sendRegistrationPaymentEmail('${row.id}')" class="px-3 py-1.5 rounded-full text-[11px] font-bold border border-er-accent bg-er-accent/10 text-er-dark hover:bg-er-accentLight/40">등록 준비</button>`
+      : '';
+    const cohortLabel = row.cohort_key
+      ? `<p class="text-xs text-er-dark mt-1">기수: ${escapeHtml(String(row.cohort_key))}</p>`
       : '';
 
     return `
@@ -120,6 +147,7 @@ async function loadProgramApplications() {
             <p class="font-bold text-gray-900">${escapeHtml(row.name || '-')}</p>
             <p class="text-xs text-gray-500 mt-1 break-all">연락처: ${escapeHtml(row.contact || '-')}</p>
             <p class="text-xs text-gray-500 mt-1">유입: ${escapeHtml(row.apply_source || row.source || '-')}</p>
+            ${cohortLabel}
             <p class="text-xs text-gray-400 mt-1">접수: ${formatDateTime(row.created_at)}</p>
             ${paymentMeta}
             ${paymentPreferenceMeta}
@@ -135,7 +163,7 @@ async function loadProgramApplications() {
             ${statusOptions}
           </select>
           ${registrationBtn}
-          ${isOctoberBasic ? `<button type="button" onclick="sendProgramApplicationEmail('${row.id}', 'pre_survey')" class="px-3 py-1.5 rounded-full text-[11px] font-bold border border-er-accent/40 text-er-dark hover:bg-er-accentLight/30">강의계획안·자기관찰보고서</button>` : ''}
+          ${isBasicCourse ? `<button type="button" onclick="sendProgramApplicationEmail('${row.id}', 'pre_survey')" class="px-3 py-1.5 rounded-full text-[11px] font-bold border border-er-accent/40 text-er-dark hover:bg-er-accentLight/30">강의계획안·자기관찰보고서</button>` : ''}
           <button type="button" onclick="sendProgramApplicationEmail('${row.id}', 'graduation')" class="px-3 py-1.5 rounded-full text-[11px] font-bold border border-gray-200 text-gray-500 hover:bg-gray-50">수료 안내</button>
         </div>
       </div>
@@ -147,7 +175,7 @@ async function updateProgramApplicationStatus(applicationId, status) {
   if (!ensureCoachAccess() || !canManageCoachAdmin() || !supabaseClient) return;
 
   const application = state.programApplications?.find((row) => row.id === applicationId);
-  const sendPreSurvey = status === 'confirmed' && isOctoberBasicCourseApplication(application)
+  const sendPreSurvey = status === 'confirmed' && isBasicCourseApplication(application)
     && confirm('등록 확정으로 변경합니다.\n\n[확인] 강의계획안·자기관찰보고서 안내도 함께 발송\n[취소] 등록 확정만 저장');
 
   const { error } = await supabaseClient.rpc('admin_update_program_application_status', {

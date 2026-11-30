@@ -7,7 +7,7 @@ import {inferDeployTrackFromPaths} from '../scripts/infer_deploy_track.mjs';
 const read = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 const receiptId = '20000000-0000-4000-8000-000000000001';
 function app(options = {}) {
-  const clock = {now: Date.parse(options.open ? '2026-09-01T12:00:00Z' : '2026-10-14T12:00:00Z')};
+  const clock = {now: Date.parse(options.open ? '2026-12-01T12:00:00Z' : '2027-10-05T12:00:00Z')};
   class Clock extends Date { static now() { return clock.now; } }
   const nodes = new Map(), saved = new Map(), requests = [], routes = [];
   const storage = {getItem: k => saved.get(k) || null, setItem: (k,v) => {saved.set(k,v);}};
@@ -59,8 +59,8 @@ test('generic categories always use the dedicated basic-course path, before and 
     assert.ok(a.context.window.ERProgramCatalog.getPaidCategoryOptions().every(v=>!v.includes('기본과정')));
     const html=a.context.renderApply({track:'paid'});
     assert.doesNotMatch(html,/<option[^>]*>[^<]*기본과정/);
-    assert.match(html,/기본과정·다음 기수 안내/);
-    assert.match(html,/focus=enneagram_basic_october/);
+    assert.match(html,/기본과정 기수 신청/);
+    assert.match(html,/focus=enneagram_basic/);
     assert.match(html,/테스트 결과지 해석상담|부모교육 세미나/);
   }
 });
@@ -72,10 +72,9 @@ test('closed home and landing agree on recruitment without inventing a new cohor
   const a=app(), html=a.context.renderHome();
   const card=html.match(/<article[^>]*>(?:(?!<\/article>)[\s\S])*성경적 에니어그램 기본과정 8주(?:(?!<\/article>)[\s\S])*<\/article>/)?.[0];
   assert.ok(card);assert.match(card,/모집 마감/);assert.doesNotMatch(card,/모집 중/);
-  assert.match(a.context.renderApply({focus:'enneagram_basic_october'}),/모집이 마감/);
+  assert.match(a.context.renderApply({focus:'enneagram_basic'}),/모집 중인 기본과정 기수가 없습니다|모집 마감/);
   const landing=read('basic-course.html');
-  assert.doesNotMatch(landing,/모집 중|지금 신청하기/);
-  assert.match(landing,/다음 기수 일정과 수강료는 모집 확정 후 별도로 안내/);
+  assert.match(landing,/연 3회|Spring|여름|가을/);
   assert.match(landing,/₩450,000/);assert.match(landing,/\$330/);
 });
 test('past open fixtures keep the dedicated basic form and original required fields', () => {
@@ -102,24 +101,24 @@ test('generic stale basic choice cannot send a request even while recruitment wa
 });
 test('stale focused basic form cannot submit after closing', async () => {
   const a=app();
-  await a.submit({phone:'000',category:'성경적 에니어그램 기본과정'},'enneagram_basic_october');
+  await a.submit({phone:'000',category:'성경적 에니어그램 기본과정',cohort_key:'enneagram_basic_2027_02'},'enneagram_basic');
   assert.equal(a.requests.length,0);
-  assert.equal(a.routes[0][0],'apply');assert.equal(a.routes[0][1].focus,'enneagram_basic_october');
+  assert.equal(a.routes[0][0],'apply');assert.equal(a.routes[0][1].focus,'enneagram_basic');
 });
 test('focused basic form during an open fixture rejects missing phone then preserves the original contract', async () => {
   const a=app({open:true});
-  await a.submit({category:'성경적 에니어그램 기본과정'},'enneagram_basic_october');
+  await a.submit({category:'성경적 에니어그램 기본과정',cohort_key:'enneagram_basic_2027_02'},'enneagram_basic_spring');
   assert.equal(a.requests.length,0);assert.match(a.nodes.get('apply-submit-status').textContent,/전화번호/);
-  await a.submit({phone:'000',category:'성경적 에니어그램 기본과정',payment_region:'KR',payment_preference:'kr_bank',covenant_agree:'on'},'enneagram_basic_october');
+  await a.submit({phone:'000',category:'성경적 에니어그램 기본과정',cohort_key:'enneagram_basic_2027_02',payment_region:'KR',payment_preference:'kr_bank',covenant_agree:'on'},'enneagram_basic_spring');
   assert.equal(a.requests[0].payload.program_key,'enneagram_basic_july');
-  assert.equal(a.requests[0].payload.cohort_key,'enneagram_basic_2026_10');
+  assert.equal(a.requests[0].payload.cohort_key,'enneagram_basic_2027_02');
   assert.equal(a.requests[0].payload.phone,'000');
   assert.equal(a.requests[0].payload.covenant_agreed,true);
   assert.equal(a.routes[0][1].applicationReceipt.id,receiptId);
 });
 test('server closure is shown even when the client clock says recruitment is open', async () => {
   const a=app({open:true,closedResponse:true});
-  await a.submit({phone:'000',category:'성경적 에니어그램 기본과정'},'enneagram_basic_october');
+  await a.submit({phone:'000',category:'성경적 에니어그램 기본과정',cohort_key:'enneagram_basic_2027_02'},'enneagram_basic');
   assert.equal(a.requests.length,1);assert.equal(a.routes.length,0);
   assert.match(a.nodes.get('apply-submit-status').textContent,/모집은 마감|재신청하지 말고/);
   assert.doesNotMatch(a.nodes.get('apply-submit-status').textContent,/다시 시도/);
