@@ -87,10 +87,14 @@ function getBasicCourseCohortsForApply() {
 }
 
 function resolveBasicCourseCohortForApply(focus) {
+    let resolved = null;
     if (typeof window !== 'undefined' && window.ERProgramCatalog && typeof window.ERProgramCatalog.resolveBasicCourseCohort === 'function') {
-        return window.ERProgramCatalog.resolveBasicCourseCohort(focus);
+        resolved = window.ERProgramCatalog.resolveBasicCourseCohort(focus);
     }
-    return getBasicCourseCohortsForApply().find((cohort) => cohort.open) || null;
+    // 마감된 기수 딥링크는 열린 기수로 대체해 포스터·셀렉트·제출 기수를 일치시킨다.
+    if (resolved?.open) return resolved;
+    const open = getBasicCourseCohortsForApply().find((cohort) => cohort.open);
+    return open || resolved || null;
 }
 
 function toggleApplyDetails(checkbox, targetId) {
@@ -353,7 +357,10 @@ function renderOrganizationProgramApply(submitSource, focus) {
 function renderBasicCourseApply(submitSource, focus) {
     const cohorts = getBasicCourseCohortsForApply();
     const openCohorts = cohorts.filter((cohort) => cohort.open);
-    const selected = resolveBasicCourseCohortForApply(focus) || openCohorts[0] || cohorts[0];
+    if (!openCohorts.length) {
+        return renderBasicCourseClosed();
+    }
+    const selected = resolveBasicCourseCohortForApply(focus) || openCohorts[0];
     const selectedKey = selected?.key || '';
     const posterEyebrow = selected?.eyebrow || 'Year-round · 3 cohorts';
     const posterLead = selected
@@ -362,9 +369,7 @@ function renderBasicCourseApply(submitSource, focus) {
     const periodLabel = selected
         ? `${selected.startKo} 개강 · 8주`
         : '연 3회 · 각 8주';
-    const cohortOptions = openCohorts.length
-        ? openCohorts
-        : cohorts;
+    const cohortOptions = openCohorts;
     const cohortSelectHtml = cohortOptions.map((cohort) => `
                                 <option value="${escapeApplyAttribute(cohort.key)}" ${cohort.key === selectedKey ? 'selected' : ''}>${escapeApplyAttribute(cohort.labelKo)} · ${escapeApplyAttribute(cohort.startShortKo)}</option>
                             `).join('');
