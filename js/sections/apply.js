@@ -357,10 +357,11 @@ function renderOrganizationProgramApply(submitSource, focus) {
 function renderBasicCourseApply(submitSource, focus) {
     const cohorts = getBasicCourseCohortsForApply();
     const openCohorts = cohorts.filter((cohort) => cohort.open);
-    if (!openCohorts.length) {
+    // catalog가 로드된 뒤에만 '전부 마감' 화면을 쓴다. (미로드 시 빈 배열이면 폼을 유지)
+    if (cohorts.length > 0 && openCohorts.length === 0) {
         return renderBasicCourseClosed();
     }
-    const selected = resolveBasicCourseCohortForApply(focus) || openCohorts[0];
+    const selected = resolveBasicCourseCohortForApply(focus) || openCohorts[0] || cohorts[0] || null;
     const selectedKey = selected?.key || '';
     const posterEyebrow = selected?.eyebrow || 'Year-round · 3 cohorts';
     const posterLead = selected
@@ -369,7 +370,13 @@ function renderBasicCourseApply(submitSource, focus) {
     const periodLabel = selected
         ? `${selected.startKo} 개강 · 8주`
         : '연 3회 · 각 8주';
-    const cohortOptions = openCohorts;
+    const cohortOptions = openCohorts.length
+        ? openCohorts
+        : [
+            { key: 'enneagram_basic_2027_02', labelKo: '2027 Spring 반', startShortKo: '2월 초 개강' },
+            { key: 'enneagram_basic_2027_06', labelKo: '2027 여름반', startShortKo: '6월 개강' },
+            { key: 'enneagram_basic_2027_10', labelKo: '2027 가을반', startShortKo: '10월 개강' }
+        ];
     const cohortSelectHtml = cohortOptions.map((cohort) => `
                                 <option value="${escapeApplyAttribute(cohort.key)}" ${cohort.key === selectedKey ? 'selected' : ''}>${escapeApplyAttribute(cohort.labelKo)} · ${escapeApplyAttribute(cohort.startShortKo)}</option>
                             `).join('');
