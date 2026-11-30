@@ -23,18 +23,20 @@ function loadCatalog(nowIso) {
   return context.window.ERProgramCatalog;
 }
 
-test('result consultation remains the first recommended next step after October basic boost ends', () => {
+test('year-round basic cohorts keep result consultation first and basic course second', () => {
+  // 2027 Spring 모집이 열려 있는 시점 (가을 기수 모집 종료 이후에도 Spring 부스트 유지)
   const catalog = loadCatalog('2026-09-29T12:00:00-07:00');
   const steps = catalog.buildNextSteps(['유형(Typing) 상담', '회복 코칭 8회', 'ER 전문가 과정']);
 
   assert.equal(steps[0].programKey, 'result_consult');
   assert.equal(steps[0].program, '테스트 결과지 해석상담');
   assert.equal(steps[0].applyAction.payload.focus, 'result_consult');
-  assert.equal(steps[1].programKey, 'identity_session');
+  assert.equal(steps[1].programKey, 'basic_course');
+  assert.equal(steps[2].programKey, 'identity_session');
 });
 
-test('October basic boost keeps result consultation first and basic course second', () => {
-  const catalog = loadCatalog('2026-08-27T12:00:00-07:00');
+test('Spring recruitment window keeps result consultation first and basic course second', () => {
+  const catalog = loadCatalog('2026-11-15T12:00:00-08:00');
   const steps = catalog.buildNextSteps(['유형(Typing) 상담', '회복 코칭 8회', 'ER 전문가 과정']);
 
   assert.equal(steps[0].programKey, 'result_consult');
