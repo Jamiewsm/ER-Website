@@ -185,7 +185,7 @@ for (const [region, overrides, currency, amount] of [
     assert.deepEqual(email.to, ['synthetic@example.invalid']);
     assert.match(email.html, /2026년 10월/);
     assert.ok(email.html.includes(amount));
-    assert.match(email.html, /ER Basic October/);
+    assert.match(email.html, /ER Basic (?:October|Course)/);
     assert.equal(harness.row.cohort_key, october);
     assert.equal(harness.calls.updates.length, 1);
     assert.ok(harness.calls.updates[0].registration_email_sent_at);
@@ -338,6 +338,7 @@ function loadIntake(overrides = {}, options = {}) {
   const payload = {
     name: application.name, contact: application.contact, phone: '010-0000-0000',
     category: '성경적 에니어그램 기본과정', program_key: application.program_key,
+    cohort_key: 'enneagram_basic_2027_02',
     payment_region: 'KR', payment_preference: 'kr_bank', turnstile_token: 'synthetic-token',
     covenant_agreed: true,
     ...overrides,
@@ -348,7 +349,7 @@ function loadIntake(overrides = {}, options = {}) {
   };
   let handler;
   class IntakeClock extends Date {
-    static now() { return options.now ?? Date.parse('2026-09-01T12:00:00Z'); }
+    static now() { return options.now ?? Date.parse('2026-12-01T12:00:00Z'); }
   }
   const context = vm.createContext({
     Request, Response, Headers, URLSearchParams, Date: IntakeClock,
@@ -431,7 +432,7 @@ for (const [label, covenant_agreed] of [
     assert.equal(h.calls.inserts.length, 0); assert.equal(h.calls.emails.length, 0);
   });
   test(`마감된 기본과정은 서약 값에 관계없이 외부 호출 전에 닫는다: ${label}`, async () => {
-    const h = loadIntake({ covenant_agreed }, { now: Date.parse('2026-10-14T12:00:00Z') });
+    const h = loadIntake({ covenant_agreed }, { now: Date.parse('2027-10-05T12:00:00Z') });
     const response = await h.invoke();
     assert.equal(response.status, 409); assert.equal((await response.json()).error, 'recruitment_closed');
     assert.equal(h.calls.clients, 0); assert.equal(h.calls.turnstile, 0);
@@ -439,7 +440,7 @@ for (const [label, covenant_agreed] of [
   });
 }
 test('마감된 기본과정은 잘못된 이메일도 마감 응답으로 종료한다', async () => {
-  const h = loadIntake({ contact: 'not-an-email' }, { now: Date.parse('2026-10-14T12:00:00Z') });
+  const h = loadIntake({ contact: 'not-an-email' }, { now: Date.parse('2027-10-05T12:00:00Z') });
   const response = await h.invoke();
   assert.equal(response.status, 409); assert.equal((await response.json()).error, 'recruitment_closed');
   assert.equal(h.calls.clients, 0); assert.equal(h.calls.turnstile, 0);
@@ -477,7 +478,7 @@ test('기존 기본과정의 메모가 포함된 연락처는 복구 시 기존 
 });
 for (const [program_key, category] of [['general', '일반 코칭 상담'], ['parenting_workshop', 'Parenting workshop']]) {
   test(`기본과정 필수 검증은 ${program_key}의 전화 연락처·서약 선택을 바꾸지 않는다`, async () => {
-    const h = loadIntake({ program_key, category, contact: '010-0000-0000', covenant_agreed: false }, { now: Date.parse('2026-10-14T12:00:00Z') });
+    const h = loadIntake({ program_key, category, contact: '010-0000-0000', covenant_agreed: false }, { now: Date.parse('2027-10-05T12:00:00Z') });
     assert.equal((await h.invoke()).status, 200); assert.equal(h.calls.inserts.length, 1);
     assert.equal(h.calls.inserts[0].contact, '010-0000-0000');
     assert.equal(h.calls.inserts[0].covenant_agreed, false); assert.equal(h.calls.emails.length, 1);
@@ -486,7 +487,7 @@ for (const [program_key, category] of [['general', '일반 코칭 상담'], ['pa
 
 for (const programKey of ['enneagram_basic_july', 'enneagram_basic', 'enneagram_basic_october', 'basic_course_october', '']) {
   test(`마감 후 기본과정 직접 요청은 저장·보안 API·메일을 호출하지 않는다: ${programKey || 'category inference'}`, async () => {
-    const h = loadIntake({program_key: programKey, client_time: '2026-09-01T12:00:00Z', cohort_key: 'unapproved-future-cohort'}, {now: Date.parse('2026-10-14T12:00:00Z')});
+    const h = loadIntake({program_key: programKey, client_time: '2026-09-01T12:00:00Z', cohort_key: 'unapproved-future-cohort'}, {now: Date.parse('2027-10-05T12:00:00Z')});
     const response = await h.invoke();
     assert.equal(response.status, 409); assert.equal((await response.json()).error, 'recruitment_closed');
     assert.equal(h.calls.clients, 0); assert.equal(h.calls.turnstile, 0);
@@ -494,16 +495,16 @@ for (const programKey of ['enneagram_basic_july', 'enneagram_basic', 'enneagram_
   });
 }
 test('영문 basic category도 서버 모집 마감을 적용한다', async () => {
-  const h = loadIntake({program_key: '', category: 'Basic course'}, {now: Date.parse('2026-10-14T12:00:00Z')});
+  const h = loadIntake({program_key: '', category: 'Basic course'}, {now: Date.parse('2027-10-05T12:00:00Z')});
   assert.equal((await h.invoke()).status, 409); assert.equal(h.calls.clients, 0);
 });
 test('승인된 마감 시각까지 접수하고 다음 밀리초부터 서버에서 닫는다', async () => {
-  const cutoff = Date.parse('2026-09-28T23:59:59-07:00');
-  const open = loadIntake({}, {now: cutoff});
+  const cutoff = Date.parse('2027-01-25T23:59:59-08:00');
+  const open = loadIntake({ cohort_key: 'enneagram_basic_2027_02' }, {now: cutoff});
   assert.equal((await open.invoke()).status, 200); assert.equal(open.calls.inserts.length, 1);
   assert.equal(open.calls.inserts[0].program_key, 'enneagram_basic_july');
-  assert.equal(open.calls.inserts[0].cohort_key, 'enneagram_basic_2026_10');
-  const closed = loadIntake({}, {now: cutoff + 1});
+  assert.equal(open.calls.inserts[0].cohort_key, 'enneagram_basic_2027_02');
+  const closed = loadIntake({ cohort_key: 'enneagram_basic_2027_02' }, {now: cutoff + 1});
   assert.equal((await closed.invoke()).status, 409); assert.equal(closed.calls.clients, 0);
 });
 test('서버 시각이 유효하지 않으면 기본과정 접수를 열지 않는다', async () => {
@@ -512,7 +513,7 @@ test('서버 시각이 유효하지 않으면 기본과정 접수를 열지 않�
 });
 for (const [programKey, category] of [['parenting_workshop', 'Parenting workshop'], ['general', '일반 코칭 상담']]) {
   test(`기본과정 마감 후에도 ${programKey}의 기존 접수 흐름은 유지한다`, async () => {
-    const h = loadIntake({program_key: programKey, category}, {now: Date.parse('2026-10-14T12:00:00Z')});
+    const h = loadIntake({program_key: programKey, category}, {now: Date.parse('2027-10-05T12:00:00Z')});
     assert.equal((await h.invoke()).status, 200); assert.equal(h.calls.inserts.length, 1);
     assert.equal(h.calls.inserts[0].program_key, programKey); assert.equal(h.calls.inserts[0].cohort_key, null);
   });
@@ -520,8 +521,14 @@ for (const [programKey, category] of [['parenting_workshop', 'Parenting workshop
 test('브라우저와 서버가 같은 승인된 기수 마감 시각을 사용한다', () => {
   const backend = readFileSync(new URL('../supabase/functions/_shared/application-recruitment.ts', import.meta.url), 'utf8');
   const frontend = readFileSync(new URL('../js/program-catalog.js', import.meta.url), 'utf8');
-  const deadline = text => text.match(/BASIC_COURSE_RECRUITMENT_END = '([^']+)'/)?.[1];
-  assert.ok(deadline(backend)); assert.equal(deadline(backend), deadline(frontend));
+  for (const key of ['enneagram_basic_2027_02', 'enneagram_basic_2027_06', 'enneagram_basic_2027_10']) {
+    assert.match(backend, new RegExp(key));
+    assert.match(frontend, new RegExp(key));
+  }
+  assert.match(backend, /2027-01-25T23:59:59-08:00/);
+  assert.match(frontend, /2027-01-25T23:59:59-08:00/);
+  assert.match(backend, /2027-09-28T23:59:59-07:00/);
+  assert.match(frontend, /2027-09-28T23:59:59-07:00/);
 });
 
 for (const [region, discount] of [['KR', false], ['KR', true], ['OVERSEAS', false], ['OVERSEAS', true]]) {

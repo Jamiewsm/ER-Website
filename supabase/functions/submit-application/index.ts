@@ -8,15 +8,19 @@ import {
 } from '../_shared/email-templates.ts';
 import { extractEmailFromContact, isValidEmailAddress, sendResendEmail } from '../_shared/resend.ts';
 import {
-  BASIC_COURSE_OCTOBER_2026_COHORT_KEY,
   BASIC_COURSE_PROGRAM_KEY,
   basicCourseManualPaymentFromEnv,
   basicCourseOctoberPricing,
+  basicCourseProductName,
   growthCoursePricing,
   isGrowthCourseProgram,
 } from '../_shared/program-pricing.ts';
 import { verifyTurnstileToken } from '../_shared/turnstile.ts';
-import { isBasicCourseRecruitmentOpen } from '../_shared/application-recruitment.ts';
+import {
+  isAllowedBasicCourseCohortKey,
+  isBasicCourseCohortRecruitmentOpen,
+  isBasicCourseRecruitmentOpen,
+} from '../_shared/application-recruitment.ts';
 
 type ApplyPayload = {
   name?: string;
@@ -42,7 +46,16 @@ type ApplyPayload = {
 
 function inferProgramKey(payload: ApplyPayload): string {
   const explicit = String(payload.program_key || '').trim();
-  if (['enneagram_basic_october', 'basic_course_october', 'enneagram_basic'].includes(explicit)) {
+  if ([
+    'enneagram_basic_october',
+    'basic_course_october',
+    'enneagram_basic',
+    'enneagram_basic_spring',
+    'enneagram_basic_summer',
+    'enneagram_basic_autumn',
+    'enneagram_basic_july',
+    'basic_course_july',
+  ].includes(explicit)) {
     return BASIC_COURSE_PROGRAM_KEY;
   }
   if (explicit) return explicit;
@@ -70,8 +83,8 @@ function parseApplySource(source: string): string {
   return parts.length >= 3 ? parts[2] : parts[parts.length - 1] || '';
 }
 
-function programLabel(programKey: string, category: string): string {
-  if (programKey === BASIC_COURSE_PROGRAM_KEY) return 'ER 성경적 에니어그램 기본과정 8주 (2026년 10월)';
+function programLabel(programKey: string, category: string, cohortKey?: string | null): string {
+  if (programKey === BASIC_COURSE_PROGRAM_KEY) return basicCourseProductName(cohortKey || undefined);
   if (programKey === 'parenting_workshop') return 'Enneagram for Parenting 4주 워크샵';
   return category || 'ER 프로그램';
 }
@@ -105,9 +118,22 @@ Deno.serve(async (req) => {
 
     const programKey = inferProgramKey(payload);
     const isBasicCourse = programKey === BASIC_COURSE_PROGRAM_KEY;
+    const requestedCohortKey = String(payload.cohort_key || '').trim();
     // 서버 시각으로 판단하고 DB·보안 확인·메일 호출 전에 종료한다.
     if (isBasicCourse && !isBasicCourseRecruitmentOpen()) {
-      return new Response(JSON.stringify({ error: 'recruitment_closed', message: '2026년 10월 기본과정 모집은 마감되었습니다. 다음 기수 안내를 확인해 주세요.' }), {
+      return new Response(JSON.stringify({ error: 'recruitment_closed', message: '현재 모집 중인 기본과정 기수가 없습니다. 다음 기수 안내를 확인해 주세요.' }), {
+        status: 409,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+    if (isBasicCourse && (!requestedCohortKey || !isAllowedBasicCourseCohortKey(requestedCohortKey))) {
+      return new Response(JSON.stringify({ error: 'cohort_confirmation_required', message: '신청할 기본과정 기수(Spring·여름·가을)를 선택해 주세요.' }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+    if (isBasicCourse && !isBasicCourseCohortRecruitmentOpen(requestedCohortKey)) {
+      return new Response(JSON.stringify({ error: 'recruitment_closed', message: '선택하신 기수 모집은 마감되었습니다. 다른 기수를 선택해 주세요.' }), {
         status: 409,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
@@ -174,7 +200,7 @@ Deno.serve(async (req) => {
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
-    const cohortKey = isBasicCourse ? BASIC_COURSE_OCTOBER_2026_COHORT_KEY
+    const cohortKey = isBasicCourse ? requestedCohortKey
       : growthCourse ? String(payload.cohort_key || '').trim() || null : null;
     const paymentRegion = growthCourse ? 'KR' : normalizePaymentRegion(payload, isBasicCourse);
     const paymentCurrency = paymentRegion === 'KR' ? 'KRW' : (paymentRegion === 'OVERSEAS' ? 'USD' : null);
@@ -227,7 +253,7 @@ Deno.serve(async (req) => {
     const fromEmail = Deno.env.get('APPLICATION_FROM_EMAIL') || 'ER <enrollment@er-coaching.com>';
     const notifyEmail = Deno.env.get('APPLICATION_NOTIFY_EMAIL') || 'json@er-coaching.com';
     const replyTo = Deno.env.get('APPLICATION_REPLY_TO') || 'json@er-coaching.com';
-    const label = growthCourse?.title || programLabel(programKey, category);
+    const label = growthCourse?.title || programLabel(programKey, category, cohortKey);
     const applicantEmail = isBasicCourse ? contact : extractEmailFromContact(contact);
 
     try {

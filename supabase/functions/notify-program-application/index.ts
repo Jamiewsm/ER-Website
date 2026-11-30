@@ -13,6 +13,7 @@ import {
   basicCourseManualPaymentFromEnv,
   basicCourseOctoberPricing,
   basicCourseOctoberProductName,
+  basicCourseProductName,
   growthCoursePricing,
   isGrowthCourseProgram,
 } from '../_shared/program-pricing.ts';
@@ -102,11 +103,17 @@ Deno.serve(async (req) => {
         });
       }
 
-      // 기본과정 가격은 10월 전용이다. 접수일이나 예전 program_key로 기수를 추정하지 않는다.
-      if (isBasicCourse && app.cohort_key !== BASIC_COURSE_OCTOBER_2026_COHORT_KEY) {
+      // 기본과정은 허용된 cohort_key가 있어야 등록·결제 안내를 보낸다.
+      const allowedBasicCohorts = new Set([
+        BASIC_COURSE_OCTOBER_2026_COHORT_KEY,
+        'enneagram_basic_2027_02',
+        'enneagram_basic_2027_06',
+        'enneagram_basic_2027_10',
+      ]);
+      if (isBasicCourse && !allowedBasicCohorts.has(String(app.cohort_key || ''))) {
         return new Response(JSON.stringify({
           error: 'cohort_confirmation_required',
-          message: '신청 기수를 확인해 주세요. 2026년 10월 기수가 명시된 신청에만 이 등록·결제 안내를 보낼 수 있습니다.',
+          message: '신청 기수를 확인해 주세요. 허용된 기본과정 기수가 명시된 신청에만 이 등록·결제 안내를 보낼 수 있습니다.',
         }), {
           status: 409,
           headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -196,7 +203,8 @@ Deno.serve(async (req) => {
         }
       }
       confirmationAttemptStarted = Boolean(resendKey);
-      const label = growthCourse?.title || basicCourseOctoberProductName();
+      const label = growthCourse?.title
+        || (isBasicCourse ? basicCourseProductName(String(app.cohort_key || '')) : basicCourseOctoberProductName());
       subject = `[ER] ${label} 신청 접수 및 등록 안내`;
       html = programApplicationConfirmationHtml({
         name: app.name,

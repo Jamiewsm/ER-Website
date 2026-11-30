@@ -85,6 +85,9 @@ function renderSection(sectionId, payload = null, options = {}) {
         || activeFocus === 'enneagram_basic_october'
         || activeFocus === 'basic_course_october'
         || activeFocus === 'enneagram_basic'
+        || activeFocus === 'enneagram_basic_spring'
+        || activeFocus === 'enneagram_basic_summer'
+        || activeFocus === 'enneagram_basic_autumn'
     );
     const isFocusedApplyJourney = (
         sectionId === 'apply' || sectionId === 'thankyou'

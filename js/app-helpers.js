@@ -728,7 +728,8 @@ const APPLY_TRACKS = new Set(['paid', 'org', 'ministry', 'support']);
 const APPLY_FOCUSES = new Set([
     'parenting', 'parenting_workshop', 'parents_workshop', 'parenting_seminar',
     'enneagram_basic_july', 'basic_course_july', 'enneagram_basic_october',
-    'basic_course_october', 'enneagram_basic', 'couple', 'couple_seminar', 'teamwork_seminar', 'organization_education', 'ministry_team', 'church', 'church_debrief', 'organization_other',
+    'basic_course_october', 'enneagram_basic', 'enneagram_basic_spring', 'enneagram_basic_summer', 'enneagram_basic_autumn',
+    'couple', 'couple_seminar', 'teamwork_seminar', 'organization_education', 'ministry_team', 'church', 'church_debrief', 'organization_other',
     'identity_session', 'result_consult', 'coaching_single',
     'recovery_journey_4', 'recovery_journey_8', 'team', 'business', 'business_team'
 ]);

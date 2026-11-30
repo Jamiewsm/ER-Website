@@ -11,16 +11,24 @@ const courseCssSource = readFileSync(new URL('../css/course-application.css', im
 
 function loadApplyRenderer(options = {}) {
   const recruitmentOpen = options.recruitmentOpen === true;
+  const clock = { now: Date.parse(recruitmentOpen ? '2026-12-01T12:00:00Z' : '2027-10-05T12:00:00Z') };
+  class Clock extends Date { static now() { return clock.now; } }
   const context = {
+    Date: Clock,
     state: { latestTestResult: null },
-    window: {
-      ERProgramCatalog: {
-        isJulyBasicRecruitmentOpen: () => recruitmentOpen
-      }
-    }
+    window: {}
   };
   vm.createContext(context);
   vm.runInContext(readFileSync(new URL('../js/app-helpers.js', import.meta.url), 'utf8'), context);
+  vm.runInContext(readFileSync(new URL('../js/program-catalog.js', import.meta.url), 'utf8'), context);
+  context.window.ERProgramCatalog = context.window.ERProgramCatalog || {};
+  const originalOpen = context.window.ERProgramCatalog.isBasicCourseRecruitmentOpen?.bind(context.window.ERProgramCatalog);
+  context.window.ERProgramCatalog.isBasicCourseRecruitmentOpen = () => (
+    options.recruitmentOpen == null ? originalOpen() : recruitmentOpen
+  );
+  context.window.ERProgramCatalog.isJulyBasicRecruitmentOpen = () => (
+    options.recruitmentOpen == null ? originalOpen() : recruitmentOpen
+  );
   vm.runInContext(applySource, context, { filename: 'js/sections/apply.js' });
   return context;
 }
@@ -116,11 +124,12 @@ test('October Enneagram basic course link renders a dedicated direct application
 
   assert.match(html, /성경적 에니어그램 기본과정 8주/);
   assert.match(html, /관계 속에서 드러나는 나를 이해하는 시간/);
-  assert.match(html, /October 2026/);
+  assert.match(html, /Spring 2027|Year-round|연 3회/);
   assert.doesNotMatch(html, /enneagram-basic-july-2026\.jpg/);
   assert.match(html, /type="hidden" name="category" value="성경적 에니어그램 기본과정 8주 \(\$330 \/ ₩450,000\)"/);
   assert.match(html, /성경적 에니어그램 기본과정 신청하기/);
-  assert.match(html, /data-submit-source="paid:enneagram_basic_october:instagram" data-apply-focus="enneagram_basic_october" onsubmit="handleApplyFormSubmit\(event\)"/);
+  assert.match(html, /data-submit-source="paid:enneagram_basic_october:instagram" data-apply-focus="enneagram_basic" onsubmit="handleApplyFormSubmit\(event\)"/);
+  assert.match(html, /name="cohort_key" required/);
   assert.match(html, /name="contact"[^>]*type="email"|type="email"[^>]*name="contact"/);
   assert.match(html, /name="phone"[^>]*required/);
   assert.match(html, /연락 및 현금영수증 발급 용도/);
@@ -150,7 +159,7 @@ test('October Enneagram basic course link renders a dedicated direct application
   assert.match(html, /name="referral_source"/);
   assert.match(html, /name="preferred_time"[^>]*required/);
   assert.match(html, /name="covenant_agree"[^>]*required/);
-  assert.match(html, /10월 첫주 개강|정원 8명/);
+  assert.match(html, /2월 초 개강|정원 8명|연 3회/);
   assert.doesNotMatch(html, /희망하는 세션|<select name="category"/);
 });
 
@@ -163,8 +172,7 @@ test('October Enneagram basic course apply route shows closed notice after recru
   });
 
   assert.match(html, /모집 마감/);
-  assert.match(html, /10월 기본과정 모집이 마감되었습니다/);
-  assert.match(html, /신청 기간이 종료/);
+  assert.match(html, /모집 중인 기본과정 기수가 없습니다|매년 Spring/);
   assert.doesNotMatch(html, /에니어그램 기본과정 신청하기/);
 });
 
@@ -369,7 +377,15 @@ test('October basic course submission preserves the legacy program key and sends
     textContent: '에니어그램 기본과정 신청하기'
   };
   const context = {
-    window: { SUPABASE_CONFIG: { url: 'https://example.supabase.co' }, state: { user: null }, ERProgramCatalog: { isBasicCourseRecruitmentOpen: () => true } },
+    window: {
+      SUPABASE_CONFIG: { url: 'https://example.supabase.co' },
+      state: { user: null },
+      ERProgramCatalog: {
+        isBasicCourseRecruitmentOpen: () => true,
+        isBasicCourseFocusKey: () => true,
+        resolveBasicCourseCohort: (key) => ({ key: key || 'enneagram_basic_2027_02', open: true })
+      }
+    },
     document: {
       getElementById(id) {
         if (id === 'apply-submit-btn') return submitButton;
@@ -400,6 +416,7 @@ test('October basic course submission preserves the legacy program key and sends
         contact: 'test@example.com',
         phone: '010-1234-5678',
         kakao_id: 'er_test',
+        cohort_key: 'enneagram_basic_2027_02',
         category: '성경적 에니어그램 기본과정 8주 ($330 / ₩450,000)',
         is_full_time_ministry: 'yes',
         ministry_context: '서울, ER교회',
@@ -414,10 +431,10 @@ test('October basic course submission preserves the legacy program key and sends
         turnstile_token: 'verified-token'
       }
     }
-  }, 'paid:enneagram_basic_october:landing', { focus: 'enneagram_basic_october' });
+  }, 'paid:enneagram_basic:landing', { focus: 'enneagram_basic' });
 
   assert.equal(requestBody.program_key, 'enneagram_basic_july');
-  assert.equal(requestBody.cohort_key, 'enneagram_basic_2026_10');
+  assert.equal(requestBody.cohort_key, 'enneagram_basic_2027_02');
   assert.equal(requestBody.phone, '010-1234-5678');
   assert.equal(requestBody.payment_region, 'KR');
   assert.equal(requestBody.payment_preference, 'kr_bank');

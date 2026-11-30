@@ -112,7 +112,7 @@ function renderHome() {
         {
             badge: showBasicCourseRecruitment ? '모집 중' : '모집 마감',
             title: '성경적 에니어그램 기본과정 8주',
-            text: showBasicCourseRecruitment ? '10월 첫주 개강 · 정원 8명 · 8주 온라인 과정' : '2026년 10월 기수 모집 마감 · 다음 기수 일정은 확정 후 안내',
+            text: showBasicCourseRecruitment ? '연 3회(봄·여름·가을) · 정원 8명 · 8주 온라인 과정' : '다음 기수 일정은 확정 후 안내',
             price: '한국 ₩450,000 · 미국 $330',
             image: images.background,
             position: 'center',
@@ -255,9 +255,9 @@ function renderHome() {
                                 <div class="min-w-0">
                                     <span class="inline-flex rounded-full bg-er-greenTint px-2.5 py-1 text-[10px] font-black text-er-green ring-1 ring-[#dce7cd]">모집 중</span>
                                     <p class="mt-2 text-xl font-black leading-tight tracking-[-0.01em] text-er-ink break-keep">에니어그램 8주 기본과정 모집 중</p>
-                                    <p class="mt-1 text-xs font-bold text-[#6f6b60] break-keep">정원 8명</p>
+                                    <p class="mt-1 text-xs font-bold text-[#6f6b60] break-keep">연 3회 · Spring · 여름 · 가을 · 정원 8명</p>
                                 </div>
-                                <button onclick="renderSection('apply', { track: 'paid', focus: 'enneagram_basic_october', apply_source: 'home_hero_offer' })" class="inline-flex h-11 shrink-0 items-center justify-center rounded-xl bg-er-green px-4 text-xs font-extrabold text-white shadow-[0_10px_20px_rgba(101,116,83,0.2)] transition-all hover:bg-er-greenDark active:scale-95">신청</button>
+                                <button onclick="renderSection('apply', { track: 'paid', focus: 'enneagram_basic', apply_source: 'home_hero_offer' })" class="inline-flex h-11 shrink-0 items-center justify-center rounded-xl bg-er-green px-4 text-xs font-extrabold text-white shadow-[0_10px_20px_rgba(101,116,83,0.2)] transition-all hover:bg-er-greenDark active:scale-95">신청</button>
                             </div>
                         </div>
                         ` : `
@@ -265,8 +265,8 @@ function renderHome() {
                             <div class="flex items-start justify-between gap-3">
                                 <div class="min-w-0">
                                     <span class="inline-flex rounded-full bg-er-greenTint px-2.5 py-1 text-[10px] font-black text-er-green ring-1 ring-[#dce7cd]">안내</span>
-                                    <p class="mt-2 text-xl font-black leading-tight tracking-[-0.01em] text-er-ink break-keep">기본과정 다음 기수</p>
-                                    <p class="mt-1 text-xs font-bold text-[#6f6b60] break-keep">모집 마감 · 과정 소개는 계속 열려 있습니다</p>
+                                    <p class="mt-2 text-xl font-black leading-tight tracking-[-0.01em] text-er-ink break-keep">기본과정 연 3회 안내</p>
+                                    <p class="mt-1 text-xs font-bold text-[#6f6b60] break-keep">과정 소개는 계속 열려 있습니다</p>
                                 </div>
                                 <button onclick="window.location.href='/basic-course.html'" class="inline-flex h-11 shrink-0 items-center justify-center rounded-xl bg-er-green px-4 text-xs font-extrabold text-white shadow-[0_10px_20px_rgba(101,116,83,0.2)] transition-all hover:bg-er-greenDark active:scale-95">안내</button>
                             </div>

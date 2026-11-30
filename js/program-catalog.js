@@ -38,16 +38,107 @@
     '회복 코칭 4회': 'recovery_journey_4'
   };
 
-  /** 10월 기수 신청 기간 종료 — America/Los_Angeles. 정원 수로 폼을 자동 폐쇄하지 않는다. */
-  const BASIC_COURSE_RECRUITMENT_END = '2026-09-28T23:59:59-07:00';
+  /**
+   * 기본과정 연 3회 기수 SSOT.
+   * program_key는 Edge 호환을 위해 enneagram_basic_july를 유지하고,
+   * 실제 기수는 cohort_key로 구분한다. 정원 수로 폼을 자동 폐쇄하지 않는다.
+   */
+  const BASIC_COURSE_COHORTS = [
+    {
+      id: 'spring',
+      key: 'enneagram_basic_2027_02',
+      focus: 'enneagram_basic_spring',
+      year: 2027,
+      seasonKo: '봄',
+      seasonEn: 'Spring',
+      labelKo: '2027 Spring 반',
+      startKo: '2027년 2월 초',
+      startShortKo: '2월 초 개강',
+      eyebrow: 'Spring 2027',
+      recruitmentEnd: '2027-01-25T23:59:59-08:00'
+    },
+    {
+      id: 'summer',
+      key: 'enneagram_basic_2027_06',
+      focus: 'enneagram_basic_summer',
+      year: 2027,
+      seasonKo: '여름',
+      seasonEn: 'Summer',
+      labelKo: '2027 여름반',
+      startKo: '2027년 6월',
+      startShortKo: '6월 개강',
+      eyebrow: 'Summer 2027',
+      recruitmentEnd: '2027-05-25T23:59:59-07:00'
+    },
+    {
+      id: 'autumn',
+      key: 'enneagram_basic_2027_10',
+      focus: 'enneagram_basic_autumn',
+      year: 2027,
+      seasonKo: '가을',
+      seasonEn: 'Autumn',
+      labelKo: '2027 가을반',
+      startKo: '2027년 10월',
+      startShortKo: '10월 개강',
+      eyebrow: 'Autumn 2027',
+      recruitmentEnd: '2027-09-28T23:59:59-07:00'
+    }
+  ];
 
-  function isBasicCourseRecruitmentOpen() {
-    return Date.now() <= Date.parse(BASIC_COURSE_RECRUITMENT_END);
+  const BASIC_COURSE_FOCUS_ALIASES = {
+    enneagram_basic: true,
+    enneagram_basic_july: true,
+    basic_course_july: true,
+    enneagram_basic_october: true,
+    basic_course_october: true,
+    enneagram_basic_spring: true,
+    enneagram_basic_summer: true,
+    enneagram_basic_autumn: true
+  };
+
+  function isBasicCourseFocusKey(focus) {
+    return Boolean(BASIC_COURSE_FOCUS_ALIASES[String(focus || '').trim()]);
+  }
+
+  function isCohortRecruitmentOpen(cohort, now) {
+    const ts = now == null ? Date.now() : now;
+    return Boolean(cohort) && Number.isFinite(ts) && ts <= Date.parse(cohort.recruitmentEnd);
+  }
+
+  function getBasicCourseCohorts(now) {
+    const ts = now == null ? Date.now() : now;
+    return BASIC_COURSE_COHORTS.map((cohort) => ({
+      ...cohort,
+      open: isCohortRecruitmentOpen(cohort, ts)
+    }));
+  }
+
+  function getOpenBasicCourseCohorts(now) {
+    return getBasicCourseCohorts(now).filter((cohort) => cohort.open);
+  }
+
+  function getNextBasicCourseCohort(now) {
+    const open = getOpenBasicCourseCohorts(now);
+    return open[0] || null;
+  }
+
+  function resolveBasicCourseCohort(focusOrKey, now) {
+    const raw = String(focusOrKey || '').trim();
+    const byKey = BASIC_COURSE_COHORTS.find((cohort) => cohort.key === raw || cohort.focus === raw);
+    if (byKey) return { ...byKey, open: isCohortRecruitmentOpen(byKey, now) };
+    if (raw === 'enneagram_basic_october' || raw === 'basic_course_october') {
+      return getBasicCourseCohorts(now).find((cohort) => cohort.id === 'autumn') || getNextBasicCourseCohort(now);
+    }
+    return getNextBasicCourseCohort(now);
+  }
+
+  function isBasicCourseRecruitmentOpen(now) {
+    return getOpenBasicCourseCohorts(now).length > 0;
   }
 
   /** @deprecated 호환용 — isBasicCourseRecruitmentOpen 사용 */
-  function isJulyBasicRecruitmentOpen() {
-    return isBasicCourseRecruitmentOpen();
+  function isJulyBasicRecruitmentOpen(now) {
+    return isBasicCourseRecruitmentOpen(now);
   }
 
   function withResultConsultPrimary(programNames) {
@@ -194,9 +285,9 @@
       price: PRICING.basic_course,
       category: '성경적 에니어그램 기본과정 8주 ($330 / ₩450,000)',
       track: 'paid',
-      focus: 'enneagram_basic_october',
+      focus: 'enneagram_basic',
       featured: true,
-      outcome: '10월 첫주 개강 · 정원 8명 · 8주 온라인 + 1:1 멘토링 · 요일·시간은 참여자와 조율',
+      outcome: '연 3회(봄·여름·가을) · 정원 8명 · 8주 온라인 + 1:1 멘토링 · 요일·시간은 참여자와 조율',
       reasonPrimary: '무료 진단 결과를 체계적인 8주 학습으로 확장하기 좋은 시점입니다.',
       reasonSecondary: '9유형의 핵심 동기와 회복 관점을 깊이 배우기 좋습니다.',
       applyMessage: '성경적 에니어그램 기본과정 8주 신청합니다.'
@@ -283,6 +374,7 @@
   window.ERProgramCatalog = {
     pricing: PRICING,
     programs: PROGRAMS,
+    basicCourseCohorts: BASIC_COURSE_COHORTS,
     resolveKey,
     get,
     buildApplyPayload,
@@ -290,8 +382,13 @@
     withResultConsultPrimary,
     withBasicCourseBoost,
     withJulyBasicBoost,
+    isBasicCourseFocusKey,
     isBasicCourseRecruitmentOpen,
     isJulyBasicRecruitmentOpen,
+    getBasicCourseCohorts,
+    getOpenBasicCourseCohorts,
+    getNextBasicCourseCohort,
+    resolveBasicCourseCohort,
     getPaidCategoryOptions,
     getRecoveryPackageCopy,
     perSession

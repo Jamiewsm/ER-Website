@@ -98,7 +98,7 @@ test('home and course expose crawlable guide links and a return path to enrollme
     assert.match(read(file), /href="\/christian-enneagram\/"/);
   }
   assert.match(read('basic-course.html'), /href="\/theology\/"/);
-  assert.match(read('basic-course.html'), /href="\/#apply\?track=paid&focus=enneagram_basic_october/);
+  assert.match(read('basic-course.html'), /href="\/#apply\?track=paid&focus=enneagram_basic/);
   for (const file of pages) assert.match(read(file), /href="\/basic-course"/);
 });
 
