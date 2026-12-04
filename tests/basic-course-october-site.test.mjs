@@ -106,11 +106,14 @@ test('expert course catalogs advanced study tracks with 101 required and electiv
 test('July cohort graduation is bundled and December education update replaces October recruiting', () => {
   assert.match(notices, /\{ id: 9, tag: '축하', title: '에니어그램 기본과정 수료 — 7월반 13명'/);
   assert.match(notices, /\{ id: 10, tag: '축하', title: '과정 수료 축하 — 11명'/);
+  assert.match(notices, /\{ id: 11, tag: '예정', title: 'ER에니어그램전문가 자격 검정 — 2027년 1월'/);
+  assert.match(notices, /1월 중 2급·1급 검정 예정/);
   assert.match(decemberNotice, /tag: '진행중'/);
-  assert.match(decemberNotice, /10월 기본과정·심화 스터디·2월 개강/);
+  assert.match(decemberNotice, /기본과정·심화·자격 검정·2월 개강/);
   assert.match(decemberNotice, /현재 12월 진행 중/);
   assert.match(decemberNotice, /201 Parenting 스터디/);
   assert.match(decemberNotice, /1년 과정 코칭스쿨/);
+  assert.match(decemberNotice, /2급·1급 자격 검정 예정/);
   assert.match(decemberNotice, /focus=enneagram_basic_spring/);
   assert.doesNotMatch(notices, /10월 기수 모집/);
   assert.doesNotMatch(decemberNotice, /\$300|모집중/);
