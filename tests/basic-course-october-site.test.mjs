@@ -13,15 +13,15 @@ const home = read('js/sections/home.js');
 const training = read('js/sections/coach-training.js');
 const notices = read('js/strings.js');
 const catalog = read('js/program-catalog.js');
-const octoberNotice = notices.slice(notices.indexOf('{ id: 8'), notices.indexOf('{ id: 7'));
+const decemberNotice = notices.slice(notices.indexOf('{ id: 8'), notices.indexOf('{ id: 7'));
 
 test('October basic course publishes matching KRW and USD prices across active entry points', () => {
-  for (const source of [landing, apply, promo, home, notices, catalog]) {
+  for (const source of [landing, apply, promo, home, catalog]) {
     assert.match(source, /₩450,000/);
     assert.match(source, /\$330/);
     assert.doesNotMatch(source, /₩470,000/);
   }
-  for (const source of [landing, promo, home, octoberNotice]) {
+  for (const source of [landing, promo, home, decemberNotice]) {
     assert.doesNotMatch(source, /₩420,000|₩380,000|\$300|\$270/);
   }
   assert.doesNotMatch(apply, /에니어그램 기본과정 8주 \(\$300 \/ ₩420,000\)/);
@@ -29,10 +29,11 @@ test('October basic course publishes matching KRW and USD prices across active e
 });
 
 test('October public copy keeps capacity at eight without exposing internal class operations', () => {
-  for (const source of [landing, apply, promo, home, octoberNotice, catalog]) {
+  for (const source of [landing, apply, promo, home, catalog]) {
     assert.match(source, /정원[^<\n']*8명|정원<\/span>8명/);
     assert.doesNotMatch(source, /A\/B|A반|B반|분반|지원 13명/);
   }
+  assert.doesNotMatch(decemberNotice, /A\/B|A반|B반|분반|지원 13명/);
   assert.match(catalog, /정원 수로 폼을 자동 폐쇄하지 않는다/);
   assert.match(catalog, /enneagram_basic_2027_02/);
   assert.match(catalog, /enneagram_basic_2027_06/);
@@ -102,8 +103,15 @@ test('expert course catalogs advanced study tracks with 101 required and electiv
   assert.match(notices, /101 하위유형 스터디/);
 });
 
-test('July cohort graduation is bundled and October $300 copy is not', () => {
+test('July cohort graduation is bundled and December education update replaces October recruiting', () => {
   assert.match(notices, /\{ id: 9, tag: '축하', title: '에니어그램 기본과정 수료 — 7월반 13명'/);
-  assert.equal((notices.match(/10월 기수 모집/g) || []).length, 1);
-  assert.doesNotMatch(octoberNotice, /\$300/);
+  assert.match(notices, /\{ id: 10, tag: '축하', title: '과정 수료 축하 — 11명'/);
+  assert.match(decemberNotice, /tag: '진행중'/);
+  assert.match(decemberNotice, /10월 기본과정·심화 스터디·2월 개강/);
+  assert.match(decemberNotice, /현재 12월 진행 중/);
+  assert.match(decemberNotice, /201 Parenting 스터디/);
+  assert.match(decemberNotice, /1년 과정 코칭스쿨/);
+  assert.match(decemberNotice, /focus=enneagram_basic_spring/);
+  assert.doesNotMatch(notices, /10월 기수 모집/);
+  assert.doesNotMatch(decemberNotice, /\$300|모집중/);
 });
