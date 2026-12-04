@@ -110,12 +110,13 @@ test('July cohort graduation is bundled and December education update replaces O
   assert.match(notices, /\{ id: 11, tag: '예정', title: 'ER에니어그램전문가 자격 검정 — 2027년 1월'/);
   assert.match(notices, /1월 중 2급·1급 검정 예정/);
   assert.match(decemberNotice, /tag: '진행중'/);
-  assert.match(decemberNotice, /기본과정·심화·자격 검정·2월 개강/);
-  assert.match(decemberNotice, /현재 12월 진행 중/);
+  assert.match(decemberNotice, /10월 수료·심화·자격 검정·2월 개강/);
+  assert.match(decemberNotice, /지난주 수료 완료/);
   assert.match(decemberNotice, /201 Parenting 스터디/);
   assert.match(decemberNotice, /1년 과정 코칭스쿨/);
   assert.match(decemberNotice, /2급·1급 자격 검정 예정/);
   assert.match(decemberNotice, /focus=enneagram_basic_spring/);
   assert.doesNotMatch(notices, /10월 기수 모집/);
+  assert.doesNotMatch(decemberNotice, /현재 12월 진행 중|10월 기본과정 진행 중/);
   assert.doesNotMatch(decemberNotice, /\$300|모집중/);
 });
