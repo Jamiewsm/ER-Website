@@ -4,14 +4,14 @@ kb_id: enneagram_test_meta.work_status
 schema_version: 1
 title: "ER Enneagram Test — Work Status"
 created_at: "2026-05-06"
-last_updated: "2026-11-14"
+last_updated: "2026-12-06"
 retrieval_tags:
   - work_status
   - phase_progress
   - lock_state
   - project_complete
 current_phase: 7
-current_task: "assessment feedback API live; collect felt-agreement rows before weight changes"
+current_task: "narrative side-balance shipped; collect felt-agreement rows before weight changes"
 checkpoint_plan: []
 checkpoint: null
 paused: true
@@ -26,6 +26,12 @@ project_status: "manual_updates_after_phase_6"
 ---
 
 # Work Status — 자동화 완료 후 수동 개선 진행
+
+## 2026-12-06 내러티브 비교 좌우 균형
+
+- Anara BUILD NOW(근거량 표시, 미측정 stress, 체감 평가 UI/API)와 R-01 정규화 거부는 이미 main에 반영된 상태다.
+- 남은 코드성 위험으로 문서화된 동기 비교 A/B 위치 편향을 수정했다. 각 후보 쌍의 2문항에서 A/B 유형을 교차 배치하고 `optionOrder`에 실제 유형을 보존한다. scoring 버전 `side-balance-2026-12-06`.
+- 탈락 유형 재진입·단어/문장 비교·가중치 변경은 실험/파일럿 자료 이후. 자동화 `paused: true` 유지.
 
 ## 2026-11-14 체감 평가 API 운영 적용
 
