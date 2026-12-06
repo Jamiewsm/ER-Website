@@ -11,7 +11,7 @@ retrieval_tags:
   - lock_state
   - project_complete
 current_phase: 7
-current_task: "narrative side-balance shipped; collect felt-agreement rows before weight changes"
+current_task: "typing-session accuracy proposals shipped on PR; collect felt-agreement before weight changes"
 checkpoint_plan: []
 checkpoint: null
 paused: true
@@ -26,6 +26,13 @@ project_status: "manual_updates_after_phase_6"
 ---
 
 # Work Status — 자동화 완료 후 수동 개선 진행
+
+## 2026-12-06 타이핑 세션 정확도 제안 반영
+
+- Anara 제안 중 코드로 가능한 항목을 test 트랙에 반영했다. 상세: [typing-session-accuracy handoff](../../projects/typing-session-accuracy-20261205/handoff.md).
+- 포함: 같은 행동·다른 이유 묶음(+재진입 힌트), 본능 선행+역할 떼기, 닮은꼴 배지, 동기 카드, 약한 쌍 A/B(1-3/1-7/3-6/7-8), 타인 피드백 문항, 결과 전 블라인드 확인, 6번 단어 완화.
+- 버전: questions `typing-session-2026-12-06`, scoring `typing-lookalike-2026-12-06` (side-balance 교차 배치는 유지).
+- 가중치 변경·닮은꼴 자동 후보 편입·광범위 문항 교체는 데이터/승인 전 보류. 자동화 `paused: true` 유지.
 
 ## 2026-12-06 내러티브 비교 좌우 균형
 

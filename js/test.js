@@ -154,6 +154,168 @@ const TYPE_ELIMINATION_SKETCHES = {
   }
 };
 
+
+// 후보 확인용 핵심 동기 카드 (번호/별명 없이: 피함 / 자동반응 / 겉모습)
+const TYPE_MOTIVATION_CARDS = {
+  1: {
+    ko: { avoid: '틀리거나 기준에서 어긋난 채로 남는 것', automatic: '어긋난 점을 고치고 자신을 더 바르게 조인다', appears: '꼼꼼하고 바른 사람처럼, 혹은 강하게 바로잡으려는 사람처럼 보인다' },
+    en: { avoid: 'Being wrong, or left out of line with what feels right', automatic: 'Correct what is off and tighten yourself toward a better standard', appears: 'May look careful and upright, or intensely reforming and forceful' }
+  },
+  2: {
+    ko: { avoid: '필요하지 않은 존재가 되거나 거절당하는 것', automatic: '상대의 필요를 먼저 읽고 챙기며 관계를 붙잡는다', appears: '따뜻하게 챙기는 사람처럼, 혹은 영향력 있게 다가가는 사람처럼 보인다' },
+    en: { avoid: 'Being unwanted, unneeded, or shut out of connection', automatic: "Read others' needs first and stay close by giving care", appears: 'May look warmly caring, or ambitious and magnetic in reaching people' }
+  },
+  3: {
+    ko: { avoid: '무능해 보이거나 실패로 가치가 무너지는 것', automatic: '성과와 유능한 모습으로 빠르게 증명하며 앞으로 간다', appears: '앞서 성과를 내는 사람처럼, 혹은 묵묵히 실적으로 증명하는 사람처럼 보인다' },
+    en: { avoid: 'Looking incapable, or having worth collapse with failure', automatic: 'Prove value through results and keep moving toward effectiveness', appears: 'May look polished and driven, or quietly reliable through steady output' }
+  },
+  4: {
+    ko: { avoid: '평범해지거나 진짜 나를 못 알아주는 것', automatic: '빠진 느낌과 감정 깊이를 붙잡고 나다움을 확인한다', appears: '감수성이 예민한 사람처럼, 혹은 조용히 견디며 버티는 사람처럼 보인다' },
+    en: { avoid: 'Feeling ordinary, unseen, or cut off from a real self', automatic: 'Hold onto longing and emotional depth to confirm who you are', appears: 'May look intensely sensitive, or quietly enduring without drama' }
+  },
+  5: {
+    ko: { avoid: '에너지가 소진되거나 예고 없이 침범당하는 것', automatic: '거리를 두고 관찰하며 필요한 만큼만 내놓는다', appears: '한발 물러나 보는 사람처럼, 혹은 소수에게만 깊게 열리는 사람처럼 보인다' },
+    en: { avoid: 'Being drained, invaded, or emptied by sudden demand', automatic: 'Step back, observe, and share only what feels sustainable', appears: 'May look reserved and analytical, or intensely open with a trusted few' }
+  },
+  6: {
+    ko: { avoid: '대비 없이 위험이나 불확실에 덜미 잡히는 것', automatic: '위험을 먼저 훑고 믿을 수 있는지 확인한 뒤 움직인다', appears: '신중히 확인하는 사람처럼, 혹은 두려움을 정면으로 맞서는 사람처럼 보인다' },
+    en: { avoid: 'Being blindsided by danger, doubt, or broken trust', automatic: 'Scan for risk and verify what is reliable before moving', appears: 'May look cautious and loyal, or boldly confrontational against fear' }
+  },
+  7: {
+    ko: { avoid: '무겁고 답답한 감정과 제약에 오래 묶이는 것', automatic: '밝은 면과 다른 가능성으로 주의를 빠르게 옮긴다', appears: '밝게 전환하는 사람처럼, 혹은 이상을 위해 헌신하는 사람처럼 보인다' },
+    en: { avoid: 'Staying trapped in pain, heaviness, or closed options', automatic: 'Reframe toward the bright side and open new possibilities', appears: 'May look upbeat and restless, or idealistic and selflessly devoted' }
+  },
+  8: {
+    ko: { avoid: '약해 보이거나 함부로 통제당하는 것', automatic: '직접 나서 힘을 되찾고 경계를 분명히 세운다', appears: '직설적으로 밀어붙이는 사람처럼, 혹은 사람을 지키는 보호자로 보인다' },
+    en: { avoid: 'Being weak, controlled, or violated without recourse', automatic: 'Move in directly to reclaim strength and hold the boundary', appears: 'May look blunt and forceful, or protective and fiercely loyal to others' }
+  },
+  9: {
+    ko: { avoid: '갈등과 마찰로 편안한 연결이 깨지는 것', automatic: '긴장을 낮추고 내 입장을 뒤로 미루며 흐름에 맞춘다', appears: '갈등을 부드럽게 푸는 사람처럼, 혹은 바쁘게 어울리면서도 자신은 흐려 보인다' },
+    en: { avoid: 'Conflict and friction that break comfort and connection', automatic: 'Ease tension, postpone your agenda, and merge with the flow', appears: 'May look calm and accommodating, or busy and involved while self stays soft' }
+  }
+};
+
+// 하위유형 101 혼동표를 겉보기→숨은 코어 방향으로 뒤집은 표 (원서 대조 전 초안)
+const LOOKALIKE_BY_APPEARANCE = {
+  1: { sp: [3, 4], so: [6], sx: [8] },
+  2: { sp: [6, 1], so: [7, 8], sx: [3] },
+  3: { sp: [4], so: [6, 9, 2], sx: [6] },
+  4: { sp: [7, 1], so: [6], sx: [8, 2] },
+  5: { sp: [], so: [7], sx: [4] },
+  6: { sp: [1, 3, 7, 2, 9], so: [4, 1], sx: [8, 3] },
+  7: { sp: [6, 8], so: [5, 9, 2], sx: [3] },
+  8: { sp: [5, 7], so: [2], sx: [1, 6, 4] },
+  9: { sp: [], so: [8, 3, 7], sx: [4] }
+};
+
+const BLIND_INNER_DESCRIPTIONS = {
+  1: {
+    ko: '겉으로는 맞춰 주는 듯해도, 속에서는 기준에 못 미친 나를 가혹하게 다그치는 목소리가 먼저 올라온다.',
+    en: 'Even when I seem accommodating, an inner voice first criticizes me for falling short of a standard.'
+  },
+  2: {
+    ko: '관계가 흔들리면 내가 무엇을 더 해줘야 하는지가 먼저 떠오르고, 거절당하는 느낌이 오래 남는다.',
+    en: 'When a relationship wobbles, I first ask what more I should give, and the fear of being unwanted lingers.'
+  },
+  3: {
+    ko: '실수나 실패처럼 보이는 장면이 생기면, 내 가치 자체가 무너진 것 같은 공허함이 먼저 온다.',
+    en: 'When something looks like failure, emptiness hits as if my worth itself has collapsed.'
+  },
+  4: {
+    ko: '좋은 일이 있어도 내게 없는 무언가가 더 선명해지고, 남들은 자연스러운데 나만 어긋난 느낌이 든다.',
+    en: 'Even in good moments, what I lack becomes clearer, and I feel oddly out of place while others seem natural.'
+  },
+  5: {
+    ko: '갑자기 요구가 들어오면 몸이 먼저 움츠러들고, 혼자 정리할 공간을 되찾기 전에는 깊이 들어가기 어렵다.',
+    en: 'Sudden demands make me shrink first; I struggle to engage deeply until I recover private space.'
+  },
+  6: {
+    ko: '괜찮아 보여도 빠진 위험이나 숨은 의도가 없는지 다시 확인하고 싶고, 확신이 없으면 몸이 긴장한다.',
+    en: 'Even when things look fine, I want to re-check hidden risks or motives; uncertainty tightens my body.'
+  },
+  7: {
+    ko: '답답한 감정에 오래 머물면 숨이 막히는 듯하고, 다른 가능성이나 다음 장면으로 빨리 시선을 돌리고 싶어진다.',
+    en: 'Staying in heavy feelings feels smothering, so I quickly look toward other possibilities or the next scene.'
+  },
+  8: {
+    ko: '누군가가 나를 밀거나 통제하려 하면 바로 힘이 올라오고, 약해 보이는 상태가 가장 견디기 어렵다.',
+    en: 'When someone pushes or controls me, force rises immediately; feeling weak is hardest to bear.'
+  },
+  9: {
+    ko: '갈등이 커질 조짐이 보이면 내 의견보다 분위기부터 가라앉히고 싶고, 내 입장은 뒤로 밀리기 쉽다.',
+    en: 'At the first hint of conflict, I want to calm the atmosphere before stating my view, and my preference slips behind.'
+  }
+};
+
+const BEHAVIOR_REASON_BUNDLES = [
+  {
+    id: 'behavior_accommodate',
+    gate: { ko: '가까운 관계에서 상대 의견에 맞추거나 양보하는 일이 자주 있는가?', en: 'In close relationships, do you often accommodate or yield to others?' },
+    reason: {
+      ko: '그렇게 맞출 때, 더 가까운 이유는?',
+      en: 'When you accommodate, which reason is closer?',
+      options: [
+        { type: 2, ko: '필요한 사람으로 남고 싶어서', en: 'I want to remain needed' },
+        { type: 3, ko: '좋은 평가를 지키고 싶어서', en: 'I want to keep a good impression' },
+        { type: 6, ko: '적을 만들면 위험해질까 봐', en: 'Making an enemy feels unsafe' },
+        { type: 9, ko: '불편한 긴장이 싫어서', en: 'I dislike uncomfortable tension' },
+        { type: 1, ko: '문제를 일으키면 안 된다는 내 기준 때문에', en: 'My standard says I should not create problems' }
+      ]
+    }
+  },
+  {
+    id: 'behavior_double_check',
+    gate: { ko: '일을 마친 뒤에도 빠진 것이 없는지 다시 확인하는 편이가?', en: 'After finishing something, do you often double-check for what you might have missed?' },
+    reason: {
+      ko: '다시 확인할 때, 더 가까운 이유는?',
+      en: 'When you double-check, which reason is closer?',
+      options: [
+        { type: 1, ko: '내 기준에 못 미친 부분이 눈에 남아서', en: 'Parts that fall short of my standard stay visible' },
+        { type: 3, ko: '결과가 좋아 보여야 마음이 놓여서', en: 'I settle only when the result looks competent' },
+        { type: 6, ko: '나중에 문제가 될까 봐', en: 'I worry a problem may appear later' }
+      ]
+    }
+  },
+  {
+    id: 'behavior_speak_hard',
+    gate: { ko: '가까운 사람에게 세게 말하거나 강하게 선을 긋는 일이 있는가?', en: 'Do you sometimes speak hard or draw a firm line with people close to you?' },
+    reason: {
+      ko: '그렇게 말할 때, 더 가까운 이유는?',
+      en: 'When you speak that way, which reason is closer?',
+      options: [
+        { type: 1, ko: '그게 옳다고 느껴서', en: 'It feels like the right thing to insist on' },
+        { type: 8, ko: '내 뜻대로 가야 해서', en: 'Things need to move by my will' }
+      ]
+    }
+  },
+  {
+    id: 'behavior_hold_back',
+    gate: { ko: '자기 이야기나 속마음을 잘 꺼내지 않는 편이가?', en: 'Do you often hold back from sharing your own story or inner thoughts?' },
+    reason: {
+      ko: '잘 꺼내지 않는 이유에 더 가까운 것은?',
+      en: 'Which reason for holding back is closer?',
+      options: [
+        { type: 9, ko: '정리해 본 적이 없어서 무엇이 내 의견인지 흐릿하다', en: 'I have not sorted it out, so my own view feels unclear' },
+        { type: 6, ko: '정리는 돼 있지만 상대를 믿을 수 있는지 봐야 한다', en: 'I know my view, but I need to see if the person is trustworthy' },
+        { type: 5, ko: '말할 에너지와 공간을 지키고 싶어서', en: 'I want to protect energy and private space' }
+      ]
+    }
+  }
+];
+
+const EXTERNAL_FEEDBACK_QUESTION = {
+  id: 'narrative_external_feedback_1',
+  format: 'abc',
+  allowUnknown: true,
+  q: '가까운 사람들이 나를 두고 자주 하는 말에 더 가까운 것은?',
+  qEn: 'Which comment do people close to you make about you more often?',
+  options: [
+    { value: 'rigid', text: '융통성이 없거나 꽉 막혔다는 말을 듣는다.', textEn: 'They say I am rigid or inflexible.' },
+    { value: 'intense', text: '세거나 부담스럽다는 말을 듣는다.', textEn: 'They say I am intense or a lot to handle.' },
+    { value: 'unclear', text: '속마음을 모르겠다는 말을 듣는다.', textEn: 'They say they cannot tell what I really think.' }
+  ]
+};
+
 function testCopy(ko, en) {
   return pageLang === 'en' ? en : ko;
 }
@@ -590,9 +752,9 @@ const TEST_CONFIG = {
 
 const ASSESSMENT_VERSIONS = Object.freeze({
   assessment: 'word-narrative-v2',
-  instructions: '2026-09-28',
-  questions: 'word-narrative-2026-09-21',
-  scoring: 'side-balance-2026-12-06',
+  instructions: '2026-12-06-typing',
+  questions: 'typing-session-2026-12-06',
+  scoring: 'typing-lookalike-2026-12-06',
   report: 'evidence-2026-09-28'
 });
 
@@ -605,7 +767,7 @@ function createAssessmentMetadata() {
     });
   return { attemptId, versions: { ...ASSESSMENT_VERSIONS }, variant: 'word', revision: 0,
     initialCandidates: [], reviewedCandidates: [], questionOrder: [], optionOrder: {},
-    initialResult: null, reviewHistory: [] };
+    initialResult: null, reviewHistory: [], lookalikeHints: [], behaviorResurrected: [], blindCheck: null };
 }
 
 const testState = {
@@ -691,7 +853,7 @@ const WORD_SCREENING_BANK = [
   { type: 3, ko: '목표 지향적인|부지런한|책임감 있는|융통성 있는|효율을 중시하는|최고가 되고 싶은|인정받고 싶은|유능한|야심 있는', en: 'Goal-oriented|Diligent|Responsible|Flexible|Efficiency-minded|Wanting to be the best|Wanting recognition|Capable|Ambitious' },
   { type: 4, ko: '상상력이 풍부한|직관적인|낭만적인|자신을 가엾게 여기는|개성이 강한|생각이 깊은|속마음을 잘 드러내지 않는|아름다움에 민감한|독립적인', en: 'Imaginative|Intuitive|Romantic|Self-pitying|Individualistic|Deep-thinking|Secretive|Sensitive to beauty|Independent' },
   { type: 5, ko: '철저한|차분한|사려 깊은|예리한|학구적인|재치 있는|분석적인|인색한|호기심이 많은', en: 'Thorough|Calm|Thoughtful|Perceptive|Studious|Witty|Analytical|Stingy|Curious' },
-  { type: 6, ko: '준비성 있는|예의 바른|협조적인|순종적인|전통을 따르는|충성심이 강한|의존적인|걱정이 많은|의심이 많은', en: 'Prepared|Polite|Cooperative|Obedient|Traditional|Loyal|Dependent|Worried|Suspicious' },
+  { type: 6, ko: '준비성 있는|예의 바른|협조적인|신중한|전통을 따르는|충성심이 강한|확인을 잘하는|대비하는|의문을 제기하는', en: 'Prepared|Polite|Cooperative|Careful|Traditional|Loyal|Double-checking|Prepared for risk|Questioning' },
   { type: 7, ko: '외향적인|낙관적인|충동적인|현실을 피하려는|거리낌 없는|산만한|개방적인|쾌활한|다재다능한', en: 'Outgoing|Optimistic|Impulsive|Escapist|Uninhibited|Distractible|Open-minded|Cheerful|Versatile' },
   { type: 8, ko: '자신감 있는|주도적인|용감한|도전적인|지배하려는|끈질긴|단호한|현실적인|방어적인', en: 'Confident|A natural leader|Brave|Challenging|Dominant|Tenacious|Firm|Realistic|Defensive' },
   { type: 9, ko: '나서지 않는|양보하는|감정 기복이 적은|평화를 추구하는|중립적인|수용적인|참을성 있는|느긋한|편견 없는', en: 'Unassuming|Yielding|Emotionally steady|Peace-seeking|Neutral|Accepting|Patient|Easygoing|Unbiased' }
@@ -949,8 +1111,8 @@ const deep = {
 };
 
 const tb36 = [
-  {id:'tb_3_6_1',type:3,q:'압박이 커질수록, 나는 빨리 결과를 내서 내 유능함과 신뢰를 증명하려고 하는 편이다.'},
-  {id:'tb_3_6_2',type:6,q:'압박이 커질수록, 나는 위험 요소부터 확인하고 대비책을 세워서 불확실함을 줄이려고 하는 편이다.'}
+  {id:'tb_3_6_1',format:'ab',leftType:3,rightType:6,q:'압박이 커질수록, 내 반응은 어느 쪽에 더 가까운가?',qEn:'As pressure grows, which reaction is closer?',a:'빨리 결과를 내서 내 유능함과 신뢰를 증명하려고 한다.',aEn:'I quickly produce results to prove competence and reliability.',b:'위험 요소부터 확인하고 대비책을 세워서 불확실함을 줄이려고 한다.',bEn:'I check risks and prepare safeguards to reduce uncertainty.'},
+  {id:'tb_3_6_2',format:'ab',leftType:3,rightType:6,q:'둘 중 내게 더 견디기 어려운 상태는?',qEn:'Which state is harder for you to bear?',a:'성과를 못 내서 무능해 보이는 상태',aEn:'Looking incapable because results are missing',b:'확인이 덜 된 채 움직여 나중에 문제가 터지는 상태',bEn:'Moving without enough checks and facing problems later'}
 ];
 const tb56 = [
   {id:'tb_5_6_1',format:'ab',leftType:5,rightType:6,q:'요구와 변수가 한꺼번에 몰릴 때, 내 반응은 어느 쪽에 더 가까운가?',a:'일단 사람과 자극에서 한발 물러나서, 혼자 정리할 시간부터 확보해야 한다.',b:'빠진 정보나 위험 신호가 없는지 먼저 확인해야 마음이 놓인다.'},
@@ -966,8 +1128,8 @@ const tb59 = [
   {id:'tb_5_9_3',format:'ab',leftType:5,rightType:9,q:'거리를 두고 싶어질 때, 내 머릿속에 더 먼저 도는 말은 어느 쪽에 가까운가?',a:'이대로 두면 너무 많이 들어온다. 조금 떨어져 정리할 공간이 필요하다.',b:'이대로 두면 분위기가 더 무거워진다. 조용히 지나가게 두는 게 낫다.'}
 ];
 const tb31 = [
-  {id:'tb_3_1_1',type:3,q:'목표 달성이 중요할수록, 나는 결과를 내기 위해 기존 방식이나 절차를 현실에 맞게 조정할 수 있다고 느끼는 편이다.'},
-  {id:'tb_3_1_2',type:1,q:'목표 달성이 중요할수록, 나는 과정의 기준과 원칙이 지켜져야 결과도 제대로 된 것이라고 느끼는 편이다.'}
+  {id:'tb_3_1_1',format:'ab',leftType:1,rightType:3,q:'목표 달성이 중요할수록, 더 가까운 기준은?',qEn:'When reaching a goal matters more, which standard is closer?',a:'과정의 기준과 원칙이 지켜져야 결과도 제대로라고 느낀다. 남이 안 봐도 같은 수준으로 한다.',aEn:'The process must keep its standards; I keep the same level even if nobody is watching.',b:'결과를 내기 위해 기존 방식이나 절차를 현실에 맞게 조정할 수 있다고 느낀다.',bEn:'I can adapt methods or procedures to get the result that counts.'},
+  {id:'tb_3_1_2',format:'ab',leftType:1,rightType:3,q:'둘 중 내게 더 견디기 어려운 상태는?',qEn:'Which state is harder for you to bear?',a:'기준을 어기고 대충 넘어간 것 같아 양심이 걸리는 상태',aEn:'Cutting corners against a standard and feeling the guilt of it',b:'성과가 없어 유능하지 못한 사람으로 보이는 상태',bEn:'Looking ineffective because there is no visible result'}
 ];
 const tb35 = [
   {id:'tb_3_5_1',format:'ab',leftType:3,rightType:5,q:'내 능력을 보여 줘야 할 때, 더 두려운 상황은?',a:'노력한 만큼 성과를 내지 못해, 실패한 사람으로 평가받고 인정받지 못하는 것',b:'이 분야를 충분히 알지 못한다는 사실이 드러나, 맡은 일을 감당할 능력이 없다고 평가받는 것'},
@@ -1004,12 +1166,12 @@ const tb69 = [
 ];
 const tb3sx = [{id:'tb_3_sx_1',type:3,q:'내가 목표를 끝까지 밀어붙일 때 더 중요한 것은, 분명한 결과를 통해 내 가치와 유능함을 확인하는 일이다.'},{id:'tb_3_sx_2',q:'내가 한 대상에 깊이 몰입할 때 더 중요한 것은, 그 과정에서 느껴지는 강한 몰입감과 끌림 자체다.'}];
 const tb71 = [
-  {id:'tb_7_1_1',type:7,q:'상황이 막히고 답답할 때, 나는 다른 가능성이나 새로운 방향으로 전환하면서 숨통을 틔우려는 편이다.'},
-  {id:'tb_7_1_2',type:1,q:'상황이 막히고 답답할 때, 나는 무엇이 어긋났는지 바로잡아 기준을 회복해야 마음이 놓이는 편이다.'}
+  {id:'tb_7_1_1',format:'ab',leftType:1,rightType:7,q:'상황이 막히고 답답할 때, 내 반응은 어느 쪽에 더 가까운가?',qEn:'When things feel stuck and stifling, which reaction is closer?',a:'무엇이 어긋났는지 바로잡아 기준을 회복해야 마음이 놓인다.',aEn:'I settle only after correcting what is off and restoring the standard.',b:'다른 가능성이나 새로운 방향으로 전환하면서 숨통을 틔우려 한다.',bEn:'I open breathing room by switching toward another possibility.'},
+  {id:'tb_7_1_2',format:'ab',leftType:1,rightType:7,q:'둘 중 내게 더 견디기 어려운 상태는?',qEn:'Which state is harder for you to bear?',a:'틀린 채로 방치되어 기준이 무너지는 상태',aEn:'Leaving something wrong so the standard collapses',b:'선택지가 막혀 답답한 감정에 오래 묶이는 상태',bEn:'Staying trapped in a heavy feeling with no options'}
 ];
 const tb78 = [
-  {id:'tb_7_8_1',type:7,q:'내 주장을 강하게 내세울 때, 더 큰 이유는 막힌 흐름을 깨고 선택지를 넓히고 싶어서인 편이다.'},
-  {id:'tb_7_8_2',type:8,q:'내 주장을 강하게 내세울 때, 더 큰 이유는 통제당하거나 침범당한 흐름에서 주도권을 되찾고 싶어서인 편이다.'}
+  {id:'tb_7_8_1',format:'ab',leftType:7,rightType:8,q:'내 주장을 강하게 내세울 때, 더 큰 이유는?',qEn:'When you push your position hard, what is the larger reason?',a:'막힌 흐름을 깨고 선택지를 넓히고 싶어서',aEn:'To break a stuck flow and widen available options',b:'통제당하거나 침범당한 흐름에서 주도권을 되찾고 싶어서',bEn:'To reclaim initiative from a controlling or intrusive flow'},
+  {id:'tb_7_8_2',format:'ab',leftType:7,rightType:8,q:'둘 중 내게 더 견디기 어려운 상태는?',qEn:'Which state is harder for you to bear?',a:'가능성이 닫혀 답답하고 움직임이 없는 상태',aEn:'Options closed off, with no room to move',b:'내가 밀리거나 통제당하는 상태',bEn:'Being pushed aside or controlled'}
 ];
 const tb89 = [
   {id:'tb_8_9_1',format:'ab',leftType:8,rightType:9,q:'누군가 내게 이래라저래라 지시하거나 통제하려 할 때, 내 반응은 어느 쪽에 가까운가?',a:'"네가 뭔데?" 하는 마음이 들며 즉시 맞서거나 강하게 선을 긋는다.',b:'겉으로는 알았다고 하거나 침묵하지만, 속으로는 한 귀로 흘리며 내 페이스대로 간다.'},
@@ -2328,6 +2490,86 @@ function scorePhase1Item(item, raw, addScore) {
   }
 }
 
+function getRankedCandidates(resultData) {
+  return (resultData.candidateTypes || testState.candidateTypes || [])
+    .map((type) => ({ type, score: Number(resultData.final?.[type]) || 0 }))
+    .sort((a, b) => b.score - a.score || a.type - b.type);
+}
+
+function needsBlindConfirmation(resultData) {
+  if (resultData.assessmentVersion !== 'word-narrative-v2') return false;
+  if (testState.assessmentMetadata?.blindCheck) return false;
+  if (!getCoreResolution(resultData.final).coreResolved) return false;
+  const ranked = getRankedCandidates(resultData);
+  return ranked.length >= 2 && ranked[0].score > 0 && ranked[1].score > 0;
+}
+
+function renderBlindConfirmation(resultData) {
+  const ranked = getRankedCandidates(resultData);
+  const first = ranked[0].type;
+  const second = ranked[1].type;
+  const seed = String(testState.assessmentMetadata?.attemptId || '');
+  const flip = [...seed].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % 2 === 1;
+  const order = flip ? [second, first] : [first, second];
+  testState.pendingResult = resultData;
+  testState.assessmentMetadata.blindCheck = { status: 'pending', top: first, runnerUp: second, order };
+  showAssessmentStage('tiebreak');
+  const root = document.getElementById('phase3-container');
+  const cards = order.map((type, index) => {
+    const copy = pageLang === 'en' ? BLIND_INNER_DESCRIPTIONS[type].en : BLIND_INNER_DESCRIPTIONS[type].ko;
+    return `<label class="er-narrative-option">
+      <input type="radio" name="blind_inner_pick" value="${type}">
+      <span class="er-narrative-option-body">
+        <span class="er-suggest-badge">${testCopy(`이야기 ${index + 1}`, `Story ${index + 1}`)}</span>
+        <span class="er-narrative-option-text">${copy}</span>
+      </span>
+    </label>`;
+  }).join('');
+  root.innerHTML = `<fieldset class="er-candidate-clarification">
+    <legend>${testCopy('번호를 가린 채, 더 깊게 와닿는 내면 설명을 골라 주세요.', 'With numbers hidden, choose the inner description that lands more deeply.')}</legend>
+    <p class="er-candidate-review-note">${testCopy('둘 다 비슷하면 더 자주 반복되는 쪽을 고르세요. 2위 설명이 더 와닿으면 결과를 보류합니다.', 'If both feel familiar, choose the one that recurs more often. Preferring the runner-up keeps the result pending.')}</p>
+    <div class="er-candidate-options">${cards}</div>
+  </fieldset>
+  <button type="button" id="blind-confirm-submit" class="er-primary-btn" disabled>${testCopy('이 설명으로 이어가기', 'Continue with this description')}</button>`;
+  const submit = root.querySelector('#blind-confirm-submit');
+  root.querySelectorAll('input[name="blind_inner_pick"]').forEach((input) => input.addEventListener('change', () => {
+    if (submit) submit.disabled = false;
+    saveAssessmentSession();
+  }));
+  if (submit) submit.addEventListener('click', () => submitBlindConfirmation());
+  const intro = document.getElementById('phase3-intro-title');
+  if (intro) intro.textContent = testCopy('결과 전 확인', 'Before the result');
+  saveAssessmentSession();
+  requestAnimationFrame(() => scrollToTopSmart());
+}
+
+function submitBlindConfirmation() {
+  const picked = document.querySelector('input[name="blind_inner_pick"]:checked');
+  const msg = document.getElementById('validation-msg-3');
+  if (!picked || !testState.pendingResult) {
+    if (msg) { msg.textContent = testCopy('더 가까운 설명을 골라 주세요.', 'Please choose the closer description.'); msg.classList.remove('hidden'); }
+    return;
+  }
+  if (msg) msg.classList.add('hidden');
+  const result = { ...testState.pendingResult, final: { ...testState.pendingResult.final } };
+  const meta = testState.assessmentMetadata.blindCheck || {};
+  const chosen = Number(picked.value);
+  const agrees = chosen === meta.top;
+  testState.assessmentMetadata.blindCheck = { ...meta, status: agrees ? 'confirmed' : 'held', chosen };
+  if (!agrees) {
+    // Preferring the runner-up description holds the core rather than locking a possibly false lead.
+    const leader = meta.top;
+    const runner = meta.runnerUp;
+    if (leader && runner && result.final[leader] > result.final[runner]) {
+      result.final[runner] = result.final[leader];
+    }
+  }
+  testState.pendingResult = result;
+  saveAssessmentSession();
+  if (maybeShowPhase4(result)) return;
+  renderResultFromScores(result);
+}
+
 function maybeShowPhase4(resultData) {
   const resolution = getCoreResolution(resultData.final);
   if (resultData.assessmentVersion === 'word-narrative-v2') {
@@ -2698,7 +2940,9 @@ function getValidSavedAssessment(saved) {
   });
   const narrativeResponses = {};
   Object.entries(saved.narrativeResponses || {}).forEach(([id, value]) => {
-    if (/^(narrative_|post_tb_|p4_)/.test(id) && ['A', 'B', 'U', 'sp', 'so', 'sx'].includes(value)) narrativeResponses[id] = value;
+    const allowedChoice = ['A', 'B', 'U', 'sp', 'so', 'sx', 'Y', 'N', 'rigid', 'intense', 'unclear'].includes(value)
+      || (/^[1-9]$/.test(String(value)));
+    if (/^(narrative_|post_tb_|p4_|behavior_)/.test(id) && allowedChoice) narrativeResponses[id] = value;
   });
   const candidateTypes = validCandidateTypes(saved.candidateTypes);
   const currentMetadata = saved.assessmentMetadata;
@@ -2761,8 +3005,14 @@ function restoreAssessmentSession() {
   if (['narrative', 'tiebreak', 'detail'].includes(targetStage)) {
     startNarrativeStage(testState.candidateTypes);
     if (['tiebreak', 'detail'].includes(targetStage) && testState.phase2Questions.every((question) => testState.narrativeResponses[question.id])) {
+      // Detail/result restores are past the blind gate; do not re-prompt it.
+      if (targetStage === 'detail' && !testState.assessmentMetadata.blindCheck) {
+        testState.assessmentMetadata.blindCheck = { status: 'restored' };
+      }
       submitNarrativePhase();
-      if (targetStage === 'detail' && testState.stage === 'tiebreak' && testState.narrativeResponses[testState.phase3Question.id]) submitNarrativeTieBreak();
+      if (targetStage === 'detail' && testState.stage === 'tiebreak' && testState.phase3Question && testState.narrativeResponses[testState.phase3Question.id]) {
+        submitNarrativeTieBreak();
+      }
     }
   }
   return true;
@@ -2834,19 +3084,179 @@ function renderWordScreening() {
   renderQuestions('elim-container', wordScreeningQuestions, 'word');
 }
 
+function getMotivationCardCopy(type) {
+  const card = TYPE_MOTIVATION_CARDS[type] || {};
+  const lang = pageLang === 'en' ? (card.en || {}) : (card.ko || {});
+  return {
+    avoid: lang.avoid || '',
+    automatic: lang.automatic || '',
+    appears: lang.appears || ''
+  };
+}
+
+function resolveClarifyInstinct() {
+  const votes = { sp: 0, so: 0, sx: 0 };
+  buildNarrativeInstinctQuestions().forEach((question) => {
+    const answer = testState.narrativeResponses[question.id] || testState.phase1Responses[question.id];
+    if (Object.hasOwn(votes, answer)) votes[answer] += 1;
+  });
+  const ranked = Object.keys(votes).sort((a, b) => votes[b] - votes[a] || a.localeCompare(b));
+  if (votes[ranked[0]] < 2 || votes[ranked[0]] === votes[ranked[1]]) return null;
+  return ranked[0];
+}
+
+function collectLookalikeHints(suggested, instinct) {
+  if (!instinct) return [];
+  const ranked = (testState.screening?.ranked || []).slice().sort((a, b) => (b.score - a.score) || (a.type - b.type));
+  const suggestedSet = new Set(suggested || []);
+  const scored = [];
+  ranked.forEach((row) => {
+    const appearance = Number(row.type);
+    const lookalikes = (LOOKALIKE_BY_APPEARANCE[appearance] || {})[instinct] || [];
+    lookalikes.forEach((hidden) => {
+      if (suggestedSet.has(hidden)) return;
+      scored.push({ type: hidden, appearance, score: Number(row.score) || 0, overlap: lookalikes.filter((item) => suggestedSet.has(item)).length });
+    });
+  });
+  scored.sort((a, b) => (b.score - a.score) || (b.overlap - a.overlap) || (a.type - b.type));
+  const unique = [];
+  const seen = new Set();
+  scored.forEach((item) => {
+    if (seen.has(item.type) || unique.length >= 2) return;
+    seen.add(item.type);
+    unique.push(item);
+  });
+  return unique;
+}
+
+function collectBehaviorResurrectionTypes() {
+  const types = [];
+  BEHAVIOR_REASON_BUNDLES.forEach((bundle) => {
+    const gate = testState.narrativeResponses[`${bundle.id}_gate`];
+    const reason = testState.narrativeResponses[`${bundle.id}_reason`];
+    if (gate !== 'Y' || !reason) return;
+    const type = Number(reason);
+    if (type >= 1 && type <= 9) types.push(type);
+  });
+  return [...new Set(types)];
+}
+
+function renderBehaviorReasonBlock() {
+  return BEHAVIOR_REASON_BUNDLES.map((bundle) => {
+    const gateValue = testState.narrativeResponses[`${bundle.id}_gate`] || '';
+    const reasonValue = testState.narrativeResponses[`${bundle.id}_reason`] || '';
+    const gateOptions = [['Y', testCopy('자주 있다', 'Often'), 'Often'], ['N', testCopy('거의 없다', 'Rarely'), 'Rarely'], ['U', testCopy('모르겠다', 'Not sure'), 'Not sure']]
+      .map(([value, label]) => `<label class="er-word-choice"><input type="radio" name="${bundle.id}_gate" value="${value}" class="sr-only peer"${gateValue === value ? ' checked' : ''}><span>${label}</span></label>`)
+      .join('');
+    const reasonOptions = bundle.reason.options.map((option) => `
+      <label class="er-narrative-option">
+        <input type="radio" name="${bundle.id}_reason" value="${option.type}"${reasonValue === String(option.type) ? ' checked' : ''}>
+        <span class="er-narrative-option-body"><span class="er-narrative-option-text">${pageLang === 'en' ? option.en : option.ko}</span></span>
+      </label>`).join('');
+    return `<section class="er-behavior-bundle" data-behavior-id="${bundle.id}">
+      <h3 class="er-clarify-section-title">${pageLang === 'en' ? bundle.gate.en : bundle.gate.ko}</h3>
+      <div class="er-word-choices">${gateOptions}</div>
+      <div class="er-behavior-reason${gateValue === 'Y' ? '' : ' hidden'}" data-reason-for="${bundle.id}">
+        <p class="er-candidate-review-note">${pageLang === 'en' ? bundle.reason.en : bundle.reason.ko}</p>
+        <div class="er-candidate-options">${reasonOptions}</div>
+      </div>
+    </section>`;
+  }).join('');
+}
+
+function renderInstinctClarifyBlock() {
+  const questions = buildNarrativeInstinctQuestions();
+  recordAssessmentQuestionOrder(questions);
+  const note = testCopy(
+    '역할이나 책임 때문에 하게 된 일은 잠시 내려놓고, 아무도 시키지 않아도 반복되는 내 쪽 반응을 기준으로 골라 주세요.',
+    'Set aside what role or duty made you do, and choose by the reaction that still shows up when nobody is assigning it.'
+  );
+  const pages = questions.map((question, index) => {
+    const current = testState.narrativeResponses[question.id] || testState.phase1Responses[question.id] || '';
+    const options = (question.options || []).map((option) => `
+      <label class="er-narrative-option">
+        <input type="radio" name="${question.id}" value="${option.value}"${current === option.value ? ' checked' : ''}>
+        <span class="er-narrative-option-body"><span class="er-narrative-option-text">${pageLang === 'en' ? (option.textEn || option.text) : option.text}</span></span>
+      </label>`).join('');
+    const unknown = question.allowUnknown
+      ? `<label class="er-narrative-option"><input type="radio" name="${question.id}" value="U"${current === 'U' ? ' checked' : ''}><span class="er-narrative-option-body"><span class="er-narrative-option-text">${testCopy('잘 모르겠다', 'Not sure')}</span></span></label>`
+      : '';
+    return `<section class="er-instinct-clarify-item">
+      <h3 class="er-clarify-section-title">${index + 1}. ${getQuestionText(question)}</h3>
+      <div class="er-candidate-options">${options}${unknown}</div>
+    </section>`;
+  }).join('');
+  return `<section class="er-instinct-clarify"><p class="er-candidate-review-note">${note}</p>${pages}</section>`;
+}
+
 function renderCandidateClarification() {
   showAssessmentStage('clarify');
   const root = document.getElementById('phase1-container');
+  const suggested = (testState.screening?.suggestedCandidates || testState.candidateTypes || []).slice();
+  const resurrected = collectBehaviorResurrectionTypes().filter((type) => !suggested.includes(type));
+  const instinct = resolveClarifyInstinct();
+  const lookalikes = collectLookalikeHints(suggested, instinct);
+  testState.assessmentMetadata.lookalikeHints = lookalikes.map((item) => item.type);
+  testState.assessmentMetadata.behaviorResurrected = resurrected.slice();
+  const hintSet = new Set([...lookalikes.map((item) => item.type), ...resurrected]);
   const optionsHtml = [4, 8, 2, 6, 1, 7, 3, 9, 5].map((type) => {
     const checked = testState.candidateTypes.includes(type) ? 'checked' : '';
-    const body = pageLang === 'en'
-      ? `<span class="er-narrative-option-text">${TYPE_PROMPT_EN[type]}</span>`
-      : deep[type].map((question) => `<span class="er-narrative-option-text">${question.q}</span>`).join('');
+    const copy = getMotivationCardCopy(type);
+    const badge = hintSet.has(type)
+      ? `<span class="er-lookalike-badge">${testCopy('겉모습이 비슷해 자주 혼동되는 이야기입니다', 'Often confused with a similar outward pattern')}</span>`
+      : (suggested.includes(type) ? `<span class="er-suggest-badge">${testCopy('단어 제안', 'Suggested by words')}</span>` : '');
+    const body = `
+      <span class="er-narrative-option-text"><strong>${testCopy('가장 피하고 싶은 것', 'What I most try to avoid')}</strong> ${copy.avoid}</span>
+      <span class="er-narrative-option-text"><strong>${testCopy('그래서 자동으로', 'So I automatically')}</strong> ${copy.automatic}</span>
+      <span class="er-narrative-option-text"><strong>${testCopy('겉으로는', 'From the outside')}</strong> ${copy.appears}</span>
+      ${badge}`;
     return `<label class="er-narrative-option"><input type="checkbox" name="narrative-candidate" value="${type}" ${checked}><span class="er-narrative-option-body">${body}</span></label>`;
   }).join('');
-  root.innerHTML = `<fieldset class="er-candidate-clarification"><legend>${pageLang === 'en' ? 'Choose 3 or 4 recurring patterns to compare.' : '반복되는 내 모습과 가까운 이야기 3~4개를 골라 주세요.'}</legend><p class="er-candidate-review-note">${pageLang === 'en' ? 'Selected patterns are suggestions from your words or your previous review. Read all nine; a pattern outside the suggestions may fit you better. To replace a choice when four are selected, deselect one first.' : '선택 표시는 단어에서 제안된 후보 또는 내가 앞서 고른 후보입니다. 아홉 설명을 모두 읽어 주세요. 표시되지 않은 이야기가 더 가까울 수도 있습니다. 4개를 고른 뒤 바꾸려면 먼저 하나를 해제해 주세요.'}</p><div class="er-candidate-options">${optionsHtml}</div></fieldset><button type="button" class="er-question-back" onclick="reviewWordScreening()">${pageLang === 'en' ? 'Review my word responses' : '단어 응답 돌아보기'}</button>`;
+  root.innerHTML = `
+    ${renderBehaviorReasonBlock()}
+    ${renderInstinctClarifyBlock()}
+    <fieldset class="er-candidate-clarification">
+      <legend>${pageLang === 'en' ? 'Choose 3 or 4 recurring inner patterns to compare.' : '반복되는 내적 이야기 3~4개를 골라 주세요.'}</legend>
+      <p class="er-candidate-review-note">${pageLang === 'en'
+        ? 'Read all nine motivation cards. Word suggestions and lookalike notes are only hints. Deselect one before replacing a fourth choice.'
+        : '아홉 개의 동기 설명을 모두 읽어 주세요. 단어 제안과 닮은꼴 안내는 힌트일 뿐입니다. 4개를 고른 뒤 바꾸려면 먼저 하나를 해제해 주세요.'}</p>
+      <div class="er-candidate-options">${optionsHtml}</div>
+    </fieldset>
+    <button type="button" class="er-question-back" onclick="reviewWordScreening()">${pageLang === 'en' ? 'Review my word responses' : '단어 응답 돌아보기'}</button>`;
   testState.assessmentMetadata.optionOrder.candidate_review = [4, 8, 2, 6, 1, 7, 3, 9, 5];
   if (!testState.assessmentMetadata.questionOrder.includes('candidate_review')) testState.assessmentMetadata.questionOrder.push('candidate_review');
+  BEHAVIOR_REASON_BUNDLES.forEach((bundle) => {
+    if (!testState.assessmentMetadata.questionOrder.includes(`${bundle.id}_gate`)) testState.assessmentMetadata.questionOrder.push(`${bundle.id}_gate`);
+  });
+  root.querySelectorAll('input[name$="_gate"]').forEach((input) => input.addEventListener('change', () => {
+    testState.narrativeResponses[input.name] = input.value;
+    const reasonBox = root.querySelector(`[data-reason-for="${input.name.replace(/_gate$/, '')}"]`);
+    if (reasonBox) reasonBox.classList.toggle('hidden', input.value !== 'Y');
+    if (input.value !== 'Y') {
+      const reasonName = input.name.replace(/_gate$/, '_reason');
+      delete testState.narrativeResponses[reasonName];
+      root.querySelectorAll(`input[name="${reasonName}"]`).forEach((option) => { option.checked = false; });
+    }
+    saveAssessmentSession();
+    renderCandidateClarification();
+  }));
+  root.querySelectorAll('input[name$="_reason"]').forEach((input) => input.addEventListener('change', () => {
+    testState.narrativeResponses[input.name] = input.value;
+    const type = Number(input.value);
+    if (!testState.candidateTypes.includes(type) && testState.candidateTypes.length < 4) {
+      testState.candidateTypes = [...testState.candidateTypes, type];
+    }
+    saveAssessmentSession();
+    renderCandidateClarification();
+  }));
+  buildNarrativeInstinctQuestions().forEach((question) => {
+    root.querySelectorAll(`input[name="${question.id}"]`).forEach((input) => input.addEventListener('change', () => {
+      testState.narrativeResponses[question.id] = input.value;
+      testState.phase1Responses[question.id] = input.value;
+      saveAssessmentSession();
+      renderCandidateClarification();
+    }));
+  });
   root.querySelectorAll('input[name="narrative-candidate"]').forEach((input) => input.addEventListener('change', () => {
     const checked = Array.from(root.querySelectorAll('input[name="narrative-candidate"]:checked'));
     if (checked.length > 4) { input.checked = false; return; }
@@ -2909,14 +3319,50 @@ function submitWordScreening() {
 }
 
 function submitCandidateClarification() {
-  const candidates = Array.from(document.querySelectorAll('input[name="narrative-candidate"]:checked')).map((input) => Number(input.value));
   const msg = document.getElementById('validation-msg-1');
+  const missingBehavior = BEHAVIOR_REASON_BUNDLES.some((bundle) => {
+    const gate = document.querySelector(`input[name="${bundle.id}_gate"]:checked`);
+    if (!gate) return true;
+    testState.narrativeResponses[`${bundle.id}_gate`] = gate.value;
+    if (gate.value !== 'Y') {
+      delete testState.narrativeResponses[`${bundle.id}_reason`];
+      return false;
+    }
+    const reason = document.querySelector(`input[name="${bundle.id}_reason"]:checked`);
+    if (!reason) return true;
+    testState.narrativeResponses[`${bundle.id}_reason`] = reason.value;
+    return false;
+  });
+  if (missingBehavior) {
+    msg.textContent = pageLang === 'en' ? 'Please answer the shared-behavior questions first.' : '같은 행동·다른 이유 문항에 먼저 답해 주세요.';
+    msg.classList.remove('hidden');
+    return;
+  }
+  const instinctQuestions = buildNarrativeInstinctQuestions();
+  const missingInstinct = instinctQuestions.some((question) => !document.querySelector(`input[name="${question.id}"]:checked`));
+  if (missingInstinct) {
+    msg.textContent = pageLang === 'en' ? 'Please answer the instinct questions above the cards.' : '카드 위의 본능 문항에도 답해 주세요.';
+    msg.classList.remove('hidden');
+    return;
+  }
+  instinctQuestions.forEach((question) => {
+    const value = document.querySelector(`input[name="${question.id}"]:checked`).value;
+    testState.narrativeResponses[question.id] = value;
+    testState.phase1Responses[question.id] = value;
+  });
+  const candidates = Array.from(document.querySelectorAll('input[name="narrative-candidate"]:checked')).map((input) => Number(input.value));
   if (![3, 4].includes(candidates.length)) {
     msg.textContent = pageLang === 'en' ? 'Please choose 3 or 4 patterns to compare.' : '비교할 이야기 3~4개를 골라 주세요.';
     msg.classList.remove('hidden');
     return;
   }
   msg.classList.add('hidden');
+  const resurrected = collectBehaviorResurrectionTypes().filter((type) => !candidates.includes(type));
+  testState.assessmentMetadata.behaviorResurrected = resurrected;
+  testState.assessmentMetadata.lookalikeHints = collectLookalikeHints(
+    testState.screening?.suggestedCandidates || [],
+    resolveClarifyInstinct()
+  ).map((item) => item.type);
   testState.screening.candidates = candidates.slice();
   testState.screening.reviewedCandidates = candidates.slice();
   testState.assessmentMetadata.reviewedCandidates = candidates.slice();
@@ -2980,7 +3426,7 @@ function buildNarrativeQuestions(candidates) {
       });
     }
   }));
-  return [...pairs.filter((_, index) => index % 2 === 0), ...pairs.filter((_, index) => index % 2 === 1), ...buildNarrativeInstinctQuestions()];
+  return [...pairs.filter((_, index) => index % 2 === 0), ...pairs.filter((_, index) => index % 2 === 1), { ...EXTERNAL_FEEDBACK_QUESTION }];
 }
 
 function startNarrativeStage(candidates) {
@@ -3039,6 +3485,7 @@ function submitNarrativePhase() {
     return;
   }
   saveAssessmentSession();
+  if (needsBlindConfirmation(result)) { renderBlindConfirmation(result); return; }
   if (maybeShowPhase4(result)) return;
   renderResultFromScores(result);
 }
@@ -3056,6 +3503,7 @@ function submitNarrativeTieBreak() {
   }
   testState.pendingResult = result;
   saveAssessmentSession();
+  if (needsBlindConfirmation(result)) { renderBlindConfirmation(result); return; }
   if (maybeShowPhase4(result)) return;
   renderResultFromScores(result);
 }

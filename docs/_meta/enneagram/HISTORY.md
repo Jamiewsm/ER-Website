@@ -14,6 +14,7 @@ retrieval_tags:
 
 | Timestamp (UTC) | Agent | Task | Event | Tokens | Note |
 |---|---|---|---|---:|---|
+| 2026-12-06T00:54:00Z | cursor | typing-session-accuracy | complete | - | Anara 미진행 제안 반영: behavior-reason, 본능 선행/역할떼기, lookalike 배지, 동기카드, 약한쌍 A/B, 외부피드백, 블라인드 확인, 6번 단어 완화. scoring `typing-lookalike-2026-12-06`. 가중치/자동편입 보류. |
 | 2026-12-06T00:40:00Z | cursor | narrative-side-balance | complete | - | 동기 비교 A/B 좌우 교차 배치 + optionOrder 유형 보존. scoring `side-balance-2026-12-06`. Anara BUILD NOW 이후 남은 코드성 위치 편향 해소. 가중치/재진입은 데이터 후. |
 | 2026-11-14T09:58:21Z | cursor | assessment-feedback-api | complete | - | #243 머지. production에 `diagnostic_result_feedback` + `submit-assessment-feedback` v1 적용. live 스모크 origin/payload/Turnstile 거부 확인. #161/#235 test UI는 기존 live. 다음: 파일럿 체감 평가 수집. |
 | 2026-09-28T03:48:00Z | codex | premium-assessment-quality | locally_verified | - | 평소 응답 안내·9유형 후보 재검토·하위유형 충돌 보류·선택형 평가·버전/출처별 분석 구현. 검사 회귀 156개, 별도 API/격리 DB 및 기존 실험 24개 통과. 모바일/데스크톱 모의 저장 검증. test/supabase 트랙 분리, 머지·배포·실제 정확도 검증은 별도. |

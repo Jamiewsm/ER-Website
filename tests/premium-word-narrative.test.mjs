@@ -11,7 +11,7 @@ const expectedWords = [
   '목표 지향적인|부지런한|책임감 있는|융통성 있는|효율을 중시하는|최고가 되고 싶은|인정받고 싶은|유능한|야심 있는',
   '상상력이 풍부한|직관적인|낭만적인|자신을 가엾게 여기는|개성이 강한|생각이 깊은|속마음을 잘 드러내지 않는|아름다움에 민감한|독립적인',
   '철저한|차분한|사려 깊은|예리한|학구적인|재치 있는|분석적인|인색한|호기심이 많은',
-  '준비성 있는|예의 바른|협조적인|순종적인|전통을 따르는|충성심이 강한|의존적인|걱정이 많은|의심이 많은',
+  '준비성 있는|예의 바른|협조적인|신중한|전통을 따르는|충성심이 강한|확인을 잘하는|대비하는|의문을 제기하는',
   '외향적인|낙관적인|충동적인|현실을 피하려는|거리낌 없는|산만한|개방적인|쾌활한|다재다능한',
   '자신감 있는|주도적인|용감한|도전적인|지배하려는|끈질긴|단호한|현실적인|방어적인',
   '나서지 않는|양보하는|감정 기복이 적은|평화를 추구하는|중립적인|수용적인|참을성 있는|느긋한|편견 없는'
@@ -293,6 +293,15 @@ test('clear word candidates still enter the nine-pattern review and can be repla
   assert.deepEqual(evaluate('testState.screening.suggestedCandidates'), [1, 2, 3]);
   assert.deepEqual(evaluate('testState.assessmentMetadata.initialCandidates'), [1, 2, 3]);
   assert.equal((elements.get('phase1-container').innerHTML.match(/name="narrative-candidate"/g) || []).length, 9);
+  Object.assign(answers, {
+    behavior_accommodate_gate: 'N',
+    behavior_double_check_gate: 'N',
+    behavior_speak_hard_gate: 'N',
+    behavior_hold_back_gate: 'N',
+    narrative_instinct_1: 'sp',
+    narrative_instinct_2: 'sp',
+    narrative_instinct_3: 'sp'
+  });
   context.document.querySelectorAll = (selector) => selector.includes('narrative-candidate') ? [4, 7, 9].map(value => ({ value })) : [];
   vm.runInContext('submitCandidateClarification()', context);
   assert.equal(evaluate('testState.stage'), 'narrative');
@@ -313,7 +322,7 @@ test('a partial-word session keeps the first complete suggestion and creates a n
   vm.runInContext('submitWordScreening()', context);
   assert.deepEqual(evaluate('testState.assessmentMetadata.initialCandidates'), [1, 2, 3]);
   const metadata = evaluate('testState.assessmentMetadata');
-  assert.equal(metadata.versions.scoring, 'side-balance-2026-12-06');
+  assert.equal(metadata.versions.scoring, 'typing-lookalike-2026-12-06');
   assert.equal(metadata.variant, 'word');
   assert.equal(metadata.questionOrder.filter(id => id.startsWith('word_')).length, 81);
   assert.deepEqual(metadata.optionOrder.word_1_01, ['Y', 'U', 'N']);
@@ -336,4 +345,55 @@ test('both languages explain usual reactions and the question context', () => {
   assert.match(elements.get('assessment-guidance-context').textContent, /calm moments.*pressure or conflict.*situation/);
   assert.match(evaluate('TEST_UI.ko.guidanceContext'), /편안할 때.*부담이나 갈등.*상황/);
   assert.doesNotMatch(evaluate('TEST_UI.ko.phase1IntroDesc'), /좁히기 어렵/);
+});
+
+test('weak lookalike pairs keep dedicated A/B items instead of generic prompts', () => {
+  const { evaluate } = loadRuntime();
+  const questions = evaluate('buildNarrativeQuestions([1, 3, 6, 7, 8])');
+  const pairs = Object.fromEntries(['1_3', '1_7', '3_6', '7_8'].map((pair) => [
+    pair,
+    questions.filter((question) => question.narrativePair === pair)
+  ]));
+  Object.entries(pairs).forEach(([pair, items]) => {
+    assert.equal(items.length, 2, pair);
+    assert.ok(items.every((item) => item.format === 'ab' && item.a && item.b && !/Which of the two sentences/.test(item.qEn || '')), pair);
+  });
+  assert.equal(questions.at(-1).id, 'narrative_external_feedback_1');
+  assert.deepEqual(questions.at(-1).options.map((option) => option.value), ['rigid', 'intense', 'unclear']);
+});
+
+test('sexual lookalike hints surface type 1 when words only suggest 3 and 8', () => {
+  const { evaluate, context } = loadRuntime();
+  vm.runInContext(`
+    testState.screening = { ranked: [{type:8,score:9},{type:3,score:8},{type:2,score:7}], suggestedCandidates: [8,3,2], candidates: [8,3,2] };
+    testState.narrativeResponses = { narrative_instinct_1: 'sx', narrative_instinct_2: 'sx', narrative_instinct_3: 'sp' };
+  `, context);
+  assert.deepEqual(evaluate('collectLookalikeHints([8,3,2], "sx").map(item => item.type)'), [1, 4]);
+  assert.deepEqual(evaluate('collectBehaviorResurrectionTypes()'), []);
+  vm.runInContext(`
+    testState.narrativeResponses.behavior_accommodate_gate = 'Y';
+    testState.narrativeResponses.behavior_accommodate_reason = '1';
+  `, context);
+  assert.deepEqual(evaluate('collectBehaviorResurrectionTypes()'), [1]);
+});
+
+test('blind confirmation holds the core when the runner-up description is chosen', () => {
+  const { evaluate, context, answers } = loadRuntime();
+  vm.runInContext(`
+    testState.candidateTypes = [1, 8];
+    testState.assessmentMetadata.attemptId = '00000000-0000-4000-8000-000000000000';
+    testState.pendingResult = {
+      final: {1:4,2:0,3:0,4:0,5:0,6:0,7:0,8:2,9:0},
+      evidence: {1:[],2:[],3:[],4:[],5:[],6:[],7:[],8:[],9:[]},
+      narrativeMeta: {exposure:{1:2,8:2}, decisiveAnswers:4, totalQuestions:2, answeredPairs:1, totalPairs:1},
+      assessmentVersion: 'word-narrative-v2',
+      candidateTypes: [1, 8]
+    };
+    testState.assessmentMetadata.blindCheck = { status: 'pending', top: 1, runnerUp: 8, order: [1, 8] };
+  `, context);
+  answers.blind_inner_pick = '8';
+  vm.runInContext('submitBlindConfirmation()', context);
+  assert.equal(evaluate('testState.assessmentMetadata.blindCheck.status'), 'held');
+  assert.equal(evaluate('testState.pendingResult.final[1]'), 4);
+  assert.equal(evaluate('testState.pendingResult.final[8]'), 4);
 });
