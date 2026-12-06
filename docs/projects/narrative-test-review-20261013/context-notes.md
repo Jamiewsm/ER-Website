@@ -12,3 +12,4 @@
 - PR #169(site) 병합 및 production 배포 성공과 실제 메뉴 이름 반영 확인. 영어 결과/분석기는 별도 test PR으로 제출한다.
 
 - PR #170(test) 병합 commit0d89d959 및 CI38363480410 전체success. 실제 production KO/EN검사·복원·공유·인쇄·320/375/1280px 확인. runtime JS/CSS5개 sourcehash일치,HTMLCloudflare beacon 정규화후일치. 운영증거·체크리스트·리뷰 완료상태 갱신.
+- 2026-12-06: Anara BUILD NOW(근거량·미측정 stress·체감평가 API)와 R-01 거부는 이전 세션에서 완료. 남은 코드성 위험인 동기 비교 좌우 위치 편향을 쌍별 교차 배치로 수정. 가중치/재진입/문장 비교는 데이터 수집 후.

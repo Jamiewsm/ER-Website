@@ -113,7 +113,9 @@ test('every three- and four-candidate combination receives equal pair exposure',
       const questions = buildNarrativeQuestions(types);
       const pairs = questions.filter((question) => question.narrativePair);
       const exposures = Object.fromEntries(types.map((type) => [type, pairs.filter((question) => question.leftType === type || question.rightType === type).length]));
+      const leftExposures = Object.fromEntries(types.map((type) => [type, pairs.filter((question) => question.leftType === type).length]));
       if (pairs.length !== types.length * (types.length - 1) || !Object.values(exposures).every((value) => value === 2 * (types.length - 1))) throw new Error('Unequal exposure');
+      if (!Object.values(leftExposures).every((value) => value === types.length - 1)) throw new Error('Unequal left-side exposure');
       if (!pairs.every((question) => question.a && question.b && question.q)) throw new Error('Missing narrative copy');
       if (new Set(questions.map((question) => question.id)).size !== questions.length) throw new Error('Duplicate IDs');
       checked += 1;
@@ -122,6 +124,26 @@ test('every three- and four-candidate combination receives equal pair exposure',
     return checked;
   })()`);
   assert.equal(result, 210);
+});
+
+test('narrative pairs alternate A/B sides so always-A no longer favors lower type numbers', () => {
+  const { evaluate } = loadRuntime();
+  const result = evaluate(`(() => {
+    const questions = buildNarrativeQuestions([9, 4, 1]);
+    const pairs = questions.filter((question) => question.narrativePair);
+    const first = pairs.find((question) => question.id === 'narrative_1_4_1');
+    const second = pairs.find((question) => question.id === 'narrative_1_4_2');
+    const responses = Object.fromEntries(pairs.map((question) => [question.id, 'A']));
+    const scored = scoreNarrativeResponses(questions, responses);
+    return {
+      firstSides: [first.leftType, first.rightType],
+      secondSides: [second.leftType, second.rightType],
+      scores: { 1: scored.final[1], 4: scored.final[4], 9: scored.final[9] }
+    };
+  })()`);
+  assert.deepEqual(result.firstSides, [1, 4]);
+  assert.deepEqual(result.secondSides, [4, 1]);
+  assert.deepEqual(result.scores, { 1: 2, 4: 2, 9: 2 });
 });
 
 test('narratives can overturn the word leader and unknown choices add no core score', () => {
@@ -200,7 +222,7 @@ test('uncompared candidates cannot be silently discarded before subtype and wing
   const { evaluate } = loadRuntime();
   const partial = evaluate(`(() => {
     const questions = buildNarrativeQuestions([1, 2, 3, 9]);
-    const responses = Object.fromEntries(questions.map((question) => [question.id, question.rightType === 9 ? 'U' : 'A']));
+    const responses = Object.fromEntries(questions.map((question) => [question.id, question.leftType === 9 || question.rightType === 9 ? 'U' : 'A']));
     const result = scoreNarrativeResponses(questions, responses);
     return { ...result.narrativeMeta, mayContinue: maybeShowPhase4({ ...result, assessmentVersion: 'word-narrative-v2' }) };
   })()`);
@@ -211,7 +233,11 @@ test('uncompared candidates cannot be silently discarded before subtype and wing
   assert.equal(partial.mayContinue, false);
   const complete = evaluate(`(() => {
     const questions = buildNarrativeQuestions([1, 2, 3, 9]);
-    const responses = Object.fromEntries(questions.map((question) => [question.id, 'A']));
+    // Prefer type 1 on whichever side it sits; side-balance makes always-A a three-way tie.
+    const responses = Object.fromEntries(questions.map((question) => [
+      question.id,
+      question.narrativePair ? (question.leftType === 1 ? 'A' : question.rightType === 1 ? 'B' : 'A') : 'sp'
+    ]));
     return maybeShowPhase4({ ...scoreNarrativeResponses(questions, responses), assessmentVersion: 'word-narrative-v2' });
   })()`);
   assert.equal(complete, true);
@@ -221,7 +247,10 @@ test('restoring the detail stage reconstructs candidates, narrative scores and p
   const { evaluate, context, answers, storage } = loadRuntime();
   const wordResponses = evaluate("Object.fromEntries(wordScreeningQuestions.map((question) => [question.id, Number(question.id.split('_')[2]) <= ({1:9,2:8,3:6}[question.type] || 0) ? 'Y' : 'N']))");
   const questions = evaluate('buildNarrativeQuestions([1, 2, 3])');
-  const narrativeResponses = Object.fromEntries(questions.map((question) => [question.id, question.narrativePair ? 'A' : 'sp']));
+  const narrativeResponses = Object.fromEntries(questions.map((question) => [
+    question.id,
+    question.narrativePair ? (question.leftType === 1 ? 'A' : question.rightType === 1 ? 'B' : 'A') : 'sp'
+  ]));
   narrativeResponses.p4_1_subtype_behavior_1 = 'sp';
   Object.assign(answers, narrativeResponses);
   storage.set('er_word_narrative_v2', JSON.stringify({ version: 'word-narrative-v2', assessmentMetadata: evaluate('createAssessmentMetadata()'), stage: 'detail', candidateTypes: [1, 2, 3], wordResponses, narrativeResponses, reflection: '지난주 경험', pagerPositions: { p4: 1 } }));
@@ -284,7 +313,7 @@ test('a partial-word session keeps the first complete suggestion and creates a n
   vm.runInContext('submitWordScreening()', context);
   assert.deepEqual(evaluate('testState.assessmentMetadata.initialCandidates'), [1, 2, 3]);
   const metadata = evaluate('testState.assessmentMetadata');
-  assert.equal(metadata.versions.scoring, 'candidate-review-2026-09-28');
+  assert.equal(metadata.versions.scoring, 'side-balance-2026-12-06');
   assert.equal(metadata.variant, 'word');
   assert.equal(metadata.questionOrder.filter(id => id.startsWith('word_')).length, 81);
   assert.deepEqual(metadata.optionOrder.word_1_01, ['Y', 'U', 'N']);

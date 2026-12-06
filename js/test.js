@@ -592,7 +592,7 @@ const ASSESSMENT_VERSIONS = Object.freeze({
   assessment: 'word-narrative-v2',
   instructions: '2026-09-28',
   questions: 'word-narrative-2026-09-21',
-  scoring: 'candidate-review-2026-09-28',
+  scoring: 'side-balance-2026-12-06',
   report: 'evidence-2026-09-28'
 });
 
@@ -675,10 +675,14 @@ function recordAssessmentQuestionOrder(items) {
   const metadata = testState.assessmentMetadata;
   items.forEach((item) => {
     if (!metadata.questionOrder.includes(item.id)) metadata.questionOrder.push(item.id);
-    metadata.optionOrder[item.id] = item.format === 'word' ? ['Y', 'U', 'N']
-      : item.format === 'ab' ? ['A', 'B', 'U']
-      : item.format === 'abc' ? [...item.options.map((option) => option.value), ...(item.allowUnknown ? ['U'] : [])]
-      : ['1', '2', '3', '4', '5', '6', 'U'];
+    if (item.format === 'word') metadata.optionOrder[item.id] = ['Y', 'U', 'N'];
+    else if (item.format === 'ab' && item.leftType && item.rightType) {
+      // Preserve which type sat on A/B so side-balance and position-bias analysis stay reproducible.
+      metadata.optionOrder[item.id] = [item.leftType, item.rightType, ...(item.allowUnknown === false ? [] : ['U'])];
+    } else if (item.format === 'ab') metadata.optionOrder[item.id] = ['A', 'B', 'U'];
+    else if (item.format === 'abc') {
+      metadata.optionOrder[item.id] = [...item.options.map((option) => option.value), ...(item.allowUnknown ? ['U'] : [])];
+    } else metadata.optionOrder[item.id] = ['1', '2', '3', '4', '5', '6', 'U'];
   });
 }
 const WORD_SCREENING_BANK = [
@@ -2951,13 +2955,28 @@ function buildNarrativeQuestions(candidates) {
     const custom = tbCustomMap[key];
     for (let index = 0; index < 2; index += 1) {
       const source = dedicated[index];
-      const left = source ? getOptionText(source, source.leftType === leftType ? 'a' : 'b') : pageLang === 'en' ? questionTextEn[deep[leftType][index].id] || TYPE_PROMPT_EN[leftType] : index === 0 && custom ? custom.a : deep[leftType][index].q;
-      const right = source ? getOptionText(source, source.leftType === rightType ? 'a' : 'b') : pageLang === 'en' ? questionTextEn[deep[rightType][index].id] || TYPE_PROMPT_EN[rightType] : index === 0 && custom ? custom.b : deep[rightType][index].q;
+      // Alternate A/B sides within each pair so always-picking A cannot favor lower type numbers.
+      const displayLeft = index % 2 === 0 ? leftType : rightType;
+      const displayRight = index % 2 === 0 ? rightType : leftType;
+      const leftCopy = source
+        ? getOptionText(source, source.leftType === displayLeft ? 'a' : 'b')
+        : pageLang === 'en'
+          ? questionTextEn[deep[displayLeft][index].id] || TYPE_PROMPT_EN[displayLeft]
+          : index === 0 && custom
+            ? (displayLeft === leftType ? custom.a : custom.b)
+            : deep[displayLeft][index].q;
+      const rightCopy = source
+        ? getOptionText(source, source.leftType === displayRight ? 'a' : 'b')
+        : pageLang === 'en'
+          ? questionTextEn[deep[displayRight][index].id] || TYPE_PROMPT_EN[displayRight]
+          : index === 0 && custom
+            ? (displayRight === rightType ? custom.b : custom.a)
+            : deep[displayRight][index].q;
       pairs.push({
-        id: `narrative_${key}_${index + 1}`, format: 'ab', narrativePair: key, leftType, rightType,
+        id: `narrative_${key}_${index + 1}`, format: 'ab', narrativePair: key, leftType: displayLeft, rightType: displayRight,
         q: source ? getQuestionText(source) : index === 0 && custom ? custom.q : '불편했던 경험을 떠올려 보세요. 그때 그렇게 행동한 이유에 더 가까운 쪽은?',
         qEn: source ? getQuestionText(source) : 'Recall a recent difficult experience. Which inner concern were you trying to protect?',
-        a: left, b: right, aEn: left, bEn: right
+        a: leftCopy, b: rightCopy, aEn: leftCopy, bEn: rightCopy
       });
     }
   }));
