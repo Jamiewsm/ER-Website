@@ -237,8 +237,10 @@ function renderHome() {
                         </div>
 
                         <h1 class="font-display mt-6 max-w-3xl text-[2.18rem] font-extrabold leading-[1.28] tracking-[-0.03em] text-er-ink break-keep sm:mt-8 sm:text-5xl sm:leading-[1.28] lg:text-[3.05rem] xl:text-[3.35rem]">
-                            나는 왜 이렇게 반응하고,<br>
-                            <span class="text-[#68785a]">사랑하는 사람은 왜 그렇게 행동할까요?</span>
+                            하나님이 지으신<br>
+                            나를 발견하고,<br>
+                            너를 이해하며,<br>
+                            <span class="text-[#68785a]">함께 회복되어 가는 우리</span>
                         </h1>
 
                         <p class="mt-4 max-w-2xl text-base font-medium leading-[1.75] text-[#5f6258] break-keep sm:mt-6 sm:text-lg">
