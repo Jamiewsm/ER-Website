@@ -193,3 +193,14 @@ test('home restoration journey connects original design to fruit before program 
   assert.doesNotMatch(journey, /<details|필요한 사람이 되어야|제가 할게요/);
   assert.ok(html.indexOf(journey) < html.indexOf('<section id="home-featured-programs"'));
 });
+
+test('family seminar fees and travel terms agree on home, comparison and detail pages', () => {
+  const home = app().context.renderHome();
+  const comparison = read('church-programs.html');
+  for (const page of [home, comparison, read('couple-seminar.html'), read('parenting-seminar.html')]) {
+    const count = page === home || page === comparison ? 2 : 1;
+    assert.equal(page.split('기관당 2시간 $450 · 4시간 $850').length - 1, count);
+    assert.equal(page.split('대면 교통비 별도 · 사전 협의 후 주최 측 실비 부담').length - 1, count);
+  }
+  assert.ok(home.includes('워크숍 2시간 $500부터 · 6시간 $1,300부터'));
+});
