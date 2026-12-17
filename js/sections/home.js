@@ -75,6 +75,10 @@ function renderHome() {
         hands: { src: 'assets/er-visual/home-hands-green-763.webp', srcset: 'assets/er-visual/home-hands-green-480.webp 480w, assets/er-visual/home-hands-green-763.webp 763w', width: 763, height: 386 }
     };
 
+    const familySeminarFee = {
+        price: '기관당 2시간 $450 · 4시간 $850',
+        note: '대면 교통비 별도 · 사전 협의 후 주최 측 실비 부담'
+    };
     const programCards = [
         {
             badge: '시작',
@@ -90,7 +94,7 @@ function renderHome() {
             badge: '교회·기관',
             title: '부부 세미나',
             text: '교회·기관이 교인 부부를 위해 개최를 요청하는 세미나입니다. 개인 부부는 상담·코칭으로 신청합니다.',
-            price: '비용은 강의 시간과 인원에 따라 달라집니다',
+            ...familySeminarFee,
             image: images.couple,
             position: 'center top',
             button: '부부 세미나 안내',
@@ -100,7 +104,7 @@ function renderHome() {
             badge: '교회·기관',
             title: '부모교육 세미나',
             text: '교회·기관이 부모님들을 위해 개최를 요청하는 세미나입니다. 개인은 우리자녀 기질상담·4주 부모교육 워크숍으로 신청합니다.',
-            price: '비용은 강의 시간과 인원에 따라 달라집니다',
+            ...familySeminarFee,
             image: images.parenting,
             position: 'center top',
             button: '부모교육 세미나 안내',
@@ -423,6 +427,7 @@ function renderHome() {
                                             ${card.participation ? renderHomeParticipation(card.participation) : `
                                                 <div class="mt-auto pt-6">
                                                     <p class="text-sm font-normal leading-6 text-er-body break-keep">${card.price}</p>
+                                                    ${card.note ? `<p class="mt-1 text-sm font-normal leading-6 text-er-muted break-keep">${card.note}</p>` : ''}
                                                     <button onclick="${card.action}" class="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-[#dccfbc] bg-er-surface px-4 py-3 text-sm font-extrabold text-er-inkSoft transition-all hover:border-er-green hover:bg-er-green hover:text-er-surface">${card.button}</button>
                                                 </div>
                                             `}
