@@ -12,6 +12,7 @@ import {
   BASIC_COURSE_PROGRAM_KEY,
   basicCourseManualPaymentFromEnv,
   basicCourseOctoberPricing,
+  scholarshipRequested,
   basicCourseOctoberProductName,
   basicCourseProductName,
   growthCoursePricing,
@@ -140,7 +141,7 @@ Deno.serve(async (req) => {
         }
         growthCourse = course;
       }
-      const pricing = growthCourse ? growthCoursePricing(app.message) : basicCourseOctoberPricing(app.message);
+      const pricing = growthCourse ? growthCoursePricing(app.message) : basicCourseOctoberPricing(app.message, app.cohort_key, app.created_at);
       const hasKoreanPreference = app.payment_preference === 'kr_bank';
       const hasKoreanCountry = /(한국|korea|south korea)/i.test(String(app.country || ''));
       const paymentRegion: 'KR' | 'OVERSEAS' = growthCourse || app.payment_region === 'KR'
@@ -210,6 +211,7 @@ Deno.serve(async (req) => {
         name: app.name,
         programLabel: label,
         pricing,
+        scholarshipRequested: isBasicCourse && scholarshipRequested(app.message),
         payment: {
           ...basicCourseManualPaymentFromEnv(app.name),
           ...(growthCourse ? { memoHint: `ER Growth - ${app.name}` } : {}),

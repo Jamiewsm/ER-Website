@@ -82,7 +82,7 @@ test('registration mail chooses KRW or USD and reserves seats before sending', (
   assert.match(notify, /seats_full/);
   assert.match(pricing, /bankTransferPriceKrw = 450000/);
   assert.match(pricing, /overseasPriceUsd = 330/);
-  assert.doesNotMatch(pricing, /earlyBird|470000|420000|380000|paypalEmail|krCheckoutUrl/);
+  assert.doesNotMatch(pricing, /470000|420000|380000|paypalEmail|krCheckoutUrl/);
   assert.match(pricing, /카카오뱅크 3333-37-8817302/);
   assert.match(pricing, /BASIC_COURSE_VENMO_HANDLE/);
   assert.match(templates, /원화 계좌이체 ₩\$\{formatKrw\(amountKrw\)\}/);
