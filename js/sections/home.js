@@ -16,14 +16,10 @@ function renderHomeParticipation(participation) {
 
 function renderHome() {
     const journey = [
-        ['창조', '하나님은 우리를 자신의 형상으로 지으시고 각 사람에게 고유한 아름다움과 부르심을 주셨습니다.'],
-        ['타락', '죄로 인해 하나님과의 관계가 깨어지고 자신과 이웃, 세상과의 관계도 뒤틀렸습니다.'],
-        ['거짓과 왜곡된 욕망', '“필요한 사람이 되어야 사랑받는다”는 거짓을 믿으면 돕고 싶은 마음도 나를 증명하는 수단이 됩니다.'],
-        ['고착', '거절하고 싶을 때조차 “제가 할게요”라고 답합니다. 자신을 지키려는 반응이 되풀이되며 굳어집니다.'],
-        ['복음과 진리', '말씀에 비추어 거짓을 분별하고, 십자가에서 나를 위해 자신을 내어주신 그리스도를 주로 모시며 새 정체성을 받아들입니다.'],
-        ['성령의 일하심', '성령께서 욕망의 방향을 바꾸시고 익숙한 반응을 새롭게 하십니다. 일상에서 성화의 여정이 이어집니다.'],
-        ['Original Design의 회복', '하나님이 처음 주신 고유한 아름다움이 두려움과 자기보호의 지배에서 벗어나 사랑과 진리를 위해 쓰이기 시작합니다.'],
-        ['열매', '회복된 고유함으로 사람을 살리고 공동체를 세우며 세상을 섬깁니다. 그렇게 하나님이 맡기신 부르심을 살아갑니다.'],
+        ['창조', '하나님은 우리 각자에게 고유한 아름다움을 주셨습니다.'],
+        ['깨어짐', '죄로 하나님과의 관계가 깨어지면서 우리는 저마다 자신을 지키는 법을 익힙니다.'],
+        ['회복', '그리스도의 복음 안에서 성령께서 우리의 고유함을 회복시키십니다.'],
+        ['열매', '그 고유함으로 사람을 살리고 공동체를 세우며 세상을 섬기는 부르심을 살아갑니다.'],
     ];
 
     const stories = Array.isArray(publicTestimonials?.stories) ? publicTestimonials.stories : [];
@@ -94,7 +90,7 @@ function renderHome() {
             badge: '교회·기관',
             title: '부부 세미나',
             text: '교회·기관이 교인 부부를 위해 개최를 요청하는 세미나입니다. 개인 부부는 상담·코칭으로 신청합니다.',
-            price: '개최 맞춤 안내',
+            price: '비용은 강의 시간과 인원에 따라 달라집니다',
             image: images.couple,
             position: 'center top',
             button: '부부 세미나 안내',
@@ -104,7 +100,7 @@ function renderHome() {
             badge: '교회·기관',
             title: '부모교육 세미나',
             text: '교회·기관이 부모님들을 위해 개최를 요청하는 세미나입니다. 개인은 우리자녀 기질상담·4주 부모교육 워크숍으로 신청합니다.',
-            price: '개최 맞춤 안내',
+            price: '비용은 강의 시간과 인원에 따라 달라집니다',
             image: images.parenting,
             position: 'center top',
             button: '부모교육 세미나 안내',
@@ -114,7 +110,7 @@ function renderHome() {
             badge: '사역팀',
             title: '사역팀 팀워크 세미나',
             text: '목사·전도사·평신도 사역자가 함께 일할 때의 소통·역할·갈등을 다룹니다. 교인 대상 부모·부부 세미나와는 별도입니다.',
-            price: '맞춤 견적',
+            price: '워크숍 2시간 $500부터 · 6시간 $1,300부터',
             image: images.team,
             position: 'center',
             button: '사역팀 팀워크 안내',
@@ -365,22 +361,19 @@ function renderHome() {
                         </div>
                     </div>
 
-                    <details id="er-restoration-journey" class="mt-8 scroll-mt-24 rounded-lg border border-er-sand bg-er-surface px-5 sm:px-8">
-                        <summary class="cursor-pointer py-5 text-lg font-extrabold text-er-greenDark break-keep">
-                            ER의 회복 여정 <span class="ml-2 text-sm font-semibold text-er-muted">창조에서 열매까지</span>
-                        </summary>
-                        <div class="border-t border-er-sand py-6 break-keep">
-                            <p class="max-w-3xl leading-8 text-er-body">에니어그램은 나의 반복되는 반응을 살펴보는 지도입니다. 말씀은 진리를 분별하는 기준이며, 예수 그리스도의 복음은 하나님께 돌아가는 길입니다. 성령께서 우리의 삶을 새롭게 하십니다.</p>
-                            <ol class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                                ${journey.map(([title, description], index) => `
-                                    <li>
-                                        <h3 class="font-extrabold text-er-inkSoft"><span class="mr-2 text-sm text-er-green" aria-hidden="true">0${index + 1}</span>${title}</h3>
-                                        <p class="mt-2 text-sm leading-7 text-er-body">${description}</p>
-                                    </li>
-                                `).join('')}
-                            </ol>
-                        </div>
-                    </details>
+                    <section id="er-restoration-journey" aria-labelledby="journey-title" class="mt-10 scroll-mt-24 border-t border-er-sand pt-8 break-keep">
+                        <h2 id="journey-title" class="text-2xl font-extrabold tracking-tight">ER의 회복 여정</h2>
+                        <ol class="mt-5 grid gap-4 lg:grid-cols-4 lg:gap-8">
+                            ${journey.map(([title, description], index) => `
+                                <li class="grid grid-cols-[4rem_1fr] items-baseline gap-3 lg:block">
+                                    <h3 class="text-lg font-extrabold text-er-greenDark">
+                                        ${title}${index < journey.length - 1 ? '<span aria-hidden="true" class="ml-3 hidden text-er-green lg:inline">→</span>' : ''}
+                                    </h3>
+                                    <p class="text-[0.95rem] leading-7 text-er-body lg:mt-2">${description}</p>
+                                </li>
+                            `).join('')}
+                        </ol>
+                    </section>
 
                     <div class="mt-10 lg:mt-14">
                         ${restorationCards.map((card) => `
@@ -429,7 +422,7 @@ function renderHome() {
                                             <p class="mt-3 text-sm font-medium leading-7 text-[#696a62] break-keep">${card.text}</p>
                                             ${card.participation ? renderHomeParticipation(card.participation) : `
                                                 <div class="mt-auto pt-6">
-                                                    <p class="text-base font-black text-er-inkSoft break-keep">${card.price}</p>
+                                                    <p class="text-sm font-normal leading-6 text-er-body break-keep">${card.price}</p>
                                                     <button onclick="${card.action}" class="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-[#dccfbc] bg-er-surface px-4 py-3 text-sm font-extrabold text-er-inkSoft transition-all hover:border-er-green hover:bg-er-green hover:text-er-surface">${card.button}</button>
                                                 </div>
                                             `}

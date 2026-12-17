@@ -186,9 +186,10 @@ test('application files independently trigger site deploy and the application CI
 
 test('home restoration journey connects original design to fruit before program selection', () => {
   const html = app().context.renderHome();
-  const journey = html.match(/<details id="er-restoration-journey"[^>]*>([\s\S]*?)<\/details>/)?.[1];
+  const journey = html.match(/<section id="er-restoration-journey"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   assert.ok(journey);
-  assert.equal(journey.match(/<li>/g)?.length, 8);
-  assert.match(journey, /성령의 일하심[\s\S]*Original Design의 회복[\s\S]*열매[\s\S]*세상을 섬깁니다/);
+  assert.equal(journey.match(/<li\b/g)?.length, 4);
+  assert.match(journey, /창조[\s\S]*깨어짐[\s\S]*회복[\s\S]*성령께서[\s\S]*고유함[\s\S]*열매[\s\S]*세상을 섬기는 부르심/);
+  assert.doesNotMatch(journey, /<details|필요한 사람이 되어야|제가 할게요/);
   assert.ok(html.indexOf(journey) < html.indexOf('<section id="home-featured-programs"'));
 });
