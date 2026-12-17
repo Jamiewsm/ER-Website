@@ -139,7 +139,7 @@ function updateProgramView(filterType) {
 
     const heroTitleEl = document.getElementById('program-hero-title');
     const heroLeadEl = document.getElementById('program-hero-lead');
-    const introEl = document.getElementById('program-intro');
+    const kickerEl = document.getElementById('program-kicker');
     const problemCardsEl = document.getElementById('program-problem-cards');
     const cardsEl = document.getElementById('program-cards');
     const primaryCtaEl = document.getElementById('program-primary-cta');
@@ -155,22 +155,14 @@ function updateProgramView(filterType) {
             : '부부 상담·코칭 신청';
     }
 
-    if (introEl) {
-        const descLines = Array.isArray(selected.descLines)
-            ? selected.descLines
-            : (selected.desc ? [selected.desc] : []);
-        const descHtml = descLines.length
-            ? `<p class="mt-2 space-y-1.5 text-xs leading-relaxed text-gray-500 break-keep">${descLines.map((line) => `<span class="block">${line}</span>`).join('')}</p>`
-            : '';
-        introEl.innerHTML = `
-            <h3 class="text-lg font-bold text-er-dark mb-1">${selected.title}</h3>
-            ${descHtml}
-        `;
+    if (kickerEl) {
+        kickerEl.textContent = page.filterType === 'church' ? 'Ministry Teams' : 'Relationships';
+        kickerEl.closest('[data-program]').dataset.program = page.filterType;
     }
 
     if (problemCardsEl) {
         problemCardsEl.innerHTML = (selected.problems || []).map(p => `
-            <div class="bg-er-surface rounded-2xl p-5 border border-er-sand/60 shadow-soft floating-card">
+            <div class="er-story-block">
                 <div class="w-10 h-10 rounded-xl bg-er-base text-er-accent flex items-center justify-center mb-3">
                     <i class="${p.i}"></i>
                 </div>
@@ -218,25 +210,20 @@ function renderPrograms() {
 
     return `
         <div class="bg-er-base min-h-screen">
-            <div class="bg-er-dark text-white py-16 px-6 relative overflow-hidden rounded-b-[3rem]">
-                <div class="absolute inset-0 bg-pattern opacity-5 pointer-events-none"></div>
-                <div class="relative z-10 max-w-7xl mx-auto text-center">
-                    <h2 id="program-hero-title" class="text-2xl md:text-4xl font-bold mb-3 break-keep">${selected.heroTitle}</h2>
-                    <p id="program-hero-lead" class="text-gray-300 text-sm md:text-base max-w-xl mx-auto break-keep">${selected.heroLead}</p>
+            <section class="er-hero" data-program="${page.filterType}">
+                <div class="er-hero-inner">
+                    <span class="er-kicker" id="program-kicker">${page.filterType === 'church' ? 'Ministry Teams' : 'Relationships'}</span>
+                    <h2 id="program-hero-title">${selected.heroTitle}</h2>
+                    <p id="program-hero-lead">${selected.heroLead}</p>
                 </div>
-            </div>
+            </section>
 
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20 pb-20">
-                <div id="program-intro" class="mb-6 text-center bg-er-surface rounded-2xl p-6 shadow-soft max-w-2xl mx-auto border border-er-sand/60 animate-fade-in-up floating-card">
-                    </div>
-
-                <div class="mb-4 text-center">
-                    <h3 class="text-lg md:text-xl font-bold text-er-dark">이런 문제를 함께 다룹니다</h3>
-                    <p class="mt-1 text-xs text-gray-500 break-keep">내 상황에 맞는 구체적인 주제로 코칭/프로그램을 선택할 수 있습니다.</p>
-                </div>
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+                <h3 class="er-section-heading">이런 문제를 함께 다룹니다</h3>
                 <div id="program-problem-cards" class="mb-8 grid grid-cols-1 md:grid-cols-3 gap-4">
                 </div>
                 
+                <h3 class="er-section-heading">프로그램과 비용</h3>
                 <div id="program-cards" class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     </div>
 

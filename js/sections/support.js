@@ -55,7 +55,7 @@ async function shareScholarshipPage() {
 function renderSupport() {
     const { receiptNotice } = window.ER_SCHOLARSHIP_SUPPORT;
     return `<div class="min-h-screen bg-er-base pb-16 md:pb-24">
-        <section class="relative overflow-hidden" aria-labelledby="scholarship-hero-title">
+        <section class="er-hero er-hero--support" aria-labelledby="scholarship-hero-title">
             <img
                 src="assets/er-visual/support-seminar-hero.jpg"
                 alt=""
@@ -64,13 +64,10 @@ function renderSupport() {
                 fetchpriority="high"
                 decoding="async"
                 class="absolute inset-0 h-full w-full object-cover"
-                style="object-position: center 40%;"
             />
-            <div class="absolute inset-0 bg-gradient-to-r from-er-base from-35% via-er-base/85 to-transparent" aria-hidden="true"></div>
-            <div class="absolute inset-0 bg-gradient-to-b from-er-base/35 via-transparent to-er-base/55" aria-hidden="true"></div>
-            <div class="relative z-10 mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
+            <div class="er-hero-inner relative">
                 <div class="max-w-xl">
-                    <p class="mb-5 text-sm font-bold text-er-green">ER 사역지원 · 반액 장학</p>
+                    <p class="er-kicker">ER 사역지원 · 반액 장학</p>
                     <h1 id="scholarship-hero-title" class="font-display text-4xl font-extrabold leading-[1.25] tracking-[-0.03em] text-er-ink break-keep md:text-5xl">사역자를 돌보는 일이<br>공동체를 돌보는 일이 되도록</h1>
                     <p class="mt-6 text-lg leading-relaxed text-er-body break-keep">많은 사람의 삶을 돌보는 사역자에게도, 자신의 삶과 관계를 돌아볼 자리가 필요합니다.</p>
                     <p class="mt-4 text-base leading-relaxed text-er-body break-keep">경제적 부담이 배움의 문턱이 되지 않도록, 목회자·선교사·사역자·사모와 그 가족에게 <strong>모든 프로그램·상담·코칭 비용의 절반을 반액 장학으로 지원합니다.</strong></p>
@@ -85,7 +82,7 @@ function renderSupport() {
         </section>
 
         <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-            <section class="border-t border-er-sand py-12 md:py-20" aria-labelledby="scholarship-why-title">
+            <section class="er-support-story py-12 md:py-20" aria-labelledby="scholarship-why-title">
                 <h2 id="scholarship-why-title" class="text-2xl font-bold leading-snug text-er-inkSoft break-keep">돌보는 사람에게도 돌봄이 필요합니다</h2>
                 <div class="mt-6 max-w-xl space-y-4 text-base leading-relaxed text-er-body break-keep">
                     <p>사역자는 설교하고, 가르치고, 상담하며 다른 사람의 기쁨과 아픔을 함께합니다. 그 과정에서 자신의 마음과 관계를 돌아보는 시간은 뒤로 밀리기 쉽습니다.</p>

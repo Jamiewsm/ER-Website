@@ -153,3 +153,81 @@
                     linear-gradient(0deg, #243723ed, #243723ae 57%, transparent 94%);
     }
 }
+
+/* Shared menu photography and typography. */
+.er-hero--about { --photo: url('/assets/er-visual/home-hands-green-763.webp'); }
+.er-hero--parenting { --photo: url('/assets/er-visual/home-parent-child-1100.webp'); }
+.er-hero--coach-training { --photo: url('/assets/er-visual/home-green-seat-764.webp'); }
+.er-hero[data-program="individual"] { --photo: url('/assets/er-visual/home-couple-1100.webp'); }
+.er-hero[data-program="church"] { --photo: url('/assets/er-visual/home-team-1100.webp'); }
+.er-hero {
+    position: relative;
+    isolation: isolate;
+    background: #23351e var(--photo, none) center 43% / cover;
+    color: white;
+    word-break: keep-all;
+}
+.er-hero--support > img { z-index: -2; object-position: center 40%; }
+.er-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, #16291df5, #21331fdb 43%, #25362114 94%);
+}
+.er-hero-inner {
+    width: min(89%, 70rem);
+    margin: auto;
+    padding: clamp(4rem, 6vw, 6rem) 0;
+    min-height: 23rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+.er-hero .er-kicker {
+    color: #eee0bc;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+.er-hero :is(h1,h2) {
+    max-width: 16em;
+    font-size: clamp(2rem, 3.4vw, 3.2rem);
+    line-height: 1.32;
+    letter-spacing: -.05em;
+    font-weight: 800;
+    margin: 1rem 0 0;
+    color: white;
+    text-wrap: balance;
+}
+.er-hero-inner > p, .er-hero--support p:not(.er-kicker) {
+    max-width: 34rem;
+    margin: 1rem 0 0;
+    font-size: 1rem;
+    color: #f9f8f5;
+    line-height: 1.75;
+}
+.er-hero--support button.underline { color: white; }
+.er-hero button { border-radius: .5rem; }
+.er-story-block { border-top: 1px solid #9ca793; padding: 1.35rem 0; }
+.er-story-block p, .er-support-story p { font-size: 1rem; line-height: 1.85; }
+.er-story .er-story-block h4, .er-section-heading, .er-support-story h2 {
+    font-size: clamp(1.5rem, 2.25vw, 2rem);
+    letter-spacing: -.04em;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 1.5rem;
+}
+.er-course-intro { border-top: 1px solid #9ca793; padding-top: 2rem; }
+#program-cards > div { border-radius: .75rem; box-shadow: none; }
+#program-cards p { font-size: .9rem; line-height: 1.7; }
+@media (max-width: 767px) {
+    .er-hero { background-position: 66% center; }
+    .er-hero--support > img { object-position: 81% center; }
+    .er-hero::before { background: linear-gradient(0deg, #132716fa, #18261ad9 58%, #18261a22); }
+    .er-hero-inner { padding: 8rem 0 2.25rem; justify-content: end; min-height: 22rem; }
+    .er-hero :is(h1,h2) { font-size: clamp(1.55rem, 7.25vw, 2rem); }
+    .er-hero-inner > p, .er-hero--support p:not(.er-kicker) { font-size: .9375rem; }
+}

@@ -81,11 +81,10 @@ function renderCoachTraining() {
 
     return `
         <div class="bg-er-base min-h-screen">
-            <section class="bg-er-dark text-white py-14 md:py-20 px-6 relative overflow-hidden rounded-b-[3rem]">
-                <div class="absolute top-[-20%] right-[-10%] w-[420px] h-[420px] bg-er-green/20 rounded-full blur-[110px] pointer-events-none"></div>
-                <div class="max-w-6xl mx-auto relative z-10 text-center">
-                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] md:text-xs font-bold tracking-widest uppercase text-er-greenTint mb-5">전체 훈련 여정</span>
-                    <h2 class="font-display text-3xl md:text-5xl font-extrabold tracking-[-0.03em] break-keep">ER 전문가 과정</h2>
+            <section class="er-hero er-hero--coach-training">
+                <div class="er-hero-inner">
+                    <span class="er-kicker">전체 훈련 여정</span>
+                    <h2>ER 전문가 과정</h2>
                     <p class="mt-4 text-sm md:text-base text-white/80 max-w-3xl mx-auto break-keep leading-relaxed">
                         전문가 과정은 별도의 한 기수나 8주 과정 이름이 아닙니다. 에니어그램 기본과정, 101 하위유형 스터디, 선택 심화, 1년 코칭스쿨까지 이어지는 전체 훈련 여정을 뜻합니다.
                     </p>
@@ -98,7 +97,7 @@ function renderCoachTraining() {
 
             <div class="px-4 sm:px-6 lg:px-8 py-12 md:py-16">
             <div class="max-w-6xl mx-auto">
-                <section aria-labelledby="er-cert-title" class="rounded-[2rem] bg-er-surface border border-er-sand/60 p-6 md:p-8 shadow-soft animate-fade-in-up mb-8">
+                <section aria-labelledby="er-cert-title" class="er-course-intro mb-8">
                     <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
                         <div>
                             <p class="text-[10px] font-bold tracking-[0.18em] uppercase text-er-green">Registered Private Qualification</p>

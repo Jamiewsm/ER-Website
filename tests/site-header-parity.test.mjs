@@ -73,3 +73,12 @@ test('SPA couple and church menus follow parenting-style journey structure', () 
   assert.match(indexHtml, /href="\/basic-course"/);
   assert.match(indexHtml, /href="\/enneagram-certification\/"/);
 });
+
+test('portal links use the same short label and education destination across headers', () => {
+  for (const file of ['index.html', 'partials/site-header.html']) {
+    const source = readFileSync(join(root, file), 'utf8');
+    const links = source.match(/<a [^>]*href="https:\/\/coach\.er-coaching\.com\/education\.html"[^>]*>[\s\S]*?<\/a>/g);
+    assert.equal(links?.length, 3, file);
+    for (const link of links) assert.equal(link.replace(/<[^>]*>/g, '').trim(), '코치/학생 로그인');
+  }
+});
