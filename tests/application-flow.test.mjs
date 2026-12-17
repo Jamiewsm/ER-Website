@@ -183,3 +183,12 @@ test('application files independently trigger site deploy and the application CI
   assert.match(read('.github/workflows/site-seo-checks.yml'),/tests\/apply-workshop-render\.test\.mjs/);
 });
 
+
+test('home restoration journey connects original design to fruit before program selection', () => {
+  const html = app().context.renderHome();
+  const journey = html.match(/<details id="er-restoration-journey"[^>]*>([\s\S]*?)<\/details>/)?.[1];
+  assert.ok(journey);
+  assert.equal(journey.match(/<li>/g)?.length, 8);
+  assert.match(journey, /성령의 일하심[\s\S]*Original Design의 회복[\s\S]*열매[\s\S]*세상을 섬깁니다/);
+  assert.ok(html.indexOf(journey) < html.indexOf('<section id="home-featured-programs"'));
+});

@@ -15,6 +15,17 @@ function renderHomeParticipation(participation) {
 }
 
 function renderHome() {
+    const journey = [
+        ['창조', '하나님은 우리를 자신의 형상으로 지으시고 각 사람에게 고유한 아름다움과 부르심을 주셨습니다.'],
+        ['타락', '죄로 인해 하나님과의 관계가 깨어지고 자신과 이웃, 세상과의 관계도 뒤틀렸습니다.'],
+        ['거짓과 왜곡된 욕망', '“필요한 사람이 되어야 사랑받는다”는 거짓을 믿으면 돕고 싶은 마음도 나를 증명하는 수단이 됩니다.'],
+        ['고착', '거절하고 싶을 때조차 “제가 할게요”라고 답합니다. 자신을 지키려는 반응이 되풀이되며 굳어집니다.'],
+        ['복음과 진리', '말씀에 비추어 거짓을 분별하고, 십자가에서 나를 위해 자신을 내어주신 그리스도를 주로 모시며 새 정체성을 받아들입니다.'],
+        ['성령의 일하심', '성령께서 욕망의 방향을 바꾸시고 익숙한 반응을 새롭게 하십니다. 일상에서 성화의 여정이 이어집니다.'],
+        ['Original Design의 회복', '하나님이 처음 주신 고유한 아름다움이 두려움과 자기보호의 지배에서 벗어나 사랑과 진리를 위해 쓰이기 시작합니다.'],
+        ['열매', '회복된 고유함으로 사람을 살리고 공동체를 세우며 세상을 섬깁니다. 그렇게 하나님이 맡기신 부르심을 살아갑니다.'],
+    ];
+
     const stories = Array.isArray(publicTestimonials?.stories) ? publicTestimonials.stories : [];
     const findStory = (matcher, fallback) => stories.find((story) => matcher(story)) || fallback;
     const fallbackStory = { quote: 'ER은 각 사람과 공동체의 실제 이야기를 먼저 듣고, 맞는 회복의 방향을 함께 정리합니다.', person: 'ER', meta: '상담 사례' };
@@ -226,7 +237,7 @@ function renderHome() {
     ];
 
     return `
-        <div class="bg-[#f4efe6] text-er-ink">
+        <div class="bg-[#fcfbf6] text-er-ink">
             <section class="relative overflow-hidden bg-er-base">
                 <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_12%_12%,rgba(236,229,211,0.75),transparent_34%),linear-gradient(90deg,#fbfaf5_0%,#fbfaf5_43%,rgba(251,250,245,0)_70%)]"></div>
                 <div class="relative mx-auto grid min-h-[720px] max-w-[1520px] lg:grid-cols-[minmax(0,0.95fr)_minmax(520px,1.05fr)]">
@@ -311,20 +322,20 @@ function renderHome() {
                 </div>
             </section>
 
-            <section class="relative z-10 mx-auto mt-2 max-w-[1480px] px-4 sm:-mt-8 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-2 overflow-hidden rounded-2xl border border-[#e7ddcd] bg-white/88 shadow-xl shadow-[#6b5f4b]/8 backdrop-blur md:grid-cols-4">
+            <section class="relative bg-[#405239] px-4 sm:px-6">
+                <div class="mx-auto grid grid-cols-2 max-w-[1320px] py-4 md:grid-cols-4">
                     ${stats.map((stat, index) => `
-                        <div class="border-[#ebe2d4] px-4 py-5 text-center sm:px-6 sm:py-6 ${index % 2 === 1 ? 'border-l' : ''} ${index >= 2 ? 'border-t md:border-t-0' : ''} ${index > 0 ? 'md:border-l' : ''}">
-                            <p class="text-2xl font-black text-[#68785a]">${stat.value}</p>
-                            <p class="mt-1 text-xs font-semibold text-er-muted">${stat.label}</p>
+                        <div class="border-white/20 px-4 py-5 text-center sm:px-6 sm:py-6 ${index % 2 === 1 ? 'border-l' : ''} ${index >= 2 ? 'border-t md:border-t-0' : ''} ${index > 0 ? 'md:border-l' : ''}">
+                            <p class="text-2xl font-extrabold text-er-surface lg:text-3xl">${stat.value}</p>
+                            <p class="mt-1 text-sm font-semibold text-[#e5eadc]">${stat.label}</p>
                         </div>
                     `).join('')}
                 </div>
             </section>
 
-            <section class="mx-auto max-w-[1480px] px-4 pt-6 sm:px-6 lg:px-8 lg:pt-8">
-                <div class="rounded-2xl border border-er-sand bg-[#faf7f0] p-5 shadow-sm sm:p-8 lg:p-10">
-                    <div class="grid gap-8 lg:grid-cols-[0.88fr_1.12fr] lg:items-end">
+            <section class="mx-auto max-w-[1380px] px-5 pt-12 sm:px-10 lg:px-16 lg:pt-20">
+                <div class="text-er-inkSoft">
+                    <div class="grid gap-8 lg:grid-cols-[0.88fr_1.12fr] lg:items-center lg:gap-14">
                         <div>
                             <div class="flex items-center gap-4">
                                 <div class="h-px w-24 bg-[#dfd6c2]"></div>
@@ -339,11 +350,11 @@ function renderHome() {
                             </p>
                         </div>
 
-                        <div class="rounded-2xl border border-[#e0d5c3] bg-[#f4efe6] p-5 sm:p-6">
+                        <div class="rounded-xl bg-[#eeefe5] p-5 sm:p-7">
                             <h3 class="text-lg font-black text-er-inkSoft break-keep">이런 분께 추천합니다</h3>
                             <div class="mt-4 grid gap-3 sm:grid-cols-2">
                                 ${recommendationItems.map((item) => `
-                                    <div class="flex items-start gap-3 rounded-xl bg-er-surface/80 p-3 ring-1 ring-[#e7dcc9]">
+                                    <div class="flex items-start gap-3 py-2">
                                         <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#e7efdc] text-[10px] text-er-green">
                                             <i class="fas fa-check" aria-hidden="true"></i>
                                         </span>
@@ -354,17 +365,34 @@ function renderHome() {
                         </div>
                     </div>
 
-                    <div class="mt-8 grid gap-6 lg:grid-cols-3">
+                    <details id="er-restoration-journey" class="mt-8 scroll-mt-24 rounded-lg border border-er-sand bg-er-surface px-5 sm:px-8">
+                        <summary class="cursor-pointer py-5 text-lg font-extrabold text-er-greenDark break-keep">
+                            ER의 회복 여정 <span class="ml-2 text-sm font-semibold text-er-muted">창조에서 열매까지</span>
+                        </summary>
+                        <div class="border-t border-er-sand py-6 break-keep">
+                            <p class="max-w-3xl leading-8 text-er-body">에니어그램은 나의 반복되는 반응을 살펴보는 지도입니다. 말씀은 진리를 분별하는 기준이며, 예수 그리스도의 복음은 하나님께 돌아가는 길입니다. 성령께서 우리의 삶을 새롭게 하십니다.</p>
+                            <ol class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                                ${journey.map(([title, description], index) => `
+                                    <li>
+                                        <h3 class="font-extrabold text-er-inkSoft"><span class="mr-2 text-sm text-er-green" aria-hidden="true">0${index + 1}</span>${title}</h3>
+                                        <p class="mt-2 text-sm leading-7 text-er-body">${description}</p>
+                                    </li>
+                                `).join('')}
+                            </ol>
+                        </div>
+                    </details>
+
+                    <div class="mt-10 lg:mt-14">
                         ${restorationCards.map((card) => `
-                            <article class="group rounded-2xl border border-er-sand/60 bg-er-surface p-4 shadow-[0_16px_45px_rgba(84,72,52,0.07)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_22px_60px_rgba(84,72,52,0.12)]">
-                                <div class="aspect-[16/10] overflow-hidden rounded-[1.15rem] bg-er-greenTint">
-                                    <img src="${card.image.src}" srcset="${card.image.srcset}" sizes="(min-width: 1480px) 422px, (min-width: 1024px) 30vw, (min-width: 640px) calc(100vw - 144px), calc(100vw - 112px)" width="${card.image.width}" height="${card.image.height}" loading="lazy" decoding="async" alt="" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]" style="object-position:${card.position}; filter:saturate(0.96) brightness(1.04);">
+                            <article class="group grid items-center gap-6 border-t border-[#d6d6ca] py-8 lg:grid-cols-2 lg:gap-16 lg:py-12">
+                                <div class="aspect-[16/10] overflow-hidden rounded-lg bg-er-greenTint lg:aspect-[1.08] lg:group-even:col-start-2 lg:group-even:row-start-1">
+                                    <img src="${card.image.src}" srcset="${card.image.srcset}" sizes="(min-width: 1380px) 594px, (min-width: 1024px) 44vw, 94vw" width="${card.image.width}" height="${card.image.height}" loading="lazy" decoding="async" alt="" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.025]" style="object-position:${card.position}; filter:saturate(0.96) brightness(1.04);">
                                 </div>
-                                <div class="px-2 pb-2 pt-5">
+                                <div>
                                     <p class="inline-flex rounded-full bg-er-greenTint px-3 py-1 text-xs font-black text-er-green ring-1 ring-[#dce5ce]">${card.eyebrow}</p>
-                                    <p class="mt-4 rounded-xl bg-[#f4efe6] px-3.5 py-3 text-sm font-extrabold leading-6 text-[#536149] break-keep">${card.caption}</p>
-                                    <h3 class="mt-4 text-xl font-black leading-snug tracking-[-0.01em] text-er-inkSoft break-keep">${card.title}</h3>
-                                    <p class="mt-3 text-sm font-medium leading-7 text-[#65675f] break-keep">${card.text}</p>
+                                    <p class="mt-4 text-base font-bold leading-6 text-er-green break-keep">${card.caption}</p>
+                                    <h3 class="mt-2 text-2xl font-extrabold leading-snug tracking-[-0.04em] text-er-inkSoft break-keep lg:text-3xl">${card.title}</h3>
+                                    <p class="mt-4 text-base font-medium leading-7 text-[#65675f] break-keep">${card.text}</p>
                                     <ul class="mt-5 space-y-2.5">
                                         ${card.points.map((point) => `
                                             <li class="flex items-start gap-2 text-sm font-semibold text-er-body break-keep">
@@ -381,23 +409,23 @@ function renderHome() {
                 </div>
             </section>
 
-            <section id="home-featured-programs" class="mx-auto max-w-[1480px] scroll-mt-24 px-4 pb-12 pt-6 sm:px-6 lg:px-8 lg:pb-16">
-                <div class="rounded-2xl border border-er-sand bg-er-surface p-5 shadow-sm sm:p-8 lg:p-10">
-                    <div class="grid gap-10 lg:grid-cols-[minmax(0,1.28fr)_minmax(410px,0.88fr)] lg:gap-12">
+            <section id="home-featured-programs" class="mx-auto max-w-[1380px] scroll-mt-24 px-5 pb-12 sm:px-10 lg:px-16 lg:pb-20">
+                <div class="border-t border-[#d6d6ca] pt-12 lg:pt-16">
+                    <div class="space-y-16 lg:space-y-20">
                         <div>
                             <p class="text-sm font-black text-er-green">ER의 대표 프로그램</p>
-                            <h2 class="mt-3 text-2xl font-black tracking-[-0.02em] text-er-inkSoft break-keep sm:text-3xl lg:text-[2rem]">검사·상담부터 교회 세미나까지</h2>
+                            <h2 class="mt-3 text-3xl font-extrabold leading-tight tracking-[-0.04em] text-[#36472f] break-keep lg:text-[2.5rem]">검사·상담부터 교회 세미나까지</h2>
                             <p class="mt-3 text-sm font-semibold leading-7 text-er-muted break-keep">개인은 검사·상담·4주 워크숍으로, 교회·기관은 부모교육·부부 세미나와 사역팀 팀워크 개최 문의로 이어집니다.</p>
 
-                            <div class="mt-8 grid gap-4 sm:grid-cols-2">
+                            <div class="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-x-7 lg:grid-cols-3 lg:gap-x-9">
                                 ${programCards.map((card) => `
-                                    <article class="group flex min-h-[20rem] flex-col rounded-2xl border border-er-sand/60 bg-er-surface p-4 shadow-[0_14px_40px_rgba(94,77,47,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_50px_rgba(94,77,47,0.11)]">
-                                        <div class="relative aspect-[1.45] overflow-hidden rounded-[1.15rem] bg-er-greenTint">
-                                            <img src="${card.image.src}" srcset="${card.image.srcset}" sizes="(min-width: 1024px) 18vw, (min-width: 640px) 40vw, calc(100vw - 112px)" width="${card.image.width}" height="${card.image.height}" loading="lazy" decoding="async" alt="" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.035]" style="object-position:${card.position}; filter:saturate(0.95) brightness(1.08);">
+                                    <article class="group flex flex-col pb-7">
+                                        <div class="relative aspect-[1.55] overflow-hidden rounded-lg bg-er-greenTint">
+                                            <img src="${card.image.src}" srcset="${card.image.srcset}" sizes="(min-width: 1380px) 394px, (min-width: 1024px) 29vw, (min-width: 640px) 45vw, 94vw" width="${card.image.width}" height="${card.image.height}" loading="lazy" decoding="async" alt="" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.035]" style="object-position:${card.position}; filter:saturate(0.95) brightness(1.08);">
                                             <span class="absolute left-3 top-3 rounded-full bg-er-green px-3 py-1 text-[10px] font-black text-er-surface shadow-sm">${card.badge}</span>
                                         </div>
                                         <div class="flex flex-1 flex-col pt-5">
-                                            <h3 class="text-[1.05rem] font-black leading-snug tracking-[-0.01em] text-er-inkSoft break-keep">${card.title}</h3>
+                                            <h3 class="text-[1.375rem] font-extrabold leading-snug tracking-[-0.035em] text-er-inkSoft break-keep">${card.title}</h3>
                                             <p class="mt-3 text-sm font-medium leading-7 text-[#696a62] break-keep">${card.text}</p>
                                             ${card.participation ? renderHomeParticipation(card.participation) : `
                                                 <div class="mt-auto pt-6">
@@ -411,18 +439,15 @@ function renderHome() {
                             </div>
                         </div>
 
-                        <div class="lg:border-l lg:border-er-sand lg:pl-12">
+                        <div class="rounded-xl bg-[#ebeee3] px-6 py-10 sm:p-10 lg:p-14">
                             <p class="text-sm font-black text-[#7a766a]">함께한 사람들의 이야기</p>
-                            <h2 class="mt-3 text-2xl font-black tracking-[-0.02em] text-er-inkSoft break-keep sm:text-3xl lg:text-[2rem]">변화를 경험한 사람들의 진솔한 후기</h2>
+                            <h2 class="mt-3 text-3xl font-extrabold leading-tight tracking-[-0.04em] text-[#36472f] break-keep lg:text-[2.5rem]">변화를 경험한 사람들의 진솔한 후기</h2>
 
-                            <div class="mt-7 space-y-5">
+                            <div class="mt-8 grid gap-8 lg:grid-cols-3">
                                 ${testimonials.map((item) => `
-                                    <article class="relative rounded-2xl border border-er-sand bg-[#fbf8f1] p-5 pr-16 shadow-[0_14px_38px_rgba(94,77,47,0.06)] sm:p-6 sm:pr-20">
-                                        <div class="absolute right-5 top-5 flex h-12 w-12 items-center justify-center rounded-full bg-[#f1eadf] text-3xl font-black leading-none text-[#cabc9e]">
-                                            &rdquo;
-                                        </div>
-                                        <p class="text-sm font-bold leading-8 text-[#3e4039] break-keep">“${item.quote}”</p>
-                                        <div class="mt-5 flex items-end justify-between gap-4 border-t border-[#eadfce] pt-4">
+                                    <article class="flex flex-col border-t border-[#bec8b2] pt-6">
+                                        <p class="mb-6 text-base font-semibold leading-8 text-[#3e4039] break-keep">“${item.quote}”</p>
+                                        <div class="mt-auto flex items-center justify-between gap-4">
                                             <p class="text-sm font-extrabold text-er-muted break-keep">${item.person} <span class="mx-2 text-[#cfc5b6]">|</span> ${item.label}</p>
                                             <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#e7efdc] text-sm font-black text-er-green ring-4 ring-er-surface">${item.avatar}</div>
                                         </div>
@@ -430,12 +455,6 @@ function renderHome() {
                                 `).join('')}
                             </div>
 
-                            <div class="mt-5 flex items-center justify-center gap-4 text-[#b8ad9d]" aria-hidden="true">
-                                <i class="fas fa-chevron-left text-xs"></i>
-                                <span class="h-2.5 w-2.5 rounded-full bg-er-green"></span>
-                                <span class="h-2.5 w-2.5 rounded-full bg-[#d9d1c5]"></span>
-                                <i class="fas fa-chevron-right text-xs"></i>
-                            </div>
                         </div>
                     </div>
 
