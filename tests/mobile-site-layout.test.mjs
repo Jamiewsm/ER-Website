@@ -7,7 +7,7 @@ const homeSource = readFileSync(new URL('../js/sections/home.js', import.meta.ur
 const programsSource = readFileSync(new URL('../js/sections/programs.js', import.meta.url), 'utf8');
 
 test('home mobile layout keeps trust stats compact and program cards touch-friendly', () => {
-  assert.match(homeSource, /grid grid-cols-2[^"\n]*md:grid-cols-4/);
+  assert.match(homeSource, /grid grid-cols-2[^"\n]*md:grid-cols-3/);
   assert.match(homeSource, /mt-8 grid gap-4 sm:grid-cols-2/);
   assert.match(homeSource, /inline-flex min-h-11 w-full items-center justify-center rounded-xl/);
   assert.doesNotMatch(homeSource, /관계·부부 코칭 보기/);

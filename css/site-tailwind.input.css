@@ -2,3 +2,68 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* The static layout also serves reduced-motion readers. */
+.seminar-hosts { display: flex; flex-direction: column; }
+.seminar-hosts button { display: none; order: 1; margin-top: 1rem; }
+.seminar-hosts button[aria-expanded="true"] span:first-child,
+.seminar-hosts button[aria-expanded="false"] span:last-child,
+.seminar-track ul[aria-hidden] { display: none; }
+.seminar-track ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem 2rem;
+    padding: 0 1.25rem;
+    margin: auto;
+    max-width: 76rem;
+    color: #526249;
+    font-size: clamp(1rem, 1.5vw, 1.35rem);
+    font-weight: 650;
+    letter-spacing: -.025em;
+    text-align: center;
+    word-break: keep-all;
+}
+@keyframes er-seminar-scroll {
+    to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .seminar-hosts button { display: block; }
+    .seminar-hosts button[aria-expanded="false"] + div {
+        overflow: hidden;
+        max-width: 100%;
+        mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+    }
+    .seminar-hosts button[aria-expanded="false"] + div .seminar-track {
+        display: flex;
+        width: max-content;
+        animation: er-seminar-scroll 85s linear infinite;
+    }
+    .seminar-hosts button[aria-expanded="false"] + div ul {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: space-around;
+        min-width: 100vw;
+        max-width: none;
+        padding: 0;
+        gap: 0;
+        white-space: nowrap;
+    }
+    .seminar-track li { position: relative; }
+    .seminar-hosts button[aria-expanded="false"] + div li { padding-inline: 2.5em 1.5em; }
+    .seminar-hosts button[aria-expanded="false"] + div li::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        right: 0;
+        width: .25em;
+        height: .25em;
+        background: #a7ad91;
+        transform: rotate(45deg);
+    }
+}
+@media (hover: hover) {
+    .seminar-hosts button[aria-expanded="false"] + div:hover .seminar-track {
+        animation-play-state: paused;
+    }
+}
