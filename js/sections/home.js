@@ -90,7 +90,7 @@ function renderHome() {
             badge: '교회·기관',
             title: '부부 세미나',
             text: '교회·기관이 교인 부부를 위해 개최를 요청하는 세미나입니다. 개인 부부는 상담·코칭으로 신청합니다.',
-            price: '개최 맞춤 안내',
+            price: '비용은 강의 시간과 인원에 따라 달라집니다',
             image: images.couple,
             position: 'center top',
             button: '부부 세미나 안내',
@@ -100,7 +100,7 @@ function renderHome() {
             badge: '교회·기관',
             title: '부모교육 세미나',
             text: '교회·기관이 부모님들을 위해 개최를 요청하는 세미나입니다. 개인은 우리자녀 기질상담·4주 부모교육 워크숍으로 신청합니다.',
-            price: '개최 맞춤 안내',
+            price: '비용은 강의 시간과 인원에 따라 달라집니다',
             image: images.parenting,
             position: 'center top',
             button: '부모교육 세미나 안내',
@@ -110,7 +110,7 @@ function renderHome() {
             badge: '사역팀',
             title: '사역팀 팀워크 세미나',
             text: '목사·전도사·평신도 사역자가 함께 일할 때의 소통·역할·갈등을 다룹니다. 교인 대상 부모·부부 세미나와는 별도입니다.',
-            price: '맞춤 견적',
+            price: '워크숍 2시간 $500부터 · 6시간 $1,300부터',
             image: images.team,
             position: 'center',
             button: '사역팀 팀워크 안내',
@@ -422,7 +422,7 @@ function renderHome() {
                                             <p class="mt-3 text-sm font-medium leading-7 text-[#696a62] break-keep">${card.text}</p>
                                             ${card.participation ? renderHomeParticipation(card.participation) : `
                                                 <div class="mt-auto pt-6">
-                                                    <p class="text-base font-black text-er-inkSoft break-keep">${card.price}</p>
+                                                    <p class="text-sm font-normal leading-6 text-er-body break-keep">${card.price}</p>
                                                     <button onclick="${card.action}" class="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-[#dccfbc] bg-er-surface px-4 py-3 text-sm font-extrabold text-er-inkSoft transition-all hover:border-er-green hover:bg-er-green hover:text-er-surface">${card.button}</button>
                                                 </div>
                                             `}

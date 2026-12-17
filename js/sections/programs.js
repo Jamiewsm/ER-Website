@@ -195,7 +195,7 @@ function updateProgramView(filterType) {
                 </div>
                 <h4 class="text-base font-bold text-gray-900 mb-2">${c.t}</h4>
                 <p class="text-gray-500 text-xs leading-relaxed mb-4 flex-grow break-keep whitespace-pre-line">${c.d}</p>
-                <p class="text-sm font-extrabold text-er-dark mb-5">${c.p || ''}</p>
+                <p class="text-sm font-normal text-er-dark mb-5">${c.p || ''}</p>
                 <p class="text-[11px] text-gray-500 mb-5 break-keep"><span class="font-bold text-er-dark">기대 효과:</span> ${c.o || ''}</p>
                 ${c.href
                     ? `<a href="${c.href}" class="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-er-sand px-4 text-xs font-bold text-er-green hover:bg-er-greenTint">프로그램 안내</a>`
