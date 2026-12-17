@@ -18,7 +18,7 @@ test('main-site identity is church and Christian ministry focused', () => {
   assert.match(indexHtml, /목회자·선교사 사역지원/);
   assert.match(indexHtml, /assets\/er-social-share-landing\.jpg/);
   assert.match(homeSource, /기독교 에니어그램으로 회복을 배우는 곳/);
-  assert.match(homeSource, /가정과 교회 공동체 안에서 관계와 소명을 회복/);
+  assert.match(homeSource, /그리스도의 복음 안에서 하나님이 주신 고유한 아름다움을 회복하여 사람을 살리고 공동체를 세우며 세상을 섬기는 여정/);
   assert.match(homeSource, /\/teamwork-seminar/);
   assert.match(homeSource, /교인 대상 부모·부부 세미나와는 별도/);
 });
