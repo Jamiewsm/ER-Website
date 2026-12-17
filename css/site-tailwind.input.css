@@ -15,7 +15,7 @@
     justify-content: center;
     gap: clamp(.6rem, 1.4vw, 1.25rem);
 }
-#seminar-hosts-title svg { width: clamp(2.75rem, 12vw, 6.25rem); color: #899365; }
+#seminar-hosts-title svg { width: clamp(2.75rem, 12vw, 6.25rem); @apply text-er-green/80; }
 #seminar-hosts-title svg:last-child { transform: scaleX(-1); }
 .seminar-track li {
     display: flex;
@@ -35,7 +35,7 @@
     padding: 0 1.25rem;
     margin: auto;
     max-width: 76rem;
-    color: #526249;
+    @apply text-er-greenDark;
     font-size: clamp(1rem, 1.5vw, 1.35rem);
     font-weight: 650;
     letter-spacing: -.025em;
@@ -85,7 +85,7 @@
         right: 0;
         width: .25em;
         height: .25em;
-        background: #a7ad91;
+        @apply bg-er-green/55;
         transform: rotate(45deg);
     }
 }

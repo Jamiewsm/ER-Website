@@ -87,7 +87,7 @@ function renderHome() {
     const oliveBranch = `<svg aria-hidden="true" viewBox="0 0 100 40" fill="currentColor">
         <path d="M2 22H49Q73 22 96 5M51 22Q74 24 88 32" fill="none" stroke="currentColor" stroke-width="1.2"/>
         <path d="M49 22Q34 20 31 9Q44 10 49 22M55 22Q40 24 37 33Q50 33 55 22M66 20Q52 14 52 3Q64 7 66 20M76 16Q80 3 99 3Q93 14 76 16M71 24Q87 22 94 35Q80 35 71 24"/>
-        <ellipse cx="66" cy="30" rx="4.5" ry="6" transform="rotate(-32 66 30)" fill="#b29962"/>
+        <ellipse cx="66" cy="30" rx="4.5" ry="6" transform="rotate(-32 66 30)" class="fill-er-greenDark"/>
     </svg>`;
 
     const images = {
@@ -350,8 +350,8 @@ function renderHome() {
                     ${stats.map((stat, index) => `
                         <div class="border-white/20 px-2 py-4 text-center sm:px-5 sm:py-6 ${index === 0 ? 'col-span-2 border-b md:col-span-1 md:border-b-0' : 'md:border-l'} ${index === 2 ? 'border-l' : ''}">
                             <p class="text-2xl font-extrabold text-er-surface lg:text-3xl">${stat.value}</p>
-                            <p class="mt-1 text-sm font-medium text-[#e5eadc] break-keep">${stat.label}</p>
-                            ${stat.date ? `<p class="mt-1 text-xs text-[#e5eadc]">${stat.date}</p>` : ''}
+                            <p class="mt-1 text-sm font-medium text-er-surface/90 break-keep">${stat.label}</p>
+                            ${stat.date ? `<p class="mt-1 text-xs text-er-surface/90">${stat.date}</p>` : ''}
                         </div>
                     `).join('')}
                 </div>
