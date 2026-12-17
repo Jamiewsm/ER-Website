@@ -7,17 +7,17 @@ Git `main`, feature branch, 수동 wrangler deploy 가 서로 다를 수 있으�
 
 ---
 
-## Live state (마지막 배포 검증: 2026-12-17T15:41:29Z)
+## Live state (마지막 배포 검증: 2026-12-17T15:53:34Z)
 
 | Surface | Git ref (의도) | Live SHA / fingerprint | Deployed at (UTC) | Method | Notes |
 |---------|----------------|------------------------|-------------------|--------|-------|
-| **Site** (landing, menu, home, child-type-test shell) | `source` @ `0cacd8c0a40066aa9ab48178c86ff9b8fdd22ae8` | source `0cacd8c0a40066aa9ab48178c86ff9b8fdd22ae8`; live guard passed | 2026-12-17T15:41:29Z | GitHub Actions Deploy Production | guard success; [run](https://github.com/Jamiewsm/ER-Website/actions/runs/50091386926/attempts/1); merged PR #287: fix(site): 사역팀 팀워크 세미나 요금 통일 |
+| **Site** (landing, menu, home, child-type-test shell) | `source` @ `86da3cef6d154ca51260b05b4484a6f990628314` | source `86da3cef6d154ca51260b05b4484a6f990628314`; live guard passed | 2026-12-17T15:53:34Z | GitHub Actions Deploy Production | guard success; [run](https://github.com/Jamiewsm/ER-Website/actions/runs/50093866479/attempts/1); merged PR #289: feat(site): 참여 실적 띠와 프로그램 썸네일 개선 |
 | **Test runtime** | `source` @ `1eccb6d341c915b7de1d15f7b2d0d20b29fa4200` | source `1eccb6d341c915b7de1d15f7b2d0d20b29fa4200`; live guard passed | 2026-12-06T00:58:03Z | GitHub Actions Deploy Production | guard success; [run](https://github.com/Jamiewsm/ER-Website/actions/runs/47590522022/attempts/1); merged PR #261: feat(test): typing-session accuracy proposals (Anara unfinished items) |
 | **Supabase Edge — 신청 관련 2함수** | 서버 source `34a7a2709a27c3dfd7c5769f06e7b7a4d7bb0b52` (#174/#175); 이후 #176/#173은 함수 코드 변경 없음 | `submit-application` v36 / `notify-program-application` v22; ACTIVE, source 13파일 일치 | submit 2026-10-15T00:26:54.944Z / notify 00:26:59.672Z | Supabase MCP Edge Function 배포 | project `osdynbadhtfgoxilgmpy`; JWT false/true 보존; 웹 배포와 분리 |
 
 ### Drift 요약
 
-- **Site:** source `0cacd8c0a40066aa9ab48178c86ff9b8fdd22ae8`; 2026-12-17T15:41:29Z live guard success. [배포 실행](https://github.com/Jamiewsm/ER-Website/actions/runs/50091386926/attempts/1)과 원장 PR 병합 커밋을 구분한다.
+- **Site:** source `86da3cef6d154ca51260b05b4484a6f990628314`; 2026-12-17T15:53:34Z live guard success. [배포 실행](https://github.com/Jamiewsm/ER-Website/actions/runs/50093866479/attempts/1)과 원장 PR 병합 커밋을 구분한다.
 - **Test runtime:** source `1eccb6d341c915b7de1d15f7b2d0d20b29fa4200`; 2026-12-06T00:58:03Z test-only guard success. [배포 실행](https://github.com/Jamiewsm/ER-Website/actions/runs/47590522022/attempts/1).
 - **Supabase 신청 함수:** 웹 CI와 별도로 submit v36 / notify v22를 배포하고 source 13파일 및 기존 JWT false/true를 대조했다. 기존 신청·학생 데이터 변경이나 실제 신청·메일 발송은 하지 않았다.
 - **CI ledger 저장:** 보호된 main에 직접 push하지 않고 CI 원장 PR로 저장한다. 이전 GH006 실패 기록은 아래 배포 이력에 보존한다.
@@ -103,6 +103,12 @@ Git `main`, feature branch, 수동 wrangler deploy 가 서로 다를 수 있으�
 - Source: `0cacd8c0a40066aa9ab48178c86ff9b8fdd22ae8`. 검증 시각이며 별도 실제 upload 완료 시각을 추정하지 않는다.
 - Site job: success; Test job: skipped. 성공한 트랙만 위 표를 갱신한다.
 - [배포 및 guard 로그](https://github.com/Jamiewsm/ER-Website/actions/runs/50091386926/attempts/1), by auto-merge. merged PR #287: fix(site): 사역팀 팀워크 세미나 요금 통일
+
+<!-- deploy-run:https://github.com/Jamiewsm/ER-Website/actions/runs/50093866479/attempts/1 -->
+### 2026-12-17T15:53:34Z — deploy site
+- Source: `86da3cef6d154ca51260b05b4484a6f990628314`. 검증 시각이며 별도 실제 upload 완료 시각을 추정하지 않는다.
+- Site job: success; Test job: skipped. 성공한 트랙만 위 표를 갱신한다.
+- [배포 및 guard 로그](https://github.com/Jamiewsm/ER-Website/actions/runs/50093866479/attempts/1), by auto-merge. merged PR #289: feat(site): 참여 실적 띠와 프로그램 썸네일 개선
 
 ## 갱신 템플릿 (배포 후 복사)
 
