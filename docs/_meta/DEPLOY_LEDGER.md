@@ -7,17 +7,17 @@ Git `main`, feature branch, 수동 wrangler deploy 가 서로 다를 수 있으�
 
 ---
 
-## Live state (마지막 배포 검증: 2026-12-06T00:58:03Z)
+## Live state (마지막 배포 검증: 2026-12-17T11:40:11Z)
 
 | Surface | Git ref (의도) | Live SHA / fingerprint | Deployed at (UTC) | Method | Notes |
 |---------|----------------|------------------------|-------------------|--------|-------|
-| **Site** (landing, menu, home, child-type-test shell) | `source` @ `0d4898db1fd84e96cabb6c5f9295494af684d668` | source `0d4898db1fd84e96cabb6c5f9295494af684d668`; live guard passed | 2026-11-14T09:58:58Z | GitHub Actions Deploy Production | guard success; [run](https://github.com/Jamiewsm/ER-Website/actions/runs/43582987591/attempts/1); merged PR #244: fix(site): split couple and teamwork program pages |
+| **Site** (landing, menu, home, child-type-test shell) | `source` @ `ab6ac92bfbc9066e4abdb8ddc980852b9c5a8074` | source `ab6ac92bfbc9066e4abdb8ddc980852b9c5a8074`; live guard passed | 2026-12-17T11:40:11Z | GitHub Actions Deploy Production | guard success; [run](https://github.com/Jamiewsm/ER-Website/actions/runs/50044119218/attempts/1); merged PR #263: 메인페이지 히어로 문구 변경 |
 | **Test runtime** | `source` @ `1eccb6d341c915b7de1d15f7b2d0d20b29fa4200` | source `1eccb6d341c915b7de1d15f7b2d0d20b29fa4200`; live guard passed | 2026-12-06T00:58:03Z | GitHub Actions Deploy Production | guard success; [run](https://github.com/Jamiewsm/ER-Website/actions/runs/47590522022/attempts/1); merged PR #261: feat(test): typing-session accuracy proposals (Anara unfinished items) |
 | **Supabase Edge — 신청 관련 2함수** | 서버 source `34a7a2709a27c3dfd7c5769f06e7b7a4d7bb0b52` (#174/#175); 이후 #176/#173은 함수 코드 변경 없음 | `submit-application` v36 / `notify-program-application` v22; ACTIVE, source 13파일 일치 | submit 2026-10-15T00:26:54.944Z / notify 00:26:59.672Z | Supabase MCP Edge Function 배포 | project `osdynbadhtfgoxilgmpy`; JWT false/true 보존; 웹 배포와 분리 |
 
 ### Drift 요약
 
-- **Site:** source `0d4898db1fd84e96cabb6c5f9295494af684d668`; 2026-11-14T09:58:58Z live guard success. [배포 실행](https://github.com/Jamiewsm/ER-Website/actions/runs/43582987591/attempts/1)과 원장 PR 병합 커밋을 구분한다.
+- **Site:** source `ab6ac92bfbc9066e4abdb8ddc980852b9c5a8074`; 2026-12-17T11:40:11Z live guard success. [배포 실행](https://github.com/Jamiewsm/ER-Website/actions/runs/50044119218/attempts/1)과 원장 PR 병합 커밋을 구분한다.
 - **Test runtime:** source `1eccb6d341c915b7de1d15f7b2d0d20b29fa4200`; 2026-12-06T00:58:03Z test-only guard success. [배포 실행](https://github.com/Jamiewsm/ER-Website/actions/runs/47590522022/attempts/1).
 - **Supabase 신청 함수:** 웹 CI와 별도로 submit v36 / notify v22를 배포하고 source 13파일 및 기존 JWT false/true를 대조했다. 기존 신청·학생 데이터 변경이나 실제 신청·메일 발송은 하지 않았다.
 - **CI ledger 저장:** 보호된 main에 직접 push하지 않고 CI 원장 PR로 저장한다. 이전 GH006 실패 기록은 아래 배포 이력에 보존한다.
@@ -67,6 +67,12 @@ Git `main`, feature branch, 수동 wrangler deploy 가 서로 다를 수 있으�
 - Source: `1eccb6d341c915b7de1d15f7b2d0d20b29fa4200`. 검증 시각이며 별도 실제 upload 완료 시각을 추정하지 않는다.
 - Site job: skipped; Test job: success. 성공한 트랙만 위 표를 갱신한다.
 - [배포 및 guard 로그](https://github.com/Jamiewsm/ER-Website/actions/runs/47590522022/attempts/1), by auto-merge. merged PR #261: feat(test): typing-session accuracy proposals (Anara unfinished items)
+
+<!-- deploy-run:https://github.com/Jamiewsm/ER-Website/actions/runs/50044119218/attempts/1 -->
+### 2026-12-17T11:40:11Z — deploy site
+- Source: `ab6ac92bfbc9066e4abdb8ddc980852b9c5a8074`. 검증 시각이며 별도 실제 upload 완료 시각을 추정하지 않는다.
+- Site job: success; Test job: skipped. 성공한 트랙만 위 표를 갱신한다.
+- [배포 및 guard 로그](https://github.com/Jamiewsm/ER-Website/actions/runs/50044119218/attempts/1), by auto-merge. merged PR #263: 메인페이지 히어로 문구 변경
 
 ## 갱신 템플릿 (배포 후 복사)
 
