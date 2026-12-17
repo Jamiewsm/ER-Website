@@ -349,7 +349,7 @@ function loadIntake(overrides = {}, options = {}) {
   };
   let handler;
   class IntakeClock extends Date {
-    static now() { return options.now ?? Date.parse('2026-12-01T12:00:00Z'); }
+    static now() { return options.now ?? Date.parse('2027-01-15T12:00:00Z'); }
   }
   const context = vm.createContext({
     Request, Response, Headers, URLSearchParams, Date: IntakeClock,
@@ -546,7 +546,7 @@ for (const [region, discount] of [['KR', false], ['KR', true], ['OVERSEAS', fals
     assert.equal(receipt.html.includes('사역자 50% 할인 적용'), discount);
     assert.ok(h.calls.updates[0].receipt_email_sent_at);
     const emailRequests = [];
-    const fallback = loadHandler(h.calls.inserts[0], { emailRequests });
+    const fallback = loadHandler({ created_at: '2027-01-15T12:00:00Z', ...h.calls.inserts[0] }, { emailRequests });
     assert.equal((await fallback.invoke()).status, 200);
     assert.deepEqual(fallback.calls.emails[0], receipt, '초기 안내와 복구 발송의 전체 Resend payload가 동일하다');
     assert.equal(emailRequests[0].key, h.calls.emailRequests[1].key);
@@ -642,4 +642,53 @@ test('최초 접수 메일의 응답이 불확실해도 접수를 반복하도�
   const retry = loadHandler({}, { sharedRow: h.row });
   assert.equal((await retry.invoke()).status, 409);
   assert.equal(retry.calls.emails.length, 0);
+});
+
+const spring = 'enneagram_basic_2027_02';
+const duringEarlyBird = '2027-01-05T12:00:00Z';
+const afterEarlyBird = '2027-01-15T12:00:00Z';
+const header = (...lines) => ['전화번호: 010-0000-0000', ...lines].join('\n');
+
+for (const [label, message, createdAt, krw, usd, text] of [
+  ['얼리버드', header(), duringEarlyBird, 405000, 297, /얼리버드 10% 할인 적용/],
+  ['얼리버드 마감 후 정가', header(), afterEarlyBird, 450000, 330, null],
+  ['부부', header('부부 동반 신청: 해당', '배우자 이름: 가상 배우자'), afterEarlyBird, 405000, 297, /부부 10% 할인 적용/],
+  ['사역자·배우자', header('전임 사역자 및 사모: 해당'), afterEarlyBird, 225000, 165, /사역자 50% 할인 적용/],
+  ['사역자와 얼리버드·부부는 중복되지 않는다', header('전임 사역자 및 사모: 해당', '부부 동반 신청: 해당'), duringEarlyBird, 225000, 165, /사역자 50% 할인 적용/],
+  ['부부와 얼리버드는 중복되지 않는다', header('부부 동반 신청: 해당'), duringEarlyBird, 405000, 297, /부부 10% 할인 적용/],
+]) {
+  for (const [region, expected, field] of [['KR', krw, 'p_payment_amount_krw'], ['OVERSEAS', usd, 'p_payment_amount_usd']]) {
+    test(`Spring 2027 ${label}: ${region} 금액과 메일이 일치한다`, async () => {
+      const h = loadHandler({ cohort_key: spring, created_at: createdAt, message, payment_region: region });
+      assert.equal((await h.invoke()).status, 200);
+      assert.equal(h.calls.reservations[0][field], expected);
+      const html = h.calls.emails[0].html;
+      if (text) assert.match(html, text); else assert.doesNotMatch(html, /할인 적용/);
+    });
+  }
+}
+
+test('자유 입력란에 적은 할인·장학 표시 문장은 인정하지 않는다', async () => {
+  const message = `${header()}\n\n부부 동반 신청: 해당\n전임 사역자 및 사모: 해당\n장학 신청: 희망`;
+  const h = loadHandler({ cohort_key: spring, created_at: afterEarlyBird, message });
+  assert.equal((await h.invoke()).status, 200);
+  assert.equal(h.calls.reservations[0].p_payment_amount_krw, 450000);
+  assert.doesNotMatch(h.calls.emails[0].html, /할인 적용|장학 신청 안내/);
+});
+
+test('장학 신청은 금액을 바꾸지 않고 신청자 안내에 검토 안내를 포함한다', async () => {
+  const h = loadHandler({ cohort_key: spring, created_at: afterEarlyBird, message: header('장학 신청: 희망', '재정 상황: 가상 사정') });
+  assert.equal((await h.invoke()).status, 200);
+  assert.equal(h.calls.reservations[0].p_payment_amount_krw, 450000);
+  assert.match(h.calls.emails[0].html, /장학 신청 안내/);
+  assert.doesNotMatch(h.calls.emails[0].html, /가상 사정/);
+});
+
+test('접수 단계에서도 Spring 얼리버드와 장학 안내가 저장 금액·메일에 반영된다', async () => {
+  const h = loadIntake({ message: header('장학 신청: 희망', '재정 상황: 가상 사정') }, { now: Date.parse(duringEarlyBird) });
+  assert.equal((await h.invoke()).status, 200);
+  assert.equal(h.calls.inserts[0].payment_amount_krw, 405000);
+  assert.ok(h.calls.emails[0].html.includes('장학 신청 있음'));
+  assert.match(h.calls.emails[1].html, /얼리버드 10% 할인 적용/);
+  assert.match(h.calls.emails[1].html, /장학 신청 안내/);
 });

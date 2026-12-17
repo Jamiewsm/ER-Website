@@ -14,32 +14,88 @@ export const BASIC_COURSE_JULY_KEY = BASIC_COURSE_PROGRAM_KEY;
 /** @deprecated 기존 Edge Function 호환용 */
 export const BASIC_COURSE_JULY_MAX_SEATS = 8;
 
+export type BasicCourseDiscountKind = 'ministry' | 'couple' | 'early_bird';
+
 export type BasicCourseOctoberPricing = {
   overseasPriceUsd: number;
   bankTransferPriceKrw: number;
   amountUsd: number;
   amountKrw: number;
   ministryDiscountRate: number;
+  discountRate: number;
+  discountKind: BasicCourseDiscountKind | null;
 };
 
-// 기존 접수분에도 적용할 수 있도록 폼이 저장한 체크 표시 한 줄만 인정한다.
-export function ministryDiscountRate(message: unknown): number {
-  return typeof message === 'string'
-    && message.split(/\r?\n/).some((line) => line.trim() === '전임 사역자 및 사모: 해당')
-    ? 0.5
-    : 0;
+export const BASIC_COURSE_MINISTRY_DISCOUNT_RATE = 0.5;
+export const BASIC_COURSE_COUPLE_DISCOUNT_RATE = 0.1;
+export const BASIC_COURSE_EARLY_BIRD_DISCOUNT_RATE = 0.1;
+
+// 얼리버드는 접수 시각이 기수별 마감 이내일 때만 적용한다. (사이트 program-catalog.js와 같은 값)
+const BASIC_COURSE_EARLY_BIRD_DEADLINES: Record<string, string> = {
+  [BASIC_COURSE_SPRING_2027_COHORT_KEY]: '2027-01-10T23:59:59-08:00',
+};
+
+// 폼이 저장하는 헤더 블록(첫 빈 줄 전까지)의 한 줄 표시만 인정한다.
+// 자유 입력란에 같은 문장을 적어 할인을 만들 수 없게 한다.
+function hasFormMarkerLine(message: unknown, marker: string): boolean {
+  if (typeof message !== 'string') return false;
+  for (const line of message.split(/\r?\n/)) {
+    if (line.trim() === '') return false;
+    if (line.trim() === marker) return true;
+  }
+  return false;
 }
 
-export function basicCourseOctoberPricing(message?: unknown): BasicCourseOctoberPricing {
+export function ministryDiscountRate(message: unknown): number {
+  return hasFormMarkerLine(message, '전임 사역자 및 사모: 해당') ? BASIC_COURSE_MINISTRY_DISCOUNT_RATE : 0;
+}
+
+export function coupleDiscountRate(message: unknown): number {
+  return hasFormMarkerLine(message, '부부 동반 신청: 해당') ? BASIC_COURSE_COUPLE_DISCOUNT_RATE : 0;
+}
+
+export function scholarshipRequested(message: unknown): boolean {
+  return hasFormMarkerLine(message, '장학 신청: 희망');
+}
+
+export function earlyBirdDiscountRate(cohortKey?: string | null, appliedAt?: number | string | Date | null): number {
+  const deadline = Date.parse(BASIC_COURSE_EARLY_BIRD_DEADLINES[String(cohortKey || '')] || '');
+  if (!Number.isFinite(deadline)) return 0;
+  const at = appliedAt == null ? Date.now() : new Date(appliedAt).getTime();
+  return Number.isFinite(at) && at <= deadline ? BASIC_COURSE_EARLY_BIRD_DISCOUNT_RATE : 0;
+}
+
+// 할인은 중복 적용하지 않고 가장 큰 하나만 적용한다.
+export function basicCourseDiscount(
+  message?: unknown,
+  cohortKey?: string | null,
+  appliedAt?: number | string | Date | null,
+): { kind: BasicCourseDiscountKind | null; rate: number } {
+  const candidates: Array<{ kind: BasicCourseDiscountKind; rate: number }> = [
+    { kind: 'ministry', rate: ministryDiscountRate(message) },
+    { kind: 'couple', rate: coupleDiscountRate(message) },
+    { kind: 'early_bird', rate: earlyBirdDiscountRate(cohortKey, appliedAt) },
+  ];
+  const best = candidates.reduce((top, item) => (item.rate > top.rate ? item : top), { kind: null as BasicCourseDiscountKind | null, rate: 0 });
+  return best.rate > 0 ? best : { kind: null, rate: 0 };
+}
+
+export function basicCourseOctoberPricing(
+  message?: unknown,
+  cohortKey?: string | null,
+  appliedAt?: number | string | Date | null,
+): BasicCourseOctoberPricing {
   const overseasPriceUsd = 330;
   const bankTransferPriceKrw = 450000;
-  const discountRate = ministryDiscountRate(message);
+  const { kind, rate } = basicCourseDiscount(message, cohortKey, appliedAt);
   return {
     overseasPriceUsd,
     bankTransferPriceKrw,
-    amountUsd: overseasPriceUsd * (1 - discountRate),
-    amountKrw: bankTransferPriceKrw * (1 - discountRate),
-    ministryDiscountRate: discountRate,
+    amountUsd: Math.round(overseasPriceUsd * (1 - rate) * 100) / 100,
+    amountKrw: Math.round(bankTransferPriceKrw * (1 - rate)),
+    ministryDiscountRate: kind === 'ministry' ? rate : 0,
+    discountRate: rate,
+    discountKind: kind,
   };
 }
 
@@ -54,6 +110,8 @@ export type GrowthCoursePricing = {
   amountUsd: null;
   amountKrw: number;
   ministryDiscountRate: number;
+  discountRate: number;
+  discountKind: BasicCourseDiscountKind | null;
   installmentMonths: number;
   monthlyAmountKrw: number;
 };
@@ -68,6 +126,8 @@ export function growthCoursePricing(message?: unknown): GrowthCoursePricing {
     amountUsd: null,
     amountKrw,
     ministryDiscountRate: discountRate,
+    discountRate,
+    discountKind: discountRate > 0 ? 'ministry' : null,
     installmentMonths: 3,
     monthlyAmountKrw: amountKrw / 3,
   };

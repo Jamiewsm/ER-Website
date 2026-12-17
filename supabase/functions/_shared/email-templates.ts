@@ -17,6 +17,7 @@ export function adminApplicationNoticeHtml(input: {
   paymentPreference?: string;
   installmentPreference?: string;
   pricing?: CoursePricingInfo;
+  scholarshipRequested?: boolean;
 }): string {
   const lines = [
     `<p><strong>신규 신청</strong> (${escapeHtml(input.programKey)})</p>`,
@@ -28,6 +29,7 @@ export function adminApplicationNoticeHtml(input: {
     input.pricing
       ? `<p>안내 금액: <strong>${input.paymentRegion === 'KR' ? `₩${formatKrw(input.pricing.amountKrw)}` : `$${input.pricing.amountUsd}`}</strong></p>${ministryDiscountHtml(input.pricing, input.paymentRegion === 'KR')}`
       : '',
+    input.scholarshipRequested ? '<p><strong>장학 신청 있음</strong> — 아래 메시지의 재정 상황을 확인해 주세요.</p>' : '',
     `<p>유입: ${escapeHtml(input.source || '-')}</p>`,
     `<pre style="white-space:pre-wrap;font-family:inherit">${escapeHtml(input.message || '(없음)')}</pre>`,
     `<p style="color:#666;font-size:12px">ID: ${escapeHtml(input.applicationId)}</p>`,
@@ -86,6 +88,7 @@ export function programApplicationConfirmationHtml(input: {
   paymentRegion?: string;
   paymentPreference?: string;
   installmentPreference?: string;
+  scholarshipRequested?: boolean;
 }): string {
   const p = input.pricing;
   const isGrowth = 'installmentMonths' in p;
@@ -99,7 +102,7 @@ export function programApplicationConfirmationHtml(input: {
     : installmentPreferenceCopy(input.installmentPreference);
   const courseDetails = isGrowth
     ? '수업 일정과 반 배정은 담당자가 확인 후 안내해 드립니다.'
-    : '반당 학생 정원은 7명이며, 10월에는 A·B반 운영을 준비하고 있습니다. 수업 일정과 반 배정은 담당자가 안내해 드립니다.';
+    : '수업 일정과 반 배정은 담당자가 안내해 드립니다.';
   return wrapEmail(
     '신청 접수 및 등록 안내',
     `
@@ -110,6 +113,7 @@ export function programApplicationConfirmationHtml(input: {
         <tr><td style="padding:18px 20px">총 납부 금액 (${isKorea ? 'KRW' : 'USD'})<br><strong style="font-size:24px;color:#17634b">${amount}</strong></td></tr>
       </table>
       ${ministryDiscountHtml(p, isKorea)}
+      ${scholarshipNoticeHtml(input.scholarshipRequested)}
       ${installment ? `<p>${escapeHtml(installment)}</p>` : ''}
       <h2>결제 방법</h2>
       <ul>${methods}</ul>
@@ -134,10 +138,23 @@ export function programApplicationConfirmationHtml(input: {
   );
 }
 
+const DISCOUNT_LABELS: Record<string, string> = {
+  ministry: '사역자',
+  couple: '부부',
+  early_bird: '얼리버드',
+};
+
 function ministryDiscountHtml(pricing: CoursePricingInfo, isKorea: boolean): string {
-  if (!pricing.ministryDiscountRate) return '';
+  const rate = pricing.discountRate || pricing.ministryDiscountRate;
+  if (!rate) return '';
+  const label = DISCOUNT_LABELS[pricing.discountKind || 'ministry'] || '할인';
   const regular = isKorea ? `₩${formatKrw(pricing.bankTransferPriceKrw)}` : `$${pricing.overseasPriceUsd}`;
-  return `<p>사역자 ${pricing.ministryDiscountRate * 100}% 할인 적용 · 정가 <s>${regular}</s></p>`;
+  return `<p>${label} ${Math.round(rate * 100)}% 할인 적용 · 정가 <s>${regular}</s></p>`;
+}
+
+function scholarshipNoticeHtml(requested?: boolean): string {
+  if (!requested) return '';
+  return '<p style="background:#fff8e6;border:1px solid #f0e2b8;padding:12px 14px"><strong>장학 신청 안내</strong><br>장학 신청이 함께 접수되었습니다. 담당자가 재정 상황을 살펴본 뒤 별도로 연락드리며, 장학이 반영된 수강료는 그때 안내해 드립니다. 위 금액은 장학 반영 전 금액이므로, 결과 안내를 받으신 뒤 납부해 주세요.</p>';
 }
 
 function buildUsPaymentMethodsHtml(payment: BasicCourseManualPaymentInfo, preference?: string): string {

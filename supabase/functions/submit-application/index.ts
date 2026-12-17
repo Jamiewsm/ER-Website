@@ -11,6 +11,7 @@ import {
   BASIC_COURSE_PROGRAM_KEY,
   basicCourseManualPaymentFromEnv,
   basicCourseOctoberPricing,
+  scholarshipRequested,
   basicCourseProductName,
   growthCoursePricing,
   isGrowthCourseProgram,
@@ -191,7 +192,7 @@ Deno.serve(async (req) => {
       }
       growthCourse = course;
     }
-    const pricing = isBasicCourse ? basicCourseOctoberPricing(message)
+    const pricing = isBasicCourse ? basicCourseOctoberPricing(message, requestedCohortKey)
       : growthCourse ? growthCoursePricing(message) : null;
     const phone = String(payload.phone || '').trim();
     if (isBasicCourse && !phone) {
@@ -276,6 +277,7 @@ Deno.serve(async (req) => {
           paymentPreference: paymentPreference || undefined,
           installmentPreference: installmentPreference || undefined,
           pricing: pricing || undefined,
+          scholarshipRequested: isBasicCourse && scholarshipRequested(message),
         }),
       });
     } catch (emailErr) {
@@ -310,6 +312,7 @@ Deno.serve(async (req) => {
               paymentPreference: paymentPreference || undefined,
               installmentPreference: installmentPreference || undefined,
               pricing,
+              scholarshipRequested: isBasicCourse && scholarshipRequested(message),
               payment: {
                 ...basicCourseManualPaymentFromEnv(name),
                 ...(growthCourse ? { memoHint: `ER Growth - ${name}` } : {}),
