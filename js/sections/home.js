@@ -98,7 +98,7 @@ function renderHome() {
         hands: { src: 'assets/er-visual/home-hands-green-763.webp', srcset: 'assets/er-visual/home-hands-green-480.webp 480w, assets/er-visual/home-hands-green-763.webp 763w', width: 763, height: 386 }
     };
 
-    const familySeminarFee = {
+    const seminarFee = {
         price: '기관당 2시간 $450 · 4시간 $850',
         note: '대면 교통비 별도 · 사전 협의 후 주최 측 실비 부담'
     };
@@ -117,7 +117,7 @@ function renderHome() {
             badge: '교회·기관',
             title: '부부 세미나',
             text: '교회·기관이 교인 부부를 위해 개최를 요청하는 세미나입니다. 개인 부부는 상담·코칭으로 신청합니다.',
-            ...familySeminarFee,
+            ...seminarFee,
             image: images.couple,
             position: 'center top',
             button: '부부 세미나 안내',
@@ -127,7 +127,7 @@ function renderHome() {
             badge: '교회·기관',
             title: '부모교육 세미나',
             text: '교회·기관이 부모님들을 위해 개최를 요청하는 세미나입니다. 개인은 우리자녀 기질상담·4주 부모교육 워크숍으로 신청합니다.',
-            ...familySeminarFee,
+            ...seminarFee,
             image: images.parenting,
             position: 'center top',
             button: '부모교육 세미나 안내',
@@ -137,7 +137,7 @@ function renderHome() {
             badge: '사역팀',
             title: '사역팀 팀워크 세미나',
             text: '목사·전도사·평신도 사역자가 함께 일할 때의 소통·역할·갈등을 다룹니다. 교인 대상 부모·부부 세미나와는 별도입니다.',
-            price: '워크숍 2시간 $500부터 · 6시간 $1,300부터',
+            ...seminarFee,
             image: images.team,
             position: 'center',
             button: '사역팀 팀워크 안내',
