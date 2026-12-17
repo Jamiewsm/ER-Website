@@ -301,10 +301,11 @@ function renderHome() {
                         </div>
                     </div>
 
-                    <div class="relative order-first h-[232px] overflow-hidden sm:order-none sm:h-auto sm:min-h-[500px] lg:min-h-[720px]">
-                        <img src="${images.background.src}" srcset="${images.background.srcset}" sizes="(min-width: 1520px) 798px, (min-width: 1024px) 53vw, 100vw" width="1535" height="864" fetchpriority="high" decoding="async" alt="" class="absolute inset-0 h-full w-full object-cover" style="object-position:right center; filter:saturate(1.02) contrast(0.98) brightness(1.05);">
+                    <div class="absolute inset-x-0 top-0 h-[600px] overflow-hidden sm:relative sm:inset-auto sm:h-auto sm:min-h-[500px] lg:min-h-[720px]">
+                        <img src="${images.background.src}" srcset="${images.background.srcset}" sizes="(min-width: 1520px) 798px, (min-width: 1024px) 53vw, 100vw" width="1535" height="864" fetchpriority="high" decoding="async" alt="" class="absolute inset-0 h-full w-full object-cover object-[72%_center] opacity-60 sm:object-right sm:opacity-100" style="filter:saturate(1.02) contrast(0.98) brightness(1.05);">
                         <div class="absolute inset-y-0 left-0 hidden w-1/2 bg-gradient-to-r from-er-base via-er-base/70 to-transparent lg:block"></div>
                         <div class="absolute inset-0 bg-gradient-to-t from-[#f4efe6]/20 via-transparent to-white/10"></div>
+                        <div class="absolute inset-0 bg-gradient-to-b from-er-base/45 via-er-base/55 to-er-base sm:hidden"></div>
 
                     </div>
                 </div>
