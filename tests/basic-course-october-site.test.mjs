@@ -120,3 +120,14 @@ test('July cohort graduation is bundled and December education update replaces O
   assert.doesNotMatch(decemberNotice, /현재 12월 진행 중|10월 기본과정 진행 중/);
   assert.doesNotMatch(decemberNotice, /\$300|모집중/);
 });
+
+test('Spring 2027 개강 시기와 할인·장학 안내가 카탈로그와 랜딩에 일관되게 노출된다', () => {
+  const catalog = read('js/program-catalog.js');
+  assert.match(catalog, /startKo: '2027년 2월 둘째 주'/);
+  assert.match(catalog, /earlyBirdEnd: '2027-01-10T23:59:59-08:00'/);
+  assert.doesNotMatch(landing + apply + catalog, /2월 초/);
+  assert.match(landing, /얼리버드[^<]*1월 10일까지/);
+  assert.match(landing, /부부 함께 신청/);
+  assert.match(landing, /풀타임 사역자\(목회자·선교사·선교단체 간사\)와 배우자/);
+  assert.match(landing, /장학 신청란/);
+});

@@ -367,13 +367,17 @@ function renderBasicCourseApply(submitSource, focus) {
     const posterLead = selected
         ? `${selected.startShortKo} · 온라인 Zoom · 정원 8명`
         : '봄 · 여름 · 가을 · 온라인 Zoom · 정원 8명';
+    const earlyBirdCohort = cohorts.find((cohort) => cohort.open && cohort.earlyBirdEnd && Date.now() <= Date.parse(cohort.earlyBirdEnd));
+    const earlyBirdNote = earlyBirdCohort
+        ? `<li>${escapeApplyAttribute(earlyBirdCohort.seasonEn)} 반 얼리버드: ${escapeApplyAttribute(earlyBirdCohort.earlyBirdEndKo || '')}까지 신청하면 10% 할인 (자동 적용)</li>`
+        : '';
     const periodLabel = selected
         ? `${selected.startKo} 개강 · 8주`
         : '연 3회 · 각 8주';
     const cohortOptions = openCohorts.length
         ? openCohorts
         : [
-            { key: 'enneagram_basic_2027_02', labelKo: '2027 Spring 반', startShortKo: '2월 초 개강' },
+            { key: 'enneagram_basic_2027_02', labelKo: '2027 Spring 반', startShortKo: '2월 둘째 주 개강' },
             { key: 'enneagram_basic_2027_06', labelKo: '2027 여름반', startShortKo: '6월 개강' },
             { key: 'enneagram_basic_2027_10', labelKo: '2027 가을반', startShortKo: '10월 개강' }
         ];
@@ -415,7 +419,7 @@ function renderBasicCourseApply(submitSource, focus) {
                 <section class="rounded-lg border border-er-accentLight bg-white p-5 shadow-soft sm:p-7">
                     <h2 class="text-lg font-bold text-er-dark">기본과정 신청 정보</h2>
                     <p class="mb-6 mt-2 text-sm leading-relaxed text-er-primary break-keep">
-                        희망 기수를 선택한 뒤 신청해 주세요. 접수와 결제 안내를 한 통의 메일로 보내드립니다. 한국은 원화, 해외는 USD 기준이며, 사역자 항목에 체크하시면 50% 할인 금액을 안내합니다.
+                        희망 기수를 선택한 뒤 신청해 주세요. 접수와 결제 안내를 한 통의 메일로 보내드립니다. 한국은 원화, 해외는 USD 기준이며, 해당하는 할인 항목에 체크하시면 할인된 금액을 안내합니다. 할인은 중복 적용되지 않고 가장 큰 하나만 적용됩니다.
                     </p>
 
                     <form id="apply-form" class="space-y-5" data-submit-source="${escapeApplyAttribute(submitSource)}" data-apply-focus="enneagram_basic" onsubmit="handleApplyFormSubmit(event)">
@@ -426,7 +430,7 @@ function renderBasicCourseApply(submitSource, focus) {
                             <select id="apply-cohort" name="cohort_key" required class="w-full rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-er-accent">
                                 ${cohortSelectHtml}
                             </select>
-                            <p class="mt-2 text-xs text-gray-500 break-keep">연 3회(2월 초 · 6월 · 10월) 개강합니다. 정원은 기수별 8명입니다.</p>
+                            <p class="mt-2 text-xs text-gray-500 break-keep">연 3회(2월 둘째 주 · 6월 · 10월) 개강합니다. 정원은 기수별 8명입니다.</p>
                         </div>
 
                         <div>
@@ -463,16 +467,51 @@ function renderBasicCourseApply(submitSource, focus) {
                         </div>
 
                         <div class="rounded-lg border border-amber-200 bg-amber-50 p-4">
-                            <label class="flex cursor-pointer items-start gap-3">
+                            <p class="text-sm font-bold text-gray-700">수강료 할인</p>
+                            <ul class="mt-2 list-disc space-y-1 pl-5 text-xs leading-relaxed text-gray-600 break-keep">
+                                ${earlyBirdNote}
+                                <li>부부가 함께 신청하면 각각 10% 할인</li>
+                                <li>풀타임 사역자(목회자·선교사·선교단체 간사)와 그 배우자는 50% 할인</li>
+                                <li>할인은 중복 적용되지 않고, 해당되는 것 중 가장 큰 할인 하나만 적용됩니다.</li>
+                            </ul>
+
+                            <label class="mt-4 flex cursor-pointer items-start gap-3">
+                                <input type="checkbox" name="is_couple_application" value="yes" aria-controls="basic-course-couple-details" aria-expanded="false" onchange="toggleApplyDetails(this, 'basic-course-couple-details')" class="mt-0.5 h-4 w-4 shrink-0 accent-er-green">
+                                <span>
+                                    <span class="block text-sm font-bold text-gray-700 break-keep">부부가 함께 신청합니다</span>
+                                    <span class="mt-1 block text-xs leading-relaxed text-gray-500 break-keep">배우자도 같은 기수에 각자 신청서를 제출해 주세요. 두 분 모두 10% 할인이 적용됩니다.</span>
+                                </span>
+                            </label>
+                            <div id="basic-course-couple-details" class="mt-4 hidden" aria-hidden="true">
+                                <label for="apply-spouse-name" class="mb-2 block text-sm font-bold text-gray-700">배우자 이름</label>
+                                <input type="text" name="spouse_name" disabled data-required-when-visible class="w-full rounded-lg border border-amber-200 bg-white px-4 py-3 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-er-accent" placeholder="함께 신청하는 배우자의 성함" id="apply-spouse-name">
+                            </div>
+
+                            <label class="mt-4 flex cursor-pointer items-start gap-3">
                                 <input type="checkbox" name="is_full_time_ministry" value="yes" aria-controls="basic-course-ministry-details" aria-expanded="false" onchange="toggleApplyDetails(this, 'basic-course-ministry-details')" class="mt-0.5 h-4 w-4 shrink-0 accent-er-green">
                                 <span>
-                                    <span class="block text-sm font-bold text-gray-700 break-keep">전임 사역자 및 사모에 해당합니다</span>
-                                    <span class="mt-1 block text-xs leading-relaxed text-gray-500 break-keep">목회자, 선교사, 선교단체 간사 등 전임 사역자와 사모께서는 체크해 주세요.</span>
+                                    <span class="block text-sm font-bold text-gray-700 break-keep">풀타임 사역자 또는 그 배우자에 해당합니다</span>
+                                    <span class="mt-1 block text-xs leading-relaxed text-gray-500 break-keep">목회자, 선교사, 선교단체 간사 등 풀타임 사역자 본인 또는 배우자께서는 체크해 주세요.</span>
                                 </span>
                             </label>
                             <div id="basic-course-ministry-details" class="mt-4 hidden" aria-hidden="true">
                                 <label for="apply-ministry-context" class="mb-2 block text-sm font-bold text-gray-700">사역 정보</label>
-                                <textarea name="ministry_context" rows="2" disabled data-required-when-visible class="w-full resize-none rounded-lg border border-amber-200 bg-white px-4 py-3 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-er-accent" placeholder="지역, 교회, 선교지 또는 소속 단체를 간단히 적어주세요." id="apply-ministry-context"></textarea>
+                                <textarea name="ministry_context" rows="2" disabled data-required-when-visible class="w-full resize-none rounded-lg border border-amber-200 bg-white px-4 py-3 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-er-accent" placeholder="본인 또는 배우자의 직분, 지역, 교회·선교지·소속 단체를 간단히 적어주세요." id="apply-ministry-context"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="rounded-lg border border-er-accentLight bg-white p-4">
+                            <label class="flex cursor-pointer items-start gap-3">
+                                <input type="checkbox" name="is_scholarship_request" value="yes" aria-controls="basic-course-scholarship-details" aria-expanded="false" onchange="toggleApplyDetails(this, 'basic-course-scholarship-details')" class="mt-0.5 h-4 w-4 shrink-0 accent-er-green">
+                                <span>
+                                    <span class="block text-sm font-bold text-er-dark break-keep">재정적인 어려움이 있어 장학을 신청합니다</span>
+                                    <span class="mt-1 block text-xs leading-relaxed text-er-primary break-keep">재정 때문에 수강을 망설이지 않으셔도 됩니다. 편하게 상황을 나눠 주세요.</span>
+                                </span>
+                            </label>
+                            <div id="basic-course-scholarship-details" class="mt-4 hidden" aria-hidden="true">
+                                <label for="apply-scholarship-context" class="mb-2 block text-sm font-bold text-gray-700">재정 상황</label>
+                                <textarea name="scholarship_context" rows="4" maxlength="800" disabled data-required-when-visible class="w-full resize-y rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-er-accent" placeholder="현재 상황과 필요한 도움을 자유롭게 적어주세요. (예: 수강료의 일부 또는 전부 지원이 필요합니다)" id="apply-scholarship-context"></textarea>
+                                <p class="mt-2 text-xs leading-relaxed text-gray-500 break-keep">적어주신 내용은 장학 검토를 맡은 운영진만 확인하며, 다른 용도로 사용하지 않습니다. 검토 결과와 장학이 반영된 수강료는 담당자가 별도로 안내드리니, 안내를 받으신 뒤 납부해 주세요.</p>
                             </div>
                         </div>
 
@@ -706,7 +745,7 @@ function renderApply(payload = null) {
         enneagram_basic_spring: {
             track: 'paid',
             title: '성경적 에니어그램 기본과정 8주 신청',
-            desc: '2027 Spring 반 · 2월 초 개강 · 정원 8명',
+            desc: '2027 Spring 반 · 2월 둘째 주 개강 · 정원 8명',
             bannerTitle: '성경적 에니어그램 기본과정 8주',
             bannerBody: '9가지 유형의 핵심 동기와 패턴을 배우고, 관계와 회복의 관점으로 삶에 적용하는 온라인 과정입니다.',
             category: '성경적 에니어그램 기본과정 8주 ($330 / ₩450,000)',

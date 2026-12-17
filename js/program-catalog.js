@@ -52,9 +52,11 @@
       seasonKo: '봄',
       seasonEn: 'Spring',
       labelKo: '2027 Spring 반',
-      startKo: '2027년 2월 초',
-      startShortKo: '2월 초 개강',
+      startKo: '2027년 2월 둘째 주',
+      startShortKo: '2월 둘째 주 개강',
       eyebrow: 'Spring 2027',
+      earlyBirdEnd: '2027-01-10T23:59:59-08:00',
+      earlyBirdEndKo: '1월 10일',
       recruitmentEnd: '2027-01-25T23:59:59-08:00'
     },
     {
