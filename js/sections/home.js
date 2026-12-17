@@ -230,7 +230,7 @@ function renderHome() {
             <section class="relative overflow-hidden bg-er-base">
                 <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_12%_12%,rgba(236,229,211,0.75),transparent_34%),linear-gradient(90deg,#fbfaf5_0%,#fbfaf5_43%,rgba(251,250,245,0)_70%)]"></div>
                 <div class="relative mx-auto grid min-h-[720px] max-w-[1520px] lg:grid-cols-[minmax(0,0.95fr)_minmax(520px,1.05fr)]">
-                    <div class="relative z-10 px-6 pb-10 pt-10 sm:px-10 sm:pt-14 lg:px-12 lg:pb-16 lg:pt-20 xl:px-14">
+                    <div class="relative z-10 px-6 pb-10 pt-7 sm:px-10 sm:pt-14 lg:px-12 lg:pb-16 lg:pt-20 xl:px-14">
                         <div class="inline-flex items-center gap-2 rounded-full bg-[#f0f3e8] px-4 py-2 text-xs font-bold text-er-green shadow-sm">
                             <i class="fa-brands fa-pagelines text-[11px]" aria-hidden="true"></i>
                             기독교 에니어그램으로 회복을 배우는 곳
@@ -301,7 +301,7 @@ function renderHome() {
                         </div>
                     </div>
 
-                    <div class="relative min-h-[360px] overflow-hidden sm:min-h-[500px] lg:min-h-[720px]">
+                    <div class="relative order-first h-[232px] overflow-hidden sm:order-none sm:h-auto sm:min-h-[500px] lg:min-h-[720px]">
                         <img src="${images.background.src}" srcset="${images.background.srcset}" sizes="(min-width: 1520px) 798px, (min-width: 1024px) 53vw, 100vw" width="1535" height="864" fetchpriority="high" decoding="async" alt="" class="absolute inset-0 h-full w-full object-cover" style="object-position:right center; filter:saturate(1.02) contrast(0.98) brightness(1.05);">
                         <div class="absolute inset-y-0 left-0 hidden w-1/2 bg-gradient-to-r from-er-base via-er-base/70 to-transparent lg:block"></div>
                         <div class="absolute inset-0 bg-gradient-to-t from-[#f4efe6]/20 via-transparent to-white/10"></div>
@@ -310,7 +310,7 @@ function renderHome() {
                 </div>
             </section>
 
-            <section class="relative z-10 mx-auto -mt-8 max-w-[1480px] px-4 sm:px-6 lg:px-8">
+            <section class="relative z-10 mx-auto mt-2 max-w-[1480px] px-4 sm:-mt-8 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-2 overflow-hidden rounded-2xl border border-[#e7ddcd] bg-white/88 shadow-xl shadow-[#6b5f4b]/8 backdrop-blur md:grid-cols-4">
                     ${stats.map((stat, index) => `
                         <div class="border-[#ebe2d4] px-4 py-5 text-center sm:px-6 sm:py-6 ${index % 2 === 1 ? 'border-l' : ''} ${index >= 2 ? 'border-t md:border-t-0' : ''} ${index > 0 ? 'md:border-l' : ''}">
