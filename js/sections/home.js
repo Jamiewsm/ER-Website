@@ -244,7 +244,7 @@ function renderHome() {
                         </h1>
 
                         <p class="mt-4 max-w-2xl text-base font-medium leading-[1.75] text-[#5f6258] break-keep sm:mt-6 sm:text-lg">
-                            ER은 기독교 세계관과 에니어그램을 바탕으로 하나님이 지으신 나를 이해하고, 가정과 교회 공동체 안에서 관계와 소명을 회복하는 여정을 함께합니다.
+                            ER은 기독교 세계관과 에니어그램을 바탕으로 자신과 타인을 깊이 이해하고, 그리스도의 복음 안에서 하나님이 주신 고유한 아름다움을 회복하여 사람을 살리고 공동체를 세우며 세상을 섬기는 여정을 함께합니다.
                         </p>
 
                         <p class="mt-4 text-sm">
