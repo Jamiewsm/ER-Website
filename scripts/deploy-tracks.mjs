@@ -48,6 +48,7 @@ export const SITE_OVERLAY_GLOBS = [
   'images/**',
   'assets/er-social-share-landing.jpg',
   'assets/er-visual/home-*.webp',
+  'assets/er-visual/hosts/*.png',
   'assets/parenting/**',
   'ER-logo-*.png',
   'IEA-logo.webp',

@@ -9,11 +9,29 @@
 .seminar-hosts button[aria-expanded="true"] span:first-child,
 .seminar-hosts button[aria-expanded="false"] span:last-child,
 .seminar-track ul[aria-hidden] { display: none; }
+#seminar-hosts-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(.6rem, 1.4vw, 1.25rem);
+}
+#seminar-hosts-title svg { width: clamp(2.75rem, 12vw, 6.25rem); color: #899365; }
+#seminar-hosts-title svg:last-child { transform: scaleX(-1); }
+.seminar-track li {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: .55rem;
+    min-height: 4.5rem;
+}
+.seminar-track img:not([hidden]) { width: 10rem; height: 3.75rem; object-fit: contain; }
+.seminar-track span[aria-hidden] { font-size: .875rem; font-weight: 500; }
 .seminar-track ul {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 1rem 2rem;
+    gap: 1.75rem 2rem;
     padding: 0 1.25rem;
     margin: auto;
     max-width: 76rem;
@@ -23,6 +41,15 @@
     letter-spacing: -.025em;
     text-align: center;
     word-break: keep-all;
+}
+.seminar-track img[src="SOIM-Logo.png"] { width: 4rem; height: 5.5rem; }
+.seminar-track img[hidden] + span[aria-hidden] { display: none; }
+.seminar-track img:not([hidden]) ~ .host-name { @apply sr-only; }
+@media (max-width: 520px) {
+    .seminar-track ul { gap: 1.25rem .75rem; padding: 0 .75rem; }
+    .seminar-track img:not([hidden]) { width: min(41vw, 9rem); }
+    .seminar-track li { max-width: calc(50% - .375rem); }
+    .seminar-track span[aria-hidden] { font-size: .8125rem; }
 }
 @keyframes er-seminar-scroll {
     to { transform: translateX(-50%); }
@@ -37,7 +64,7 @@
     .seminar-hosts button[aria-expanded="false"] + div .seminar-track {
         display: flex;
         width: max-content;
-        animation: er-seminar-scroll 85s linear infinite;
+        animation: er-seminar-scroll 95s linear infinite;
     }
     .seminar-hosts button[aria-expanded="false"] + div ul {
         display: flex;
@@ -50,7 +77,7 @@
         white-space: nowrap;
     }
     .seminar-track li { position: relative; }
-    .seminar-hosts button[aria-expanded="false"] + div li { padding-inline: 2.5em 1.5em; }
+    .seminar-hosts button[aria-expanded="false"] + div li { padding-inline: 2em; }
     .seminar-hosts button[aria-expanded="false"] + div li::after {
         content: "";
         position: absolute;
