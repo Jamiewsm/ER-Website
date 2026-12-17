@@ -74,7 +74,7 @@
         <div class="nav-dd" role="list">
           <a href="/#programs?tab=church" class="nav-dd-link">사역팀 팀워크 소개<span class="nav-dd-desc">목사·전도사·평신도 사역자 팀의 소통</span></a>
           <a href="/teamwork-seminar" class="nav-dd-link" aria-current="page">사역팀 팀워크 세미나</a>
-          <a href="/#apply?track=org&amp;focus=teamwork_seminar&amp;apply_source=nav_org" class="nav-dd-link">사역팀 워크숍 문의</a>
+          <a href="/#apply?track=org&amp;focus=teamwork_seminar&amp;apply_source=nav_org" class="nav-dd-link">사역팀 세미나 개최 문의</a>
           <div class="nav-dd-rule" aria-hidden="true"></div>
           <a href="/#support" class="nav-dd-link">목회자·선교사 사역지원</a>
           <a href="https://business.er-coaching.com/" class="nav-dd-link">기업·팀 서비스 <span aria-hidden="true">↗</span></a>
@@ -148,7 +148,7 @@
           <summary>교회·사역</summary>
           <a href="/#programs?tab=church">사역팀 팀워크 소개</a>
           <a href="/teamwork-seminar" aria-current="page">사역팀 팀워크 세미나</a>
-          <a href="/#apply?track=org&amp;focus=teamwork_seminar&amp;apply_source=nav_org">사역팀 워크숍 문의</a>
+          <a href="/#apply?track=org&amp;focus=teamwork_seminar&amp;apply_source=nav_org">사역팀 세미나 개최 문의</a>
           <a href="/#support">목회자·선교사 사역지원</a>
           <a href="https://business.er-coaching.com/">기업·팀 서비스 <span aria-hidden="true">↗</span></a>
         </details>
@@ -182,12 +182,11 @@
           </p>
           <div class="os-meta" aria-label="세미나 요약">
             <span>사역팀 대상</span>
-            <span>초청·맞춤</span>
+            <span>2시간 · 4시간</span>
             <span>교인 세미나와 별도</span>
           </div>
           <div class="os-hero-actions">
             <a id="ts-hero-apply" href="#" class="inline-flex py-3.5 px-7 rounded-full bg-er-green text-white font-bold shadow-md hover:bg-er-greenDark transition-colors">세미나 개최 문의</a>
-            <a id="ts-hero-workshop" href="#" class="inline-flex py-3.5 px-7 rounded-full border border-er-sand/90 bg-white/75 backdrop-blur-sm text-er-inkSoft font-bold hover:bg-white transition-colors">사역팀 워크숍 문의</a>
           </div>
         </div>
       </div>
@@ -203,7 +202,7 @@
         <div class="os-points mt-10">
           <article>
             <h3>팀의 상황에 맞춘 초청</h3>
-            <p>담임·부교역자, 사역팀, 선교단체·기독교기관 리더십의 일정과 규모에 맞춰 세미나 또는 참여형 워크숍으로 준비합니다.</p>
+            <p>담임·부교역자, 사역팀, 선교단체·기독교기관 리더십의 일정과 규모에 맞춰 세미나를 준비합니다.</p>
           </article>
           <article>
             <h3>역할·소통의 마찰을 읽기</h3>
@@ -231,7 +230,7 @@
           </div>
           <div class="flex gap-4 border-b border-white/15 pb-3">
             <dt class="w-16 shrink-0 font-bold text-er-greenTint">형식</dt>
-            <dd class="text-white/85 break-keep">초청 세미나 또는 참여형 워크숍</dd>
+            <dd class="text-white/85 break-keep">초청 세미나</dd>
           </div>
           <div class="flex gap-4 border-b border-white/15 pb-3">
             <dt class="w-16 shrink-0 font-bold text-er-greenTint">일정</dt>
@@ -241,14 +240,9 @@
             <dt class="w-16 shrink-0 font-normal text-er-greenTint">세미나 비용</dt>
             <dd class="text-white/85 break-keep">기관당 2시간 $450 · 4시간 $850<br>대면 교통비 별도 · 사전 협의 후 주최 측 실비 부담</dd>
           </div>
-          <div class="flex gap-4">
-            <dt class="w-16 shrink-0 font-normal text-er-greenTint">워크숍</dt>
-            <dd class="text-white/85 break-keep">2시간 $500부터 · 6시간 $1,300부터</dd>
-          </div>
         </dl>
         <div class="mt-10 flex flex-col sm:flex-row gap-3 justify-center">
           <a id="ts-footer-apply" href="#" class="py-3.5 px-8 rounded-full bg-white text-er-greenDeep font-bold hover:bg-er-greenTint transition-colors">세미나 개최 문의</a>
-          <a id="ts-footer-workshop" href="#" class="py-3.5 px-8 rounded-full border border-white/30 font-bold hover:bg-white/10">사역팀 워크숍 문의</a>
         </div>
         <p class="mt-6 text-xs text-white/55 break-keep">
           부모·부부 세미나도 함께 보시려면 <a href="/church-programs" class="underline text-er-greenTint">교회·기관 세미나 한눈에</a>
@@ -271,7 +265,7 @@
       var params = new URLSearchParams(location.search);
       var inbound = (params.get('apply_source') || params.get('source') || 'landing').replace(/[^a-z0-9_]/gi, '_').toLowerCase();
       var hostUrl = origin + '/#apply?track=org&focus=teamwork_seminar&apply_source=' + encodeURIComponent(inbound);
-      ['ts-hero-apply', 'ts-footer-apply', 'ts-hero-workshop', 'ts-footer-workshop'].forEach(function (id) {
+      ['ts-hero-apply', 'ts-footer-apply'].forEach(function (id) {
         var el = document.getElementById(id);
         if (el) el.href = hostUrl;
       });
