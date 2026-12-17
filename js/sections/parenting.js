@@ -260,30 +260,16 @@ function renderParenting(payload = null) {
 
     return `
         <div class="bg-er-base min-h-screen">
-            <section class="bg-er-dark text-white py-12 md:py-16 px-6 relative overflow-hidden rounded-b-[3rem]">
-                <div class="absolute inset-0 bg-pattern opacity-5 pointer-events-none"></div>
-                <div class="absolute top-[-20%] right-[-10%] w-[420px] h-[420px] bg-er-accent/20 rounded-full blur-[110px] pointer-events-none"></div>
-                <div class="relative z-10 max-w-4xl mx-auto text-center">
-                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] md:text-xs font-bold tracking-widest uppercase text-er-accentLight mb-6">ER Parenting</span>
-                    <div class="mx-auto w-full max-w-3xl rounded-2xl overflow-hidden shadow-soft border border-white/10 bg-black aspect-video">
-                        <iframe
-                            id="parenting-hero-video"
-                            class="w-full h-full"
-                            src="${parentingVideoSrc}"
-                            title="ER Parenting 소개 영상"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            referrerpolicy="strict-origin-when-cross-origin"
-                            allowfullscreen
-                            loading="${parentingVideoAutoplay ? 'eager' : 'lazy'}"
-                        ></iframe>
-                    </div>
-                    <h2 class="mt-8 text-2xl sm:text-3xl md:text-4xl font-extrabold leading-[1.3] break-keep mb-5">
+            <section class="er-hero er-hero--parenting">
+                <div class="er-hero-inner">
+                    <span class="er-kicker">ER Parenting</span>
+                    <h2>
                         아이를 바꾸기 전에,<br>아이를 바라보는 방법부터 달라져야 합니다.
                     </h2>
                     <p class="text-gray-300 text-sm md:text-base max-w-2xl mx-auto break-keep leading-relaxed">
                         아이마다 사랑을 느끼는 방식, 불안을 표현하는 방식, 동기를 얻는 방식이 다릅니다. ER Parenting은 아이의 성향만 분석하지 않습니다. 부모와 아이의 차이, 반복되는 갈등, 실제 양육 상황을 함께 살펴봅니다.
                     </p>
-                    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <div class="mt-8 flex flex-col sm:flex-row items-center gap-3">
                         <button onclick="renderSection('parenting', { focus: 'child' })" class="w-full sm:w-auto px-7 py-3.5 bg-white text-er-dark rounded-full font-bold shadow-lg hover:-translate-y-0.5 transition-all active:scale-95">
                             우리 아이 이해하기
                         </button>
@@ -295,6 +281,18 @@ function renderParenting(payload = null) {
             </section>
 
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
+                    <div class="mt-12 mx-auto w-full max-w-3xl rounded-2xl overflow-hidden shadow-soft border border-white/10 bg-black aspect-video">
+                        <iframe
+                            id="parenting-hero-video"
+                            class="w-full h-full"
+                            src="${parentingVideoSrc}"
+                            title="ER Parenting 소개 영상"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen
+                            loading="${parentingVideoAutoplay ? 'eager' : 'lazy'}"
+                        ></iframe>
+                    </div>
                 <!-- 부모가 겪는 문제 -->
                 <section class="mt-14 md:mt-20">
                     <div class="text-center mb-8">

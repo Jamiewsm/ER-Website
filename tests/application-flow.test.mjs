@@ -220,5 +220,6 @@ test('home distinguishes cumulative attendance, completed cohorts and ongoing tr
   assert.equal(logos.length, 8);
   for (const [, src] of logos) assert.ok(read(src).length > 0);
   assert.match(read('js/sections/community.js'), /500명 이상.*누적 참여/);
+  assert.ok(html.includes('한국·미국·인도에서 ER 세미나를 함께한 교회와 기관입니다.'));
   assert.match(hosts[1], /SOIM \(인도\)/);
 });

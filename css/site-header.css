@@ -213,14 +213,26 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.75rem;
+  min-width: 2.75rem;
   height: 2.75rem;
+  padding-inline: .625rem;
+  white-space: nowrap;
   border-radius: 9999px;
   background: var(--er-green-tint);
   color: var(--er-ink);
   font-size: .75rem;
   font-weight: 700;
   text-decoration: none;
+}
+@media (max-width: 380px) {
+  .site-header-bar { padding-inline: .5rem; column-gap: .25rem; }
+  .site-logo img { height: 1.625rem; }
+  .header-portal-icon {
+    min-width: 0;
+    padding-inline: .5rem;
+    font-size: .6875rem;
+  }
+  .mobile-tools { gap: .25rem; }
 }
 .header-portal-icon:hover {
   background: var(--er-sand);

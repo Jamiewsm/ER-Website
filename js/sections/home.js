@@ -362,7 +362,7 @@ function renderHome() {
 
             <section aria-labelledby="seminar-hosts-title" class="seminar-hosts border-b border-er-sand bg-er-surface py-9 lg:py-12">
                 <h2 id="seminar-hosts-title" class="text-center text-xl font-extrabold tracking-tight text-er-inkSoft lg:text-2xl">${oliveBranch}함께한 교회와 기관${oliveBranch}</h2>
-                <p class="mt-2 px-5 text-center text-sm text-er-muted break-keep">ER 세미나로 만난 한국·미국·인도의 공동체입니다.</p>
+                <p class="mt-2 px-5 text-center text-sm text-er-muted break-keep">한국·미국·인도에서 ER 세미나를 함께한 교회와 기관입니다.</p>
                 <button type="button" aria-controls="seminar-host-list" aria-expanded="false"
                     onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded') !== 'true')"
                     class="mx-auto min-h-11 px-4 text-sm text-er-greenDark hover:underline">

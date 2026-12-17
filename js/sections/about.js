@@ -1,28 +1,22 @@
 function renderAbout() {
     return `
         <div class="bg-er-base min-h-screen">
-            <section class="bg-er-dark text-white py-14 md:py-20 px-6 relative overflow-hidden rounded-b-[3rem]">
-                <div class="absolute top-[-20%] right-[-10%] w-[420px] h-[420px] bg-er-green/20 rounded-full blur-[110px] pointer-events-none"></div>
-                <div class="max-w-6xl mx-auto relative z-10 text-center">
-                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] md:text-xs font-bold tracking-widest uppercase text-er-greenTint mb-5">About ER</span>
-                    <h2 class="font-display text-2xl md:text-4xl font-extrabold tracking-[-0.03em] leading-snug break-keep max-w-3xl mx-auto">
+            <section class="er-hero er-hero--about">
+                <div class="er-hero-inner">
+                    <span class="er-kicker">About ER</span>
+                    <h2>
                         ER은 개인의 회복이<br class="hidden sm:block">
                         가정과 교회 공동체의 회복으로 이어지도록 돕습니다.
                     </h2>
-                    <div class="flex justify-center items-center gap-3 mt-8">
-                        <span class="w-8 h-px bg-white/25"></span>
-                        <span class="w-1.5 h-1.5 rounded-full bg-er-greenTint/70"></span>
-                        <span class="w-8 h-px bg-white/25"></span>
-                    </div>
                 </div>
             </section>
 
             <div class="px-4 sm:px-6 lg:px-8 py-12 md:py-16">
             <div class="max-w-6xl mx-auto">
-                <div class="bg-er-surface rounded-[2.5rem] p-8 md:p-12 shadow-soft mb-16 md:mb-20 animate-fade-in-up border border-er-sand/60">
+                <div class="er-story mb-16 md:mb-20">
                     <div class="grid lg:grid-cols-[1.1fr_0.9fr] gap-8 md:gap-10 items-start">
                         <div class="space-y-5">
-                            <div class="bg-er-base/70 rounded-2xl border border-er-sand/50 shadow-soft p-5 md:p-6 floating-card">
+                            <div class="er-story-block">
                                 <h4 class="font-bold text-er-inkSoft text-base md:text-lg mb-2">ER 사역의 시작</h4>
                                 <p class="text-sm text-er-body leading-relaxed break-keep">
                                     ER은 중동 선교와 캠퍼스 사역의 현장에서 목회자와 선교사, 사역 공동체가 겪는 소진과 관계의 어려움을 가까이에서 보며,
@@ -44,7 +38,7 @@ function renderAbout() {
                         </div>
 
                         <div class="space-y-4">
-                            <div class="bg-er-base/70 rounded-2xl border border-er-sand/50 shadow-soft p-5 md:p-6 floating-card">
+                            <div class="er-story-block">
                                 <p class="text-[10px] tracking-widest text-er-green font-bold uppercase mb-3">How We Work</p>
                                 <div class="space-y-3 text-sm text-er-body">
                                     ${[
