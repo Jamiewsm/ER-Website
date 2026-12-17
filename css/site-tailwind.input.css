@@ -3,6 +3,33 @@
 @tailwind components;
 @tailwind utilities;
 
+.home-stats > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.25fr;
+    max-width: 66rem;
+    margin: auto;
+    padding: 1.25rem 0;
+}
+.home-stats > div > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .875rem;
+    padding: 0 .25rem;
+    word-break: keep-all;
+}
+.home-stats > div > div + div { border-left: 1px solid rgb(255 255 255 / 20%); }
+.home-stats strong { font-size: 1.625rem; letter-spacing: -.035em; }
+.home-stats p { font-size: .875rem; }
+.home-stats small { display: block; font-size: .75rem; opacity: .8; }
+@media (max-width: 767px) {
+    .home-stats > div { padding: 1rem 0; }
+    .home-stats > div > div { flex-direction: column; justify-content: start; gap: .25rem; text-align: center; }
+    .home-stats strong { font-size: 1.125rem; }
+    .home-stats p { font-size: .75rem; }
+    .home-stats small { font-size: .6875rem; }
+}
+
 /* The static layout also serves reduced-motion readers. */
 .seminar-hosts { display: flex; flex-direction: column; }
 .seminar-hosts button { display: none; order: 1; margin-top: 1rem; }
@@ -92,5 +119,37 @@
 @media (hover: hover) {
     .seminar-hosts button[aria-expanded="false"] + div:hover .seminar-track {
         animation-play-state: paused;
+    }
+}
+
+/* Frame the photographs within the original course artwork. */
+.home-program-art:is([data-art="parenting"], [data-art="lecture"]) img {
+    position: absolute;
+    height: auto;
+    max-width: none;
+}
+.home-program-art[data-art="parenting"] img { width: 169%; right: 0; top: -23%; }
+.home-program-art[data-art="lecture"] img { width: 150%; right: -42%; top: -24%; }
+.home-education-title {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    padding: 6% 0 0 7%;
+    font-size: clamp(20px, 2vw, 29px);
+    font-weight: 800;
+    line-height: 1.22;
+    letter-spacing: -.045em;
+    color: #303f2c;
+    background: linear-gradient(90deg, #f8f4ed 62%, transparent 69%);
+}
+.home-coaching-photo { object-position: right center; }
+.home-coaching-shade { background: linear-gradient(90deg, #243723, #30462bfa 41%, #30462b10 82%); }
+@media (max-width: 639px) {
+    .home-education-title { font-size: 6.5vw; }
+    .home-coaching-photo { object-position: 80% center; }
+    .home-coaching-shade {
+        background: linear-gradient(90deg, #243723ed, transparent),
+                    linear-gradient(0deg, #243723ed, #243723ae 57%, transparent 94%);
     }
 }

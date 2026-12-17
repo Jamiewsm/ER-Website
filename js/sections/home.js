@@ -118,8 +118,9 @@ function renderHome() {
             title: '부부 세미나',
             text: '교회·기관이 교인 부부를 위해 개최를 요청하는 세미나입니다. 개인 부부는 상담·코칭으로 신청합니다.',
             ...seminarFee,
-            image: images.couple,
-            position: 'center top',
+            image: { src: 'assets/er-visual/home-card-speaker.webp', width: 1120, height: 374 },
+            artwork: 'speaker',
+            position: '24% center',
             button: '부부 세미나 안내',
             action: "window.location.href='/couple-seminar?apply_source=home_programs'"
         },
@@ -128,8 +129,9 @@ function renderHome() {
             title: '부모교육 세미나',
             text: '교회·기관이 부모님들을 위해 개최를 요청하는 세미나입니다. 개인은 우리자녀 기질상담·4주 부모교육 워크숍으로 신청합니다.',
             ...seminarFee,
-            image: images.parenting,
-            position: 'center top',
+            image: { src: 'assets/er-visual/home-card-parenting.webp', width: 1360, height: 763 },
+            artwork: 'parenting',
+            position: 'right center',
             button: '부모교육 세미나 안내',
             action: "window.location.href='/parenting-seminar.html?apply_source=home_programs'"
         },
@@ -138,7 +140,8 @@ function renderHome() {
             title: '사역팀 팀워크 세미나',
             text: '목사·전도사·평신도 사역자가 함께 일할 때의 소통·역할·갈등을 다룹니다. 교인 대상 부모·부부 세미나와는 별도입니다.',
             ...seminarFee,
-            image: images.team,
+            image: { src: 'assets/er-visual/home-card-lecture.webp', width: 1200, height: 684 },
+            artwork: 'lecture',
             position: 'center',
             button: '사역팀 팀워크 안내',
             action: "window.location.href='/teamwork-seminar?apply_source=home_programs'"
@@ -166,8 +169,9 @@ function renderHome() {
                 ]]
             ],
             price: '과정 안내',
-            image: images.team,
-            position: 'center top',
+            image: { src: 'assets/er-visual/home-card-education.webp', width: 920, height: 517 },
+            artwork: 'education',
+            position: 'center',
             button: '전문가 과정 보기',
             action: "renderSection('coach_training')"
         }
@@ -345,13 +349,12 @@ function renderHome() {
                 </div>
             </section>
 
-            <section class="relative bg-[#405239] px-4 sm:px-6">
-                <div class="mx-auto grid grid-cols-2 max-w-[1170px] py-3 md:grid-cols-3">
-                    ${stats.map((stat, index) => `
-                        <div class="border-white/20 px-2 py-4 text-center sm:px-5 sm:py-6 ${index === 0 ? 'col-span-2 border-b md:col-span-1 md:border-b-0' : 'md:border-l'} ${index === 2 ? 'border-l' : ''}">
-                            <p class="text-2xl font-extrabold text-er-surface lg:text-3xl">${stat.value}</p>
-                            <p class="mt-1 text-sm font-medium text-er-surface/90 break-keep">${stat.label}</p>
-                            ${stat.date ? `<p class="mt-1 text-xs text-er-surface/90">${stat.date}</p>` : ''}
+            <section aria-label="참여 실적" class="home-stats bg-[#405239] text-er-surface">
+                <div>
+                    ${stats.map(stat => `
+                        <div>
+                            <strong>${stat.value}</strong>
+                            <p>${stat.label}${stat.date ? `<small>${stat.date}</small>` : ''}</p>
                         </div>
                     `).join('')}
                 </div>
@@ -457,8 +460,9 @@ function renderHome() {
                             <div class="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-x-7 lg:grid-cols-3 lg:gap-x-9">
                                 ${programCards.map((card) => `
                                     <article class="group flex flex-col pb-7">
-                                        <div class="relative aspect-[1.55] overflow-hidden rounded-lg bg-er-greenTint">
-                                            <img src="${card.image.src}" srcset="${card.image.srcset}" sizes="(min-width: 1380px) 394px, (min-width: 1024px) 29vw, (min-width: 640px) 45vw, 94vw" width="${card.image.width}" height="${card.image.height}" loading="lazy" decoding="async" alt="" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.035]" style="object-position:${card.position}; filter:saturate(0.95) brightness(1.08);">
+                                        <div class="relative aspect-[1.55] home-program-art overflow-hidden rounded-lg bg-er-greenTint" data-art="${card.artwork || ''}">
+                                            <img src="${card.image.src}" srcset="${card.image.srcset || card.image.src}" sizes="(min-width: 1380px) 394px, (min-width: 1024px) 29vw, (min-width: 640px) 45vw, 94vw" width="${card.image.width}" height="${card.image.height}" loading="lazy" decoding="async" alt="" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.035]" style="object-position:${card.position}; ${card.artwork ? '' : 'filter:saturate(0.95) brightness(1.08);'}">
+                                            ${card.artwork === 'education' ? '<span class="home-education-title" aria-hidden="true">에니어그램<br>교육</span>' : ''}
                                             <span class="absolute left-3 top-3 rounded-full bg-er-green px-3 py-1 text-[10px] font-black text-er-surface shadow-sm">${card.badge}</span>
                                         </div>
                                         <div class="flex flex-1 flex-col pt-5">
@@ -498,8 +502,8 @@ function renderHome() {
 
                     <div class="mt-10 overflow-hidden rounded-2xl border border-[#d8cbb8] bg-er-green text-er-surface shadow-[0_24px_60px_rgba(101,116,83,0.18)]">
                         <div class="relative min-h-[21rem] px-6 py-10 sm:px-10 lg:px-20 lg:py-14">
-                            <img src="assets/er-visual/home-green-seat-764.webp" srcset="assets/er-visual/home-green-seat-480.webp 480w, assets/er-visual/home-green-seat-764.webp 764w" sizes="(min-width: 1480px) 1344px, 100vw" width="764" height="391" loading="lazy" decoding="async" alt="" class="absolute inset-0 h-full w-full object-cover" style="object-position:center right; filter:saturate(0.94) brightness(0.92);">
-                            <div class="absolute inset-0 bg-gradient-to-r from-er-greenDeep via-[#3f5530]/88 to-er-greenDeep/12"></div>
+                            <img src="assets/er-visual/home-green-seat-764.webp" srcset="assets/er-visual/home-card-coaching.webp" width="1600" height="900" loading="lazy" decoding="async" alt="" class="home-coaching-photo absolute inset-0 h-full w-full object-cover">
+                            <div class="home-coaching-shade absolute inset-0"></div>
                             <div class="relative max-w-xl">
                                 <h2 class="text-3xl font-black leading-tight tracking-[-0.02em] break-keep sm:text-4xl">지금, 당신의 변화를 시작하세요</h2>
                                 <p class="mt-5 text-base font-bold leading-8 text-er-surface/88 break-keep">작은 용기가 큰 변화를 만듭니다.<br>ER이 당신의 여정을 함께할게요.</p>
