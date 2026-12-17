@@ -31,7 +31,7 @@ function renderCommunity() {
             <div class="max-w-6xl mx-auto">
                 <div class="grid gap-5 md:grid-cols-4 mb-10 animate-fade-in-up">
                     ${[
-                        ['400+', '지금까지 연결된 참여자'],
+                        ['500명 이상', '누적 참여'],
                         ['350회+', '누적 상담·코칭 세션'],
                         ['10곳', '협력 교회·선교단체'],
                         ['100+', '훈련·교육 참여자']

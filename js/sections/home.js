@@ -61,11 +61,34 @@ function renderHome() {
     ];
 
     const stats = [
-        { value: '400+', label: '누적인원' },
-        { value: '온라인', label: '교육·코칭' },
-        { value: '10년+', label: '전문가 경험' },
-        { value: '맞춤 코칭', label: '개인·가정·공동체' }
+        { value: '500명 이상', label: '누적 참여' },
+        { value: '3개 기수', label: '기본과정 수료', date: '2026년' },
+        { value: '21명', label: '심화·코치 훈련 참여 중', date: '2026년 12월 기준' }
     ];
+
+    const hostPath = 'assets/er-visual/hosts';
+    const seminarHosts = [
+        ['휴스턴 순복음교회 (FGH)', `${hostPath}/fgh.png`],
+        ['FGH TheWell', `${hostPath}/thewell.png`],
+        ['LA 호산나 평화교회'],
+        ['부산효광교회', `${hostPath}/hg.png`],
+        ['덴버 뉴라이프 선교교회', `${hostPath}/newlife.png`],
+        ['예수전도단 원주지부', `${hostPath}/ywam.png`, '원주지부'],
+        ['예수전도단 울산지부', `${hostPath}/ywam.png`, '울산지부'],
+        ['SOIM (인도)', 'SOIM-Logo.png'],
+        ['세종 온누리교회', `${hostPath}/sejong.png`]
+    ];
+    const hostItems = seminarHosts.map(([name, logo, branch]) => {
+        if (!logo) return `<li>${name}</li>`;
+        const mark = `<img src="${logo}" alt="" width="160" height="60" decoding="async" onerror="this.hidden=true">`;
+        const caption = branch ? `<span aria-hidden="true">${branch}</span>` : '';
+        return `<li>${mark}${caption}<span class="host-name">${name}</span></li>`;
+    }).join('');
+    const oliveBranch = `<svg aria-hidden="true" viewBox="0 0 100 40" fill="currentColor">
+        <path d="M2 22H49Q73 22 96 5M51 22Q74 24 88 32" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M49 22Q34 20 31 9Q44 10 49 22M55 22Q40 24 37 33Q50 33 55 22M66 20Q52 14 52 3Q64 7 66 20M76 16Q80 3 99 3Q93 14 76 16M71 24Q87 22 94 35Q80 35 71 24"/>
+        <ellipse cx="66" cy="30" rx="4.5" ry="6" transform="rotate(-32 66 30)" class="fill-er-greenDark"/>
+    </svg>`;
 
     const images = {
         background: { src: 'assets/er-visual/home-background-1535.webp', srcset: 'assets/er-visual/home-background-480.webp 480w, assets/er-visual/home-background-768.webp 768w, assets/er-visual/home-background-1535.webp 1535w', width: 1535, height: 864 },
@@ -323,13 +346,30 @@ function renderHome() {
             </section>
 
             <section class="relative bg-[#405239] px-4 sm:px-6">
-                <div class="mx-auto grid grid-cols-2 max-w-[1320px] py-4 md:grid-cols-4">
+                <div class="mx-auto grid grid-cols-2 max-w-[1170px] py-3 md:grid-cols-3">
                     ${stats.map((stat, index) => `
-                        <div class="border-white/20 px-4 py-5 text-center sm:px-6 sm:py-6 ${index % 2 === 1 ? 'border-l' : ''} ${index >= 2 ? 'border-t md:border-t-0' : ''} ${index > 0 ? 'md:border-l' : ''}">
+                        <div class="border-white/20 px-2 py-4 text-center sm:px-5 sm:py-6 ${index === 0 ? 'col-span-2 border-b md:col-span-1 md:border-b-0' : 'md:border-l'} ${index === 2 ? 'border-l' : ''}">
                             <p class="text-2xl font-extrabold text-er-surface lg:text-3xl">${stat.value}</p>
-                            <p class="mt-1 text-sm font-semibold text-[#e5eadc]">${stat.label}</p>
+                            <p class="mt-1 text-sm font-medium text-er-surface/90 break-keep">${stat.label}</p>
+                            ${stat.date ? `<p class="mt-1 text-xs text-er-surface/90">${stat.date}</p>` : ''}
                         </div>
                     `).join('')}
+                </div>
+            </section>
+
+            <section aria-labelledby="seminar-hosts-title" class="seminar-hosts border-b border-er-sand bg-er-surface py-9 lg:py-12">
+                <h2 id="seminar-hosts-title" class="text-center text-xl font-extrabold tracking-tight text-er-inkSoft lg:text-2xl">${oliveBranch}함께한 교회와 기관${oliveBranch}</h2>
+                <p class="mt-2 px-5 text-center text-sm text-er-muted break-keep">ER 세미나로 만난 한국·미국·인도의 공동체입니다.</p>
+                <button type="button" aria-controls="seminar-host-list" aria-expanded="false"
+                    onclick="this.setAttribute('aria-expanded', this.getAttribute('aria-expanded') !== 'true')"
+                    class="mx-auto min-h-11 px-4 text-sm text-er-greenDark hover:underline">
+                    <span>멈추고 모두 보기</span><span>다시 재생</span>
+                </button>
+                <div id="seminar-host-list" class="mt-6">
+                    <div class="seminar-track">
+                        <ul>${hostItems}</ul>
+                        <ul aria-hidden="true">${hostItems}</ul>
+                    </div>
                 </div>
             </section>
 

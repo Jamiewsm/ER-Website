@@ -204,3 +204,20 @@ test('family seminar fees and travel terms agree on home, comparison and detail 
   }
   assert.ok(home.includes('워크숍 2시간 $500부터 · 6시간 $1,300부터'));
 });
+
+test('home distinguishes cumulative attendance, completed cohorts and ongoing training', () => {
+  const html = app().context.renderHome();
+  assert.match(html, /500명 이상[\s\S]*누적 참여/);
+  assert.match(html, /3개 기수[\s\S]*기본과정 수료[\s\S]*2026년/);
+  assert.match(html, /21명[\s\S]*심화·코치 훈련 참여 중[\s\S]*2026년 12월 기준/);
+  assert.doesNotMatch(html, /전문가 경험|10년\+|10년 이상/);
+  const hosts = html.match(/class="seminar-track">\s*<ul>(.*?)<\/ul>\s*<ul aria-hidden="true">(.*?)<\/ul>/);
+  assert.ok(hosts);
+  assert.equal(hosts[1], hosts[2]);
+  assert.equal(new Set(hosts[1].match(/<li>.*?<\/li>/g)).size, 9);
+  const logos = [...hosts[1].matchAll(/<img src="([^"]+)" alt=""/g)];
+  assert.equal(logos.length, 8);
+  for (const [, src] of logos) assert.ok(read(src).length > 0);
+  assert.match(read('js/sections/community.js'), /500명 이상.*누적 참여/);
+  assert.match(hosts[1], /SOIM \(인도\)/);
+});
