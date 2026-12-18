@@ -4,6 +4,7 @@ import { corsHeaders } from '../_shared/cors.ts';
 import {
   adminApplicationNoticeHtml,
   applicantReceivedHtml,
+  scholarshipReceivedHtml,
   programApplicationConfirmationHtml,
 } from '../_shared/email-templates.ts';
 import { extractEmailFromContact, isValidEmailAddress, sendResendEmail } from '../_shared/resend.ts';
@@ -193,7 +194,8 @@ Deno.serve(async (req) => {
       growthCourse = course;
     }
     const pricing = isBasicCourse ? basicCourseOctoberPricing(message, requestedCohortKey)
-      : growthCourse ? growthCoursePricing(message) : null;
+      : growthCourse ? growthCoursePricing() : null;
+    const pending = Boolean(pricing && scholarshipRequested(message));
     const phone = String(payload.phone || '').trim();
     if (isBasicCourse && !phone) {
       return new Response(JSON.stringify({ error: 'missing_phone' }), {
@@ -230,8 +232,9 @@ Deno.serve(async (req) => {
         referral_name: payload.referral_name || null,
         payment_region: paymentRegion,
         payment_currency: paymentCurrency,
-        payment_amount_krw: paymentRegion === 'KR' ? pricing?.amountKrw : null,
-        payment_amount_usd: paymentRegion === 'OVERSEAS' ? pricing?.amountUsd : null,
+        ...(pending ? { scholarship_review: 'pending' } : {}),
+        payment_amount_krw: !pending && paymentRegion === 'KR' ? pricing?.amountKrw : null,
+        payment_amount_usd: !pending && paymentRegion === 'OVERSEAS' ? pricing?.amountUsd : null,
         payment_preference: paymentPreference,
         installment_preference: installmentPreference,
         covenant_agreed: Boolean(payload.covenant_agreed),
@@ -276,8 +279,8 @@ Deno.serve(async (req) => {
           paymentRegion: paymentRegion || undefined,
           paymentPreference: paymentPreference || undefined,
           installmentPreference: installmentPreference || undefined,
-          pricing: pricing || undefined,
-          scholarshipRequested: isBasicCourse && scholarshipRequested(message),
+          pricing: pending ? undefined : pricing || undefined,
+          scholarshipRequested: pending,
         }),
       });
     } catch (emailErr) {
@@ -288,7 +291,7 @@ Deno.serve(async (req) => {
     let confirmationAttemptStarted = false;
     if (applicantEmail) {
       try {
-        if (pricing && resendKey) {
+        if (pricing && !pending && resendKey) {
           const { data: claimed, error: claimError } = await supabase.from('program_applications')
             .update({ confirmation_email_attempted_at: new Date().toISOString() })
             .eq('id', row.id).is('confirmation_email_attempted_at', null).is('confirmation_email_sent_at', null)
@@ -302,9 +305,9 @@ Deno.serve(async (req) => {
           from: fromEmail,
           to: applicantEmail,
           replyTo,
-          subject: pricing ? `[ER] ${label} 신청 접수 및 등록 안내` : `[ER] ${label} 신청 접수 확인`,
-          idempotencyKey: `application-confirmation/${row.id}`,
-          html: pricing
+          subject: pending ? `[ER] ${label} 장학 검토 안내` : pricing ? `[ER] ${label} 신청 접수 및 등록 안내` : `[ER] ${label} 신청 접수 확인`,
+          idempotencyKey: pending ? `scholarship-receipt/${row.id}` : `application-confirmation/${row.id}`,
+          html: pending ? scholarshipReceivedHtml(name, label) : pricing
             ? programApplicationConfirmationHtml({
               name,
               programLabel: label,
@@ -312,7 +315,6 @@ Deno.serve(async (req) => {
               paymentPreference: paymentPreference || undefined,
               installmentPreference: installmentPreference || undefined,
               pricing,
-              scholarshipRequested: isBasicCourse && scholarshipRequested(message),
               payment: {
                 ...basicCourseManualPaymentFromEnv(name),
                 ...(growthCourse ? { memoHint: `ER Growth - ${name}` } : {}),
@@ -323,7 +325,7 @@ Deno.serve(async (req) => {
         if (!receiptResult.skipped) {
           const { error: receiptRecordError } = await supabase
             .from('program_applications')
-            .update({ receipt_email_sent_at: new Date().toISOString(), ...(pricing ? { confirmation_email_sent_at: new Date().toISOString() } : {}) })
+            .update({ receipt_email_sent_at: new Date().toISOString(), ...(pricing && !pending ? { confirmation_email_sent_at: new Date().toISOString() } : {}) })
             .eq('id', row.id);
           if (receiptRecordError) {
             console.error('receipt sent but timestamp update failed', receiptRecordError);

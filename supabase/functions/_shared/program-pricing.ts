@@ -14,19 +14,17 @@ export const BASIC_COURSE_JULY_KEY = BASIC_COURSE_PROGRAM_KEY;
 /** @deprecated 기존 Edge Function 호환용 */
 export const BASIC_COURSE_JULY_MAX_SEATS = 8;
 
-export type BasicCourseDiscountKind = 'ministry' | 'couple' | 'early_bird';
+export type BasicCourseDiscountKind = 'couple' | 'early_bird';
 
 export type BasicCourseOctoberPricing = {
   overseasPriceUsd: number;
   bankTransferPriceKrw: number;
   amountUsd: number;
   amountKrw: number;
-  ministryDiscountRate: number;
   discountRate: number;
   discountKind: BasicCourseDiscountKind | null;
 };
 
-export const BASIC_COURSE_MINISTRY_DISCOUNT_RATE = 0.5;
 export const BASIC_COURSE_COUPLE_DISCOUNT_RATE = 0.1;
 export const BASIC_COURSE_EARLY_BIRD_DISCOUNT_RATE = 0.1;
 
@@ -46,16 +44,42 @@ function hasFormMarkerLine(message: unknown, marker: string): boolean {
   return false;
 }
 
-export function ministryDiscountRate(message: unknown): number {
-  return hasFormMarkerLine(message, '전임 사역자 및 사모: 해당') ? BASIC_COURSE_MINISTRY_DISCOUNT_RATE : 0;
-}
-
 export function coupleDiscountRate(message: unknown): number {
   return hasFormMarkerLine(message, '부부 동반 신청: 해당') ? BASIC_COURSE_COUPLE_DISCOUNT_RATE : 0;
 }
 
 export function scholarshipRequested(message: unknown): boolean {
-  return hasFormMarkerLine(message, '장학 신청: 희망');
+  return hasFormMarkerLine(message, '장학 신청: 희망')
+    || hasFormMarkerLine(message, '사역자 반액 장학 신청: 희망')
+    || hasFormMarkerLine(message, '전임 사역자 및 사모: 해당');
+}
+
+export function allowedScholarshipDecision(message: unknown, decision: unknown): boolean {
+  if (!scholarshipRequested(message)) return false;
+  if (decision === 'declined') return true;
+  const ministry = hasFormMarkerLine(message, '사역자 반액 장학 신청: 희망');
+  if (decision === 'ministry_half') return ministry;
+  // A legacy identity checkbox alone is not an application. The reviewer must verify a separate request.
+  if (decision === 'verified_ministry_half') return !ministry && hasFormMarkerLine(message, '전임 사역자 및 사모: 해당');
+  // The form sends the general marker for both types. Financial requests include a separate context.
+  const header = typeof message === 'string' ? message.split(/\r?\n[ \t]*\r?\n/, 1)[0] : '';
+  const financial = hasFormMarkerLine(message, '장학 신청: 희망')
+    && /^재정 상황:[ \t]*\S/m.test(header);
+  return financial && (decision === 'financial_half' || decision === 'financial_full');
+}
+
+// Called only after a head coach decision has been persisted. Scholarships use list price.
+export function applyScholarship(pricing: BasicCourseOctoberPricing | GrowthCoursePricing, decision: string) {
+  if (decision === 'declined') return;
+  if (!['ministry_half', 'verified_ministry_half', 'financial_half', 'financial_full'].includes(decision)) {
+    throw new Error('invalid_scholarship_decision');
+  }
+  const share = decision === 'financial_full' ? 0 : 0.5;
+  pricing.discountRate = 0;
+  pricing.discountKind = null;
+  pricing.amountKrw = pricing.bankTransferPriceKrw * share;
+  if (pricing.overseasPriceUsd !== null) pricing.amountUsd = pricing.overseasPriceUsd * share;
+  if ('installmentMonths' in pricing) pricing.monthlyAmountKrw = pricing.amountKrw / pricing.installmentMonths;
 }
 
 export function earlyBirdDiscountRate(cohortKey?: string | null, appliedAt?: number | string | Date | null): number {
@@ -72,7 +96,6 @@ export function basicCourseDiscount(
   appliedAt?: number | string | Date | null,
 ): { kind: BasicCourseDiscountKind | null; rate: number } {
   const candidates: Array<{ kind: BasicCourseDiscountKind; rate: number }> = [
-    { kind: 'ministry', rate: ministryDiscountRate(message) },
     { kind: 'couple', rate: coupleDiscountRate(message) },
     { kind: 'early_bird', rate: earlyBirdDiscountRate(cohortKey, appliedAt) },
   ];
@@ -93,7 +116,6 @@ export function basicCourseOctoberPricing(
     bankTransferPriceKrw,
     amountUsd: Math.round(overseasPriceUsd * (1 - rate) * 100) / 100,
     amountKrw: Math.round(bankTransferPriceKrw * (1 - rate)),
-    ministryDiscountRate: kind === 'ministry' ? rate : 0,
     discountRate: rate,
     discountKind: kind,
   };
@@ -109,25 +131,22 @@ export type GrowthCoursePricing = {
   bankTransferPriceKrw: number;
   amountUsd: null;
   amountKrw: number;
-  ministryDiscountRate: number;
   discountRate: number;
   discountKind: BasicCourseDiscountKind | null;
   installmentMonths: number;
   monthlyAmountKrw: number;
 };
 
-export function growthCoursePricing(message?: unknown): GrowthCoursePricing {
+export function growthCoursePricing(): GrowthCoursePricing {
   const bankTransferPriceKrw = 150000;
-  const discountRate = ministryDiscountRate(message);
-  const amountKrw = bankTransferPriceKrw * (1 - discountRate);
+  const amountKrw = bankTransferPriceKrw;
   return {
     overseasPriceUsd: null,
     bankTransferPriceKrw,
     amountUsd: null,
     amountKrw,
-    ministryDiscountRate: discountRate,
-    discountRate,
-    discountKind: discountRate > 0 ? 'ministry' : null,
+    discountRate: 0,
+    discountKind: null,
     installmentMonths: 3,
     monthlyAmountKrw: amountKrw / 3,
   };

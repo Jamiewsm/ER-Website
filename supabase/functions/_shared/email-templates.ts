@@ -27,9 +27,9 @@ export function adminApplicationNoticeHtml(input: {
       ? `<p>결제 선호: ${escapeHtml([input.paymentRegion, input.paymentPreference, input.installmentPreference].filter(Boolean).join(' · '))}</p>`
       : '',
     input.pricing
-      ? `<p>안내 금액: <strong>${input.paymentRegion === 'KR' ? `₩${formatKrw(input.pricing.amountKrw)}` : `$${input.pricing.amountUsd}`}</strong></p>${ministryDiscountHtml(input.pricing, input.paymentRegion === 'KR')}`
+      ? `<p>안내 금액: <strong>${input.paymentRegion === 'KR' ? `₩${formatKrw(input.pricing.amountKrw)}` : `$${input.pricing.amountUsd}`}</strong></p>${courseDiscountHtml(input.pricing, input.paymentRegion === 'KR')}`
       : '',
-    input.scholarshipRequested ? '<p><strong>장학 신청 있음</strong> — 아래 메시지의 재정 상황을 확인해 주세요.</p>' : '',
+    input.scholarshipRequested ? '<p><strong>장학 신청 있음</strong> — 신청 유형과 내용을 검토한 뒤 승인 또는 미승인을 결정해 주세요. 구형 사역자 표시는 신청 의사를 별도로 확인해 주세요.</p>' : '',
     `<p>유입: ${escapeHtml(input.source || '-')}</p>`,
     `<pre style="white-space:pre-wrap;font-family:inherit">${escapeHtml(input.message || '(없음)')}</pre>`,
     `<p style="color:#666;font-size:12px">ID: ${escapeHtml(input.applicationId)}</p>`,
@@ -88,9 +88,13 @@ export function programApplicationConfirmationHtml(input: {
   paymentRegion?: string;
   paymentPreference?: string;
   installmentPreference?: string;
-  scholarshipRequested?: boolean;
+  scholarshipDecision?: string;
 }): string {
   const p = input.pricing;
+  if (input.scholarshipDecision === 'financial_full') {
+    return wrapEmail('전액 장학금 승인', `<p>${escapeHtml(input.name)}님, ${escapeHtml(input.programLabel)} 전액 장학금이 승인되었습니다.</p>
+      <p>납부하실 금액은 없습니다. 담당자가 등록을 확인한 뒤 수업 참여 방법을 안내해 드립니다.</p>`);
+  }
   const isGrowth = 'installmentMonths' in p;
   const isKorea = isGrowth || input.paymentRegion === 'KR';
   const amount = isKorea ? `₩${formatKrw(p.amountKrw)}` : `$${p.amountUsd}`;
@@ -112,8 +116,9 @@ export function programApplicationConfirmationHtml(input: {
       <table role="presentation" width="100%" style="border-collapse:collapse;background:#f5f7f6;border:1px solid #e2e8e4">
         <tr><td style="padding:18px 20px">총 납부 금액 (${isKorea ? 'KRW' : 'USD'})<br><strong style="font-size:24px;color:#17634b">${amount}</strong></td></tr>
       </table>
-      ${ministryDiscountHtml(p, isKorea)}
-      ${scholarshipNoticeHtml(input.scholarshipRequested)}
+      ${courseDiscountHtml(p, isKorea)}
+      ${input.scholarshipDecision === 'declined' ? '<p>이번 장학 신청은 승인되지 않았습니다. 적용 가능한 일반 할인은 위 금액에 반영됩니다.</p>'
+        : input.scholarshipDecision ? '<p>반액 장학금이 승인되었습니다. 정가의 50%를 지원합니다.</p>' : ''}
       ${installment ? `<p>${escapeHtml(installment)}</p>` : ''}
       <h2>결제 방법</h2>
       <ul>${methods}</ul>
@@ -139,22 +144,21 @@ export function programApplicationConfirmationHtml(input: {
 }
 
 const DISCOUNT_LABELS: Record<string, string> = {
-  ministry: '사역자',
   couple: '부부',
   early_bird: '얼리버드',
 };
 
-function ministryDiscountHtml(pricing: CoursePricingInfo, isKorea: boolean): string {
-  const rate = pricing.discountRate || pricing.ministryDiscountRate;
+function courseDiscountHtml(pricing: CoursePricingInfo, isKorea: boolean): string {
+  const rate = pricing.discountRate;
   if (!rate) return '';
-  const label = DISCOUNT_LABELS[pricing.discountKind || 'ministry'] || '할인';
+  const label = DISCOUNT_LABELS[pricing.discountKind || ''] || '할인';
   const regular = isKorea ? `₩${formatKrw(pricing.bankTransferPriceKrw)}` : `$${pricing.overseasPriceUsd}`;
   return `<p>${label} ${Math.round(rate * 100)}% 할인 적용 · 정가 <s>${regular}</s></p>`;
 }
 
-function scholarshipNoticeHtml(requested?: boolean): string {
-  if (!requested) return '';
-  return '<p style="background:#fff8e6;border:1px solid #f0e2b8;padding:12px 14px"><strong>장학 신청 안내</strong><br>장학 신청이 함께 접수되었습니다. 담당자가 재정 상황을 살펴본 뒤 별도로 연락드리며, 장학이 반영된 수강료는 그때 안내해 드립니다. 위 금액은 장학 반영 전 금액이므로, 결과 안내를 받으신 뒤 납부해 주세요.</p>';
+export function scholarshipReceivedHtml(name: string, label: string): string {
+  return wrapEmail('장학 신청 안내', `<p>${escapeHtml(name)}님, ${escapeHtml(label)} 신청을 접수했습니다.</p>
+    <p>장학 지원은 담당자의 검토와 승인이 필요합니다. 지원 여부와 최종 금액을 안내받기 전에는 납부하지 마세요.</p>`);
 }
 
 function buildUsPaymentMethodsHtml(payment: BasicCourseManualPaymentInfo, preference?: string): string {

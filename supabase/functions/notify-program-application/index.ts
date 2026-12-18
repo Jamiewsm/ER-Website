@@ -13,6 +13,8 @@ import {
   basicCourseManualPaymentFromEnv,
   basicCourseOctoberPricing,
   scholarshipRequested,
+  allowedScholarshipDecision,
+  applyScholarship,
   basicCourseOctoberProductName,
   basicCourseProductName,
   growthCoursePricing,
@@ -25,6 +27,7 @@ type NotifyEvent = 'registration' | 'pre_survey' | 'graduation';
 type NotifyPayload = {
   application_id?: string;
   event?: NotifyEvent;
+  scholarship_decision?: string;
 };
 
 Deno.serve(async (req) => {
@@ -44,7 +47,7 @@ Deno.serve(async (req) => {
     const supabaseUrl = Deno.env.get('SUPABASE_URL') || '';
     const anonKey = Deno.env.get('SUPABASE_ANON_KEY') || '';
     const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || '';
-    await requireHeadCoach(req, supabaseUrl, anonKey);
+    const reviewer = await requireHeadCoach(req, supabaseUrl, anonKey);
     const authHeader = req.headers.get('Authorization') || '';
 
     const body = (await req.json()) as NotifyPayload;
@@ -141,7 +144,47 @@ Deno.serve(async (req) => {
         }
         growthCourse = course;
       }
-      const pricing = growthCourse ? growthCoursePricing(app.message) : basicCourseOctoberPricing(app.message, app.cohort_key, app.created_at);
+      const pricing = growthCourse ? growthCoursePricing() : basicCourseOctoberPricing(app.message, app.cohort_key, app.created_at);
+      const requested = scholarshipRequested(app.message);
+      const proposed = body.scholarship_decision;
+      let decision = app.scholarship_review;
+      const conflict = (error: string, message: string) => new Response(JSON.stringify({ error, message }), {
+        status: 409, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+      if (requested || decision || proposed !== undefined) {
+        if (!requested || (proposed !== undefined && !allowedScholarshipDecision(app.message, proposed))) {
+          return conflict('invalid_scholarship_decision', '신청 유형과 장학 결정을 확인해 주세요.');
+        }
+        if (!decision || decision === 'pending') {
+          if (!proposed) return conflict('scholarship_review_required', '장학 심사 후 등록 안내를 보내 주세요.');
+          if (app.confirmation_email_attempted_at || app.confirmation_email_sent_at || app.registration_email_sent_at
+              || (!decision && app.receipt_email_sent_at) || !['received', 'contacted', 'waitlisted'].includes(app.status)) {
+            return conflict('scholarship_review_locked', '기존 등록 상태와 발송 이력을 먼저 확인해 주세요.');
+          }
+          // Persist the first decision before reserving seats. A retry resumes that same decision.
+          const review = supabase.from('program_applications').update({
+            scholarship_review: proposed, scholarship_reviewed_by: reviewer.id,
+            scholarship_reviewed_at: new Date().toISOString(),
+          }).eq('id', applicationId);
+          const { data: saved, error } = await (decision ? review.eq('scholarship_review', 'pending')
+            : review.is('scholarship_review', null)).select('id').maybeSingle();
+          if (error) throw error;
+          if (!saved) return conflict('scholarship_review_conflict', '이미 처리된 신청입니다. 새로고침해 주세요.');
+          decision = proposed;
+        }
+        if ((proposed !== undefined && decision !== proposed) || !allowedScholarshipDecision(app.message, decision)) {
+          return conflict('scholarship_review_conflict', '저장된 장학 결정과 일치하지 않습니다.');
+        }
+        if (app.confirmation_email_sent_at || app.registration_email_sent_at) {
+          return new Response(JSON.stringify({ ok: true, email: { skipped: true, reason: 'already_sent' } }), {
+            status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+          });
+        }
+        if (!['received', 'contacted', 'waitlisted', 'payment_pending'].includes(app.status)) {
+          return conflict('scholarship_review_locked', '등록 상태를 확인해 주세요.');
+        }
+        applyScholarship(pricing, decision);
+      }
       const hasKoreanPreference = app.payment_preference === 'kr_bank';
       const hasKoreanCountry = /(한국|korea|south korea)/i.test(String(app.country || ''));
       const paymentRegion: 'KR' | 'OVERSEAS' = growthCourse || app.payment_region === 'KR'
@@ -174,7 +217,7 @@ Deno.serve(async (req) => {
       }
 
       registration = { prepared: true, status: prepared?.status || 'payment_pending' };
-      if (app.confirmation_email_sent_at || app.registration_email_sent_at || (isBasicCourse && app.receipt_email_sent_at)) {
+      if (app.confirmation_email_sent_at || app.registration_email_sent_at || (isBasicCourse && !decision && app.receipt_email_sent_at)) {
         return new Response(JSON.stringify({ ok: true, registration, email: { skipped: true, reason: 'already_sent' } }), {
           status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
         });
@@ -206,12 +249,12 @@ Deno.serve(async (req) => {
       confirmationAttemptStarted = Boolean(resendKey);
       const label = growthCourse?.title
         || (isBasicCourse ? basicCourseProductName(String(app.cohort_key || '')) : basicCourseOctoberProductName());
-      subject = `[ER] ${label} 신청 접수 및 등록 안내`;
+      subject = decision ? `[ER] ${label} 장학 심사 결과 및 등록 안내` : `[ER] ${label} 신청 접수 및 등록 안내`;
       html = programApplicationConfirmationHtml({
         name: app.name,
         programLabel: label,
         pricing,
-        scholarshipRequested: isBasicCourse && scholarshipRequested(app.message),
+        scholarshipDecision: decision,
         payment: {
           ...basicCourseManualPaymentFromEnv(app.name),
           ...(growthCourse ? { memoHint: `ER Growth - ${app.name}` } : {}),
