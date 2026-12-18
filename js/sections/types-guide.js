@@ -3,7 +3,7 @@ const typeScenes = [
         "name": "올바른 사람",
         "scene": "다들 잘했다고 하는데, 집에 오는 길엔 한 가지 실수만 떠올라요.",
         "practice": "오늘 고치고 싶은 점을 적기 전에, 잘해낸 일 한 가지를 먼저 적어 보세요.",
-        "question": "무엇이 잘한 일보다 작은 실수를 더 오래 붙잡게 할까요?"
+        "question": "잘한 일보다 작은 실수가 더 오래 마음에 남는 이유는 뭘까요?"
     },
     {
         "name": "아낌없이 주는 사람",
@@ -57,13 +57,14 @@ const typeScenes = [
 
 function basicCourseInvitation(question = '같은 행동에도 다른 마음이 있어요.') {
     return `<section class="journey-course">
-        <div>
-            <span class="er-kicker">ER Basic Course　/　8 Weeks</span>
-            <h2>${question}</h2>
-            <p>8주 동안 아홉 유형의 실제 이야기를 통해 내 선택을 이끄는 동기를 살피고, 하나님이 주신 강점을 관계에서 어떻게 쓸지 배웁니다.</p>
-            <a href="/basic-course" class="journey-action">기본과정 8주 살펴보기　→</a>
+        <div class="course-copy">
+            <span class="er-kicker">ER　 /　 BASIC COURSE</span>
+            <h2>에니어그램 기본과정 8주</h2>
+            <p>${question}</p>
+            <p>아홉 유형의 이야기를 통해 나를 움직이는 마음을 살피고, 매주 코치와 함께 내 삶의 한 장면을 돌아봅니다.</p>
+            <div class="course-facts"><span>온라인 Zoom</span><span>정원 8명</span><span>매주 1:1 멘토링</span></div>
+            <a href="/basic-course" class="journey-action">8주 과정과 일정 보기　→</a>
         </div>
-        <img src="/assets/er-visual/home-cover-basic.webp" alt="" width="220" height="308">
     </section>`;
 }
 
