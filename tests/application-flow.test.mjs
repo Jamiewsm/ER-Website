@@ -287,7 +287,9 @@ test('homepage offer follows the enrollment and discount cutoffs in the course c
   const spring = context.window.ERProgramCatalog.getNextBasicCourseCohort();
   const offer = () => context.renderHome().match(/<aside class="er-enrollment">([\s\S]*?)<\/aside>/)[1];
   clock.now = Date.parse(spring.earlyBirdEnd);
-  assert.match(offer(), /1월 10일까지 10% 할인/);
+  assert.match(offer(), /정가[\s\S]*₩450,000 \/ \$330[\s\S]*얼리버드 10% 할인[\s\S]*₩405,000 \/ \$297/);
+  assert.match(offer(), /1월 10일 오후 11시 59분까지/);
+  assert.match(offer(), /ER에니어그램전문가 2급 자격증 과정/);
   clock.now++;
   assert.doesNotMatch(offer(), /10%/);
   assert.match(offer(), /focus=enneagram_basic_spring/);

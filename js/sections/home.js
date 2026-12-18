@@ -265,13 +265,13 @@ function renderHome() {
             <section class="relative overflow-hidden bg-er-base">
                 <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_12%_12%,rgba(236,229,211,0.75),transparent_34%),linear-gradient(90deg,#fbfaf5_0%,#fbfaf5_43%,rgba(251,250,245,0)_70%)]"></div>
                 <div class="relative mx-auto grid min-h-[720px] max-w-[1520px] lg:grid-cols-[minmax(0,0.95fr)_minmax(520px,1.05fr)]">
-                    <div class="relative z-10 px-6 pb-10 pt-7 sm:px-10 sm:pt-14 lg:px-12 lg:pb-16 lg:pt-20 xl:px-14">
+                    <div class="relative z-10 px-6 pb-10 pt-7 sm:px-10 sm:pt-14 lg:px-12 lg:pb-16 lg:pt-8 xl:px-14">
                         <div class="inline-flex items-center gap-2 rounded-full bg-[#f0f3e8] px-4 py-2 text-xs font-bold text-er-green shadow-sm">
                             <i class="fa-brands fa-pagelines text-[11px]" aria-hidden="true"></i>
                             기독교 에니어그램으로 회복을 배우는 곳
                         </div>
 
-                        <h1 class="font-display mt-6 max-w-3xl text-[2.18rem] font-extrabold leading-[1.28] tracking-[-0.03em] text-er-ink break-keep sm:mt-8 sm:text-5xl sm:leading-[1.28] lg:text-[3.05rem] xl:text-[3.35rem]">
+                        <h1 class="font-display mt-4 max-w-3xl text-[2.18rem] font-extrabold leading-[1.28] tracking-[-0.03em] text-er-ink break-keep sm:mt-4 sm:text-5xl sm:leading-[1.28] lg:text-[3.05rem] xl:text-[3.35rem]">
                             하나님이 지으신<br>
                             나를 발견하고,<br>
                             너를 이해하며,<br>
@@ -291,8 +291,13 @@ function renderHome() {
                                 <div class="er-ey">${cohort.eyebrow.toUpperCase()}　 /　 ${cohort.seasonKo}반 모집</div>
                                 <h3>에니어그램 8주 기본과정</h3>
                                 <p>${cohort.startShortKo} · 온라인 Zoom · 정원 8명</p>
+                                <a class="er-credential" href="/enneagram-certification/">ER에니어그램전문가 2급 자격증 과정 ↗</a>
+                                <div class="er-fees">
+                                    <div>정가 <span>₩450,000 / $330</span></div>
+                                    ${earlyBird ? `<div>얼리버드 10% 할인 <span>₩405,000 / $297</span></div>
+                                    <small>${cohort.seasonKo}반 · ${cohort.earlyBirdEndKo} 오후 11시 59분까지 (미국 태평양 시간)</small>` : ''}
+                                </div>
                                 <div class="er-row">
-                                    ${earlyBird ? `<strong>${cohort.earlyBirdEndKo}까지 10% 할인 · 미국 태평양 시간<br>₩405,000 / $297</strong>` : ''}
                                     <a class="er-more" href="/basic-course">과정 보기 ↗</a>
                                     <a class="er-action" href="/#apply?track=paid&amp;focus=${cohort.focus}&amp;apply_source=home_hero_offer">수강 신청</a>
                                 </div>

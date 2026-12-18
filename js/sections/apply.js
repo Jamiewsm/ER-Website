@@ -415,6 +415,7 @@ function renderBasicCourseApply(submitSource, focus) {
                             <span class="text-[11px] font-bold uppercase tracking-[0.28em] text-er-greenTint">${posterEyebrow}</span>
                             <p class="mt-4 font-display text-3xl font-extrabold leading-tight break-keep">성경적 에니어그램<br>기본과정 8주</p>
                             <p class="mt-4 text-sm text-white/80 break-keep">${posterLead}</p>
+                            <a class="mt-3 text-sm text-white underline" href="/enneagram-certification/" target="_blank" rel="noopener">ER에니어그램전문가 2급 자격증 과정 · 검정 별도 ↗</a>
                         </div>
                         <div class="p-5 sm:p-6">
                             <h1 class="text-[1.65rem] font-bold leading-tight text-er-dark sm:text-3xl">성경적 에니어그램 기본과정 8주</h1>
@@ -440,7 +441,7 @@ function renderBasicCourseApply(submitSource, focus) {
                 <section class="rounded-lg border border-er-accentLight bg-white p-5 shadow-soft sm:p-7">
                     <h2 class="text-lg font-bold text-er-dark">기본과정 신청 정보</h2>
                     <p class="mb-6 mt-2 text-sm leading-relaxed text-er-primary break-keep">
-                        희망 기수를 선택한 뒤 신청해 주세요. 접수와 결제 안내를 한 통의 메일로 보내드립니다. 한국은 원화, 해외는 USD 기준이며, 장학금을 신청하신 분은 심사 결과와 최종 금액을 안내받은 뒤 납부해 주세요.
+                        희망 기수를 선택한 뒤 신청해 주세요. 일반 신청은 접수와 결제 안내를 한 통의 메일로 보내드립니다. 한국은 원화, 해외는 USD 기준이며, 장학금을 신청하신 분은 심사 결과와 최종 금액을 안내받은 뒤 납부해 주세요.
                     </p>
 
                     <form id="apply-form" class="space-y-5" data-submit-source="${escapeApplyAttribute(submitSource)}" data-apply-focus="enneagram_basic" onsubmit="handleApplyFormSubmit(event)">
@@ -488,7 +489,7 @@ function renderBasicCourseApply(submitSource, focus) {
                         </div>
 
                         <div class="rounded-lg border border-amber-200 bg-amber-50 p-4">
-                            <p class="text-sm font-bold text-gray-700">수강료 할인</p>
+                            <p class="text-sm font-bold text-gray-700">정가 ₩450,000 / $330</p>
                             <ul class="mt-2 list-disc space-y-1 pl-5 text-xs leading-relaxed text-gray-600 break-keep">
                                 ${earlyBirdNote}
                                 <li>부부 동반 10% 할인 · 1인 ₩405,000 / $297 · 두 분 합계 ₩810,000 / $594</li>
@@ -1084,7 +1085,7 @@ function renderThankYou(payload = null) {
                     <h2 class="mb-3 text-xl font-bold text-er-dark">기본과정 신청이 접수되었습니다</h2>
                     ${receiptHtml}
                     <p class="text-sm leading-relaxed text-er-primary break-keep">
-                        ${receipt?.warning ? '메일 발송 확인 후 결제 안내를 받으실 수 있습니다.' : '신청 접수와 결제 안내가 담긴 메일을 확인해 주세요.'} 한국은 원화, 해외는 USD 기준으로 안내하며, 사역자 반액 장학금 또는 재정 지원 장학금을 신청하신 경우에는 심사 결과와 최종 금액을 안내받은 뒤 납부해 주세요.<br>
+                        ${receipt?.warning ? '메일 발송 확인 후 결제 안내를 받으실 수 있습니다.' : '일반 신청은 신청 접수와 결제 안내가 담긴 메일을, 장학 신청은 심사 대기 안내 메일을 확인해 주세요.'} 한국은 원화, 해외는 USD 기준으로 안내하며, 사역자 반액 장학금 또는 재정 지원 장학금을 신청하신 경우에는 심사 결과와 최종 금액을 안내받은 뒤 납부해 주세요.<br>
                         담당자가 결제 내역과 수강 가능 여부를 확인한 뒤 등록을 확정하고, <strong>강의계획안과 자기관찰보고서 작성 안내</strong>를 보내드립니다. 메일이 보이지 않으면 스팸함을 확인하거나 <a href="mailto:json@er-coaching.com" class="underline">json@er-coaching.com</a>으로 문의해 주세요.
                     </p>
                     <div class="mt-8 grid gap-3">
