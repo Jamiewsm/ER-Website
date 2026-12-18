@@ -276,3 +276,19 @@ test('changing personal service updates the submission and preserves user-writte
   assert.equal(form.dataset.submitSource, 'paid:coaching_single');
   assert.equal(message.value, '직접 쓴 내용');
 });
+
+test('homepage offer follows the enrollment and discount cutoffs in the course catalog', () => {
+  const {context, clock} = app({open: true});
+  const spring = context.window.ERProgramCatalog.getNextBasicCourseCohort();
+  const offer = () => context.renderHome().match(/<aside class="er-enrollment">([\s\S]*?)<\/aside>/)[1];
+  clock.now = Date.parse(spring.earlyBirdEnd);
+  assert.match(offer(), /1월 10일까지 10% 할인/);
+  clock.now++;
+  assert.doesNotMatch(offer(), /10%/);
+  assert.match(offer(), /focus=enneagram_basic_spring/);
+  clock.now = Date.parse(spring.recruitmentEnd) + 1;
+  assert.match(offer(), /focus=enneagram_basic_summer/);
+  assert.doesNotMatch(offer(), /봄반|10%/);
+  clock.now = Date.parse('2028-01-01');
+  assert.doesNotMatch(offer(), /수강 신청|10%/);
+});

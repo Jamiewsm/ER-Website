@@ -96,11 +96,11 @@ function getProgramPageData(filterType) {
         individual: {
             heroTitle: '나와 가족을 위한 상담·코칭',
             cards: [
-                { t: '결과지 해석상담', question: '검사 결과를 함께 읽고 싶어요', d: '이미 받은 결과지에서 헷갈리는 유형과 핵심 동기를 함께 짚습니다.', duration: '60분', p: '$50', applyFocus: 'result_consult' },
+                { t: '결과지 해석상담', question: '검사 결과를 이해하고 싶어요', d: '이미 받은 결과지에서 헷갈리는 유형과 핵심 동기를 함께 짚습니다.', duration: '60분', p: '$50', applyFocus: 'result_consult' },
                 { t: '유형 심층상담', question: '제 유형이 아직 헷갈려요', d: '사전 설문과 인터뷰로 비슷해 보이는 유형의 차이를 살펴봅니다.', duration: '90분', p: '$100', applyFocus: 'identity_session' },
-                { t: '개인 코칭', question: '혼자 풀기 어려운 관계가 있어요', d: '최근 마음에 남은 대화를 돌아보고 다음에 해볼 행동을 정합니다.', duration: '60분', p: '$80', applyFocus: 'coaching_single' },
-                { t: '부부 코칭', question: '부부가 같은 일로 자꾸 다퉈요', d: '두 사람이 함께 대화가 엇갈리는 순간을 살피고 다른 표현을 연습합니다.', duration: '1회', p: '$220', applyFocus: 'couple' },
-                { t: '우리자녀 기질상담', question: '아이에게 맞는 대화법을 찾고 싶어요', d: '아이의 기질과 부모의 반응을 함께 살펴봅니다.', duration: '', p: '비용 문의', applyFocus: 'parenting' },
+                { t: '개인 코칭', question: '관계에서 반복되는 어려움이 있어요', d: '최근 마음에 남은 대화를 돌아보고 다음에 해볼 행동을 정합니다.', duration: '60분', p: '$80', applyFocus: 'coaching_single' },
+                { t: '부부 코칭', question: '부부가 서로를 이해하고 싶어요', d: '두 사람이 함께 대화가 엇갈리는 순간을 살피고 다른 표현을 연습합니다.', duration: '1회', p: '$220', applyFocus: 'couple' },
+                { t: '우리자녀 기질상담', question: '아이의 기질을 이해하고 싶어요', d: '아이의 기질과 부모의 반응을 함께 살펴봅니다.', duration: '', p: '비용 문의', applyFocus: 'parenting' },
                 { t: '회복 코칭', question: '꾸준히 연습하고 싶어요', d: '일상에서 시도한 일을 다음 회기에 돌아보고 변화를 이어갑니다.', duration: '', p: '4회 $300 · 8회 $480', applyFocus: 'recovery_journey_4' }
             ]
         },
@@ -173,13 +173,23 @@ function updateProgramView(filterType) {
 }
 
 function renderCounselingPage(selected) {
-    return `${renderProgramIntro('couple')}
-    <div class="journey">
-        <h2>${selected.heroTitle}</h2>
-        <p>지금 어떤 도움이 필요하세요?</p>
+    return `<section class="er-feature er-care" aria-label="${selected.heroTitle}">
+        <div>
+            <div class="er-ey">COUNSELING　 /　 개인·가정 상담과 코칭</div>
+            <h1>지금, 어떤 이야기를<br>나누고 싶으세요?</h1>
+            <p>나를 이해하는 일부터 부부와 자녀의 관계까지,<br>지금 필요한 도움을 함께 찾아갑니다.</p>
+            <div class="er-row">
+                <button class="er-action" type="button" aria-controls="counseling-options" onclick="focusProgramContent('counseling-options')">상담 종류와 비용 보기　↓</button>
+                <a class="er-more" href="/#apply?track=org">기관 세미나 문의 ↗</a>
+            </div>
+        </div>
+    </section>
+    <div class="journey er-counseling" id="counseling-options" tabindex="-1">
+        <h2>내게 맞는 상담 찾기</h2>
+        <p>마음에 가까운 고민을 골라 보세요.</p>
         <div class="journey-grid">
-            ${selected.cards.map(card => `<article>
-                <span class="er-kicker">${card.t}</span>
+            ${selected.cards.map((card, index) => `<article>
+                <span class="er-kicker">0${index + 1}　/　${card.t}</span>
                 <h3>${card.question}</h3>
                 <p>${card.d}</p>
                 <div class="journey-price">
@@ -191,6 +201,7 @@ function renderCounselingPage(selected) {
                 </div>
             </article>`).join('')}
         </div>
+        <div class="er-org">교회나 기관에서 강사를 초청하시나요?　 <a href="/#apply?track=org">기관 세미나 개최 문의 →</a></div>
         <h2>신청 전에 자주 묻는 질문</h2>
         <details><summary>아이와의 관계를 더 배우고 싶어요.</summary>
             <a href="/#parenting">Parenting에서 자세히 보기 →</a></details>

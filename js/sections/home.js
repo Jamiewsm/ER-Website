@@ -44,15 +44,9 @@ function renderHome() {
         return cleaned.slice(0, 2).toUpperCase();
     };
 
-    const showBasicCourseRecruitment = (() => {
-        if (typeof window !== 'undefined' && window.ERProgramCatalog && typeof window.ERProgramCatalog.isBasicCourseRecruitmentOpen === 'function') {
-            return window.ERProgramCatalog.isBasicCourseRecruitmentOpen();
-        }
-        if (typeof window !== 'undefined' && window.ERProgramCatalog && typeof window.ERProgramCatalog.isJulyBasicRecruitmentOpen === 'function') {
-            return window.ERProgramCatalog.isJulyBasicRecruitmentOpen();
-        }
-        return Date.now() <= Date.parse('2026-09-28T23:59:59-07:00');
-    })();
+    const cohort = window.ERProgramCatalog?.getNextBasicCourseCohort?.();
+    const showBasicCourseRecruitment = Boolean(cohort);
+    const earlyBird = cohort?.earlyBirdEnd && Date.now() <= Date.parse(cohort.earlyBirdEnd);
 
     const benefits = [
         { icon: 'fa-regular fa-gem', title: '에니어그램 전문성', text: '검증된 이론과 실전 경험' },
@@ -199,10 +193,10 @@ function renderHome() {
     ];
 
     const footerBenefits = [
-        { icon: 'fa-solid fa-shield-halved', title: '안전한 환경', text: '검증된 전문가와 안전한 공간에서' },
-        { icon: 'fa-regular fa-clipboard', title: '체계적인 시스템', text: '검증된 프로그램과 단계별 학습' },
-        { icon: 'fa-brands fa-pagelines', title: '지속적인 지원', text: '수료 후에도 계속되는 커뮤니티와 지원' },
-        { icon: 'fa-solid fa-hand-holding-dollar', title: '합리적인 가격', text: '가치 있는 변화의 여정을 합리적인 가격으로' }
+        { title: '기독교적 인간 이해', text: '복음 안에서 나를 돌아보는 시간' },
+        { title: '소수 정예 교육', text: '기본과정 한 반 정원 8명' },
+        { title: '매주 1:1 멘토링', text: '8주간 코치와 함께하는 8시간' },
+        { title: '수료 후 성장 과정', text: '심화학습에서 코치 훈련까지' }
     ];
 
     const restorationCards = [
@@ -289,29 +283,22 @@ function renderHome() {
                             <a href="/christian-enneagram/" class="inline-flex min-h-11 items-center font-semibold text-er-green underline underline-offset-4 hover:text-er-greenDark">기독교 에니어그램이란? ER의 관점 읽기</a>
                         </p>
 
-                        ${showBasicCourseRecruitment ? `
-                        <div class="mt-5 max-w-2xl rounded-2xl border border-[#d8cbb7] bg-er-surface/95 p-4 text-left shadow-[0_16px_32px_rgba(63,50,33,0.12)]">
-                            <div class="flex items-start justify-between gap-3">
-                                <div class="min-w-0">
-                                    <span class="inline-flex rounded-full bg-er-greenTint px-2.5 py-1 text-[10px] font-black text-er-green ring-1 ring-[#dce7cd]">모집 중</span>
-                                    <p class="mt-2 text-xl font-black leading-tight tracking-[-0.01em] text-er-ink break-keep">에니어그램 8주 기본과정 모집 중</p>
-                                    <p class="mt-1 text-xs font-bold text-[#6f6b60] break-keep">연 3회 · Spring · 여름 · 가을 · 정원 8명</p>
+                        <aside class="er-enrollment">
+                            ${showBasicCourseRecruitment ? `
+                                <div class="er-ey">${cohort.eyebrow.toUpperCase()}　 /　 ${cohort.seasonKo}반 모집</div>
+                                <h3>에니어그램 8주 기본과정</h3>
+                                <p>${cohort.startShortKo} · 온라인 Zoom · 정원 8명</p>
+                                <div class="er-row">
+                                    ${earlyBird ? `<strong>${cohort.earlyBirdEndKo}까지 10% 할인</strong>` : ''}
+                                    <a class="er-more" href="/basic-course">과정 보기 ↗</a>
+                                    <a class="er-action" href="/#apply?track=paid&amp;focus=${cohort.focus}&amp;apply_source=home_hero_offer">수강 신청</a>
                                 </div>
-                                <button onclick="renderSection('apply', { track: 'paid', focus: 'enneagram_basic', apply_source: 'home_hero_offer' })" class="inline-flex h-11 shrink-0 items-center justify-center rounded-xl bg-er-green px-4 text-xs font-extrabold text-white shadow-[0_10px_20px_rgba(101,116,83,0.2)] transition-all hover:bg-er-greenDark active:scale-95">신청</button>
-                            </div>
-                        </div>
-                        ` : `
-                        <div class="mt-5 max-w-2xl rounded-2xl border border-[#d8cbb7] bg-er-surface/95 p-4 text-left shadow-[0_16px_32px_rgba(63,50,33,0.12)]">
-                            <div class="flex items-start justify-between gap-3">
-                                <div class="min-w-0">
-                                    <span class="inline-flex rounded-full bg-er-greenTint px-2.5 py-1 text-[10px] font-black text-er-green ring-1 ring-[#dce7cd]">안내</span>
-                                    <p class="mt-2 text-xl font-black leading-tight tracking-[-0.01em] text-er-ink break-keep">기본과정 연 3회 안내</p>
-                                    <p class="mt-1 text-xs font-bold text-[#6f6b60] break-keep">과정 소개는 계속 열려 있습니다</p>
-                                </div>
-                                <button onclick="window.location.href='/basic-course.html'" class="inline-flex h-11 shrink-0 items-center justify-center rounded-xl bg-er-green px-4 text-xs font-extrabold text-white shadow-[0_10px_20px_rgba(101,116,83,0.2)] transition-all hover:bg-er-greenDark active:scale-95">안내</button>
-                            </div>
-                        </div>
-                        `}
+                            ` : `
+                                <h3>기본과정 다음 기수</h3>
+                                <p>모집 일정은 확정 후 안내합니다.</p>
+                                <a class="er-more" href="/basic-course">과정 보기 ↗</a>
+                            `}
+                        </aside>
 
                         <div class="mt-6 grid max-w-3xl gap-3 sm:mt-8 sm:grid-cols-3 sm:gap-4">
                             ${benefits.map((item) => `
@@ -500,13 +487,20 @@ function renderHome() {
                         </div>
                     </div>
 
+                    <section class="er-giving-banner">
+                        <div class="er-ey">ER　 /　 장학 후원</div>
+                        <h2>받은 회복을,<br>다음 한 사람에게.</h2>
+                        <p>경제적인 어려움이 배움의 문턱이 되지 않도록<br>한 사람의 회복 여정에 함께해 주세요.</p>
+                        <a class="er-more" href="#support">장학 이야기와 후원 방법　→</a>
+                    </section>
+
                     <div class="mt-10 overflow-hidden rounded-2xl border border-[#d8cbb8] bg-er-green text-er-surface shadow-[0_24px_60px_rgba(101,116,83,0.18)]">
                         <div class="relative min-h-[21rem] px-6 py-10 sm:px-10 lg:px-20 lg:py-14">
                             <img src="assets/er-visual/home-green-seat-764.webp" srcset="assets/er-visual/home-card-coaching.webp" width="1600" height="900" loading="lazy" decoding="async" alt="" class="home-coaching-photo absolute inset-0 h-full w-full object-cover">
                             <div class="home-coaching-shade absolute inset-0"></div>
                             <div class="relative max-w-xl">
-                                <h2 class="text-3xl font-black leading-tight tracking-[-0.02em] break-keep sm:text-4xl">지금, 당신의 변화를 시작하세요</h2>
-                                <p class="mt-5 text-base font-bold leading-8 text-er-surface/88 break-keep">작은 용기가 큰 변화를 만듭니다.<br>ER이 당신의 여정을 함께할게요.</p>
+                                <h2 class="text-3xl font-black leading-tight tracking-[-0.02em] break-keep sm:text-4xl">어디에서 시작할까요?</h2>
+                                <p class="mt-5 text-base font-bold leading-8 text-er-surface/88 break-keep">나와 가족을 위한 상담부터 교회와 기관을 위한 세미나까지.</p>
                                 <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                                     <button onclick="renderSection('apply', { track: 'paid' })" class="inline-flex min-h-[3.5rem] min-w-[14rem] items-center justify-center rounded-xl bg-er-surface px-8 py-4 text-sm font-black text-er-inkSoft shadow-lg shadow-black/10 transition-all hover:-translate-y-0.5 hover:bg-[#f5efe5]">상담·코칭 신청</button>
                                     <a href="/church-programs" class="inline-flex min-h-[3.5rem] min-w-[14rem] items-center justify-center rounded-xl border border-er-surface/42 bg-er-surface/5 px-8 py-4 text-sm font-black text-er-surface transition-all hover:-translate-y-0.5 hover:bg-er-surface/12">교회·기관 개최 문의</a>
@@ -517,14 +511,10 @@ function renderHome() {
 
                         <div class="grid gap-0 bg-er-surface text-er-inkSoft sm:grid-cols-2 lg:grid-cols-4">
                             ${footerBenefits.map((item, index) => `
-                                <div class="flex items-start gap-4 px-6 py-6 ${index > 0 ? 'lg:border-l lg:border-[#ebe2d4]' : ''}">
-                                    <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#f2eedf] text-xl text-er-green">
-                                        <i class="${item.icon}" aria-hidden="true"></i>
-                                    </span>
-                                    <span>
-                                        <span class="block text-base font-black break-keep">${item.title}</span>
-                                        <span class="mt-1.5 block text-sm font-medium leading-relaxed text-[#73756b] break-keep">${item.text}</span>
-                                    </span>
+                                <div class="er-why">
+                                    <small>0${index + 1}</small>
+                                    <b>${item.title}</b>
+                                    <p>${item.text}</p>
                                 </div>
                             `).join('')}
                         </div>

@@ -602,3 +602,82 @@
     .er-giving .closing .wrap { padding-top: 250px; }
 }
 .er-giving .panel summary:after { color: inherit; }
+
+/* Enrollment, mentoring and counseling */
+.er-enrollment, .er-feature, .er-giving-banner, .er-hours, .er-why, .er-early, .er-org { font-family: "Apple SD Gothic Neo",sans-serif; letter-spacing: -.03em; word-break: keep-all; color: #233f32; }
+.er-ey { font: 600 13px Arial,sans-serif; letter-spacing: .14em; color: #865d32; }
+.er-enrollment { background: #fffdf6f5; padding: 21px 25px; border-left: 4px solid #926236; margin: 22px 0 0; max-width: 550px; text-align: left; box-shadow: 0 7px 24px #39280e10; }
+.er-enrollment h3 { font-size: 25px; margin: 6px 0 2px; font-weight: 700; }
+.er-enrollment p, .er-enrollment strong { font-size: 16px; }
+.er-enrollment strong { color: #94501e; margin-right: auto; }
+.er-row { display: flex; align-items: center; gap: 21px; flex-wrap: wrap; margin-top: 25px; }
+.er-enrollment .er-row { margin-top: 14px; border-top: 1px solid #e4dece; padding-top: 14px; font-size: 15px; }
+.er-row .er-more, .er-giving-banner a { text-decoration: underline; text-underline-offset: 6px; font-weight: 600; }
+.er-row .er-action { background: #224a38; color: white; border-radius: 40px; padding: 14px 23px; font-size: 16px; }
+.er-enrollment .er-action { padding: 10px 18px; font-size: 15px; }
+.er-feature { background: linear-gradient(90deg,#f4efe3 36%,#f4efe3ed 42%,transparent 69%),var(--pic) right center/65% auto no-repeat,#f4efe3; padding: 68px max(7%,(100% - 1120px)/2); }
+.er-course { --pic: url('/assets/er-visual/basic-course-hero.webp'); }
+.er-feature h1, .er-giving-banner h2 { font: 700 clamp(40px,4.1vw,64px)/1.32 AppleMyungjo,serif; letter-spacing: -.065em; margin: 21px 0; color: #193c2f; }
+.er-feature p, .er-giving-banner p { font-size: 18px; line-height: 1.78; }
+.er-price { font-size: 17px; font-weight: 600; margin-top: 22px; }
+.er-hours { display: grid; grid-template-columns: repeat(4,1fr); padding: 30px 9%; background: #203f33; color: #fffef6; text-align: center; }
+.er-hours div+div { border-left: 1px solid #ffffff42; }
+.er-hours strong { font: 500 39px Georgia,AppleMyungjo,serif; }
+.er-hours p { font-size: 15px; margin-top: 6px; color: #eceadf; }
+.er-early, .er-org { text-align: center; background: #f4ebda; color: #765126; padding: 18px; font-size: 17px; }
+.er-giving-banner { padding: 55px 7%; margin-top: 46px; background: linear-gradient(90deg,#f3eee2 39%,transparent 76%),url('/assets/er-visual/home-hands-green-763.webp') right 46%/65% auto no-repeat,#f3eee2; border-radius: 14px; }
+.er-giving-banner h2 { font-size: 43px; }
+.er-giving-banner a { display: inline-block; margin-top: 25px; }
+.er-why { padding: 26px; border-left: 1px solid #eee7da; }
+.er-why small { font: italic 19px Georgia; color: #966534; }
+.er-why b { display: block; font-size: 19px; margin: 7px 0; }
+.er-why p { font-size: 15px; }
+.er-counseling .journey-grid article { border-radius: 6px; border-top: 2px solid #758d7a; background: #fffdf8; padding: 25px; }
+.er-counseling .journey-grid article h3 { font-size: 21px; }
+.er-counseling .journey-grid article .er-kicker { color: #81623d; }
+.er-org { margin: 25px auto; }
+@media (max-width:760px) {
+    .er-feature, .er-care, .er-giving-banner { padding: 205px 6% 33px; background-size: auto,100% auto; background-position: center,center top; background-image: linear-gradient(0deg,#f4efe3 55%,transparent 79%),var(--pic); }
+    .er-feature h1, .er-giving-banner h2 { font-size: clamp(29px,8.5vw,40px); margin: 15px 0; }
+    .er-feature p, .er-giving-banner p { font-size: 16px; }
+    .er-course br:not(h1 br) { display: none; }
+    .er-ey { font-size: 11px; }
+    .er-row { font-size: 14px; gap: 14px; margin-top: 20px; }
+    .er-row .er-action { padding: 13px 16px; font-size: 14px; }
+    .er-price { font-size: 15px; margin-top: 14px; }
+    .er-hours { grid-template-columns: 1fr 1fr; padding: 20px 1%; gap: 19px 0; }
+    .er-hours div:nth-child(3) { border: 0; }
+    .er-hours strong { font-size: 28px; }
+    .er-hours p { font-size: 13px; }
+    .er-early, .er-org { font-size: 15px; }
+    .er-early b, .er-org a { display: block; margin-top: 6px; }
+    .er-enrollment { padding: 16px; }
+    .er-enrollment h3 { font-size: 21px; }
+    .er-enrollment p, .er-enrollment strong { font-size: 14px; }
+    .er-enrollment strong { width: 100%; }
+    .er-enrollment .er-row { gap: 10px 20px; padding-top: 10px; }
+    .er-giving-banner { --pic: url('/assets/er-visual/home-hands-green-763.webp'); padding-top: 205px; }
+    .er-why { padding: 16px 20px; border-bottom: 1px solid #eee7da; }
+    .er-why small { float: right; }
+}
+.er-care { --pic: url('/assets/er-visual/home-card-coaching.webp'); position: relative; background: #f4efe3; isolation: isolate; }
+.er-care:before { content: ""; position: absolute; z-index: -1; inset: 0 0 0 49%; background: linear-gradient(90deg,#f4efe3,transparent 25%),var(--pic) right 45%/185% auto no-repeat; }
+@media (max-width:760px) {
+    .er-care:before { inset: 0 0 auto; height: 225px; background: linear-gradient(0deg,#f4efe3,transparent 35%),var(--pic) right 42%/184% auto no-repeat; }
+    .er-course, .er-giving-banner { background-image: linear-gradient(180deg,transparent 118px,#f4efe3 200px),var(--pic); }
+}
+
+.er-action { display: inline-flex; min-height: 44px; align-items: center; font-weight: 700; }
+.er-row .er-action:hover { background: #173829; }
+.er-more:hover { color: #865d32; }
+.er-counseling, #cohorts { scroll-margin-top: 96px; }
+.er-enrollment .er-row { justify-content: flex-end; }
+.er-course p { max-width: 33em; }
+@media (min-width: 761px) and (max-width: 1100px) {
+    .er-feature { padding: 48px 5%; }
+    .er-course { background-size: auto, auto 100%; }
+    .er-course p { max-width: 50%; }
+    .er-care:before { background-size: auto, auto 100%; }
+    .er-giving-banner { background-size: auto, auto 100%; }
+    .er-hours { padding-inline: 3%; }
+}
