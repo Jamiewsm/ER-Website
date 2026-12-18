@@ -185,6 +185,8 @@ async function handleApplySubmit(event, source, successPayload) {
   var paymentPreference = (formData.get('payment_preference') || '').toString().trim();
   var installmentPreference = (formData.get('installment_preference') || '').toString().trim();
   var oneLine = function (value) { return String(value || '').replace(/\s*[\r\n]+\s*/g, ' ').trim(); };
+  var isFullTimeMinistry = Boolean(formData.get('is_full_time_ministry'));
+  var ministryContext = oneLine(formData.get('ministry_context'));
   var isCoupleApplication = Boolean(formData.get('is_couple_application'));
   var spouseName = oneLine(formData.get('spouse_name'));
   var isProxyApplication = Boolean(formData.get('is_proxy_application'));
@@ -202,6 +204,11 @@ async function handleApplySubmit(event, source, successPayload) {
   if (preferredTime) extraLines.push('희망 시간대: ' + preferredTime);
   var earlyCohortKey = (formData.get('cohort_key') || '').toString().trim();
   if (earlyCohortKey) extraLines.push('희망 기수: ' + earlyCohortKey);
+  if (isFullTimeMinistry) {
+    // Request head-coach review; do not use the legacy marker that auto-awarded a discount.
+    extraLines.push('사역자 반액 장학 신청: 희망');
+    if (ministryContext) extraLines.push('사역 정보: ' + ministryContext);
+  }
   if (isCoupleApplication) {
     extraLines.push('부부 동반 신청: 해당');
     if (spouseName) extraLines.push('배우자 이름: ' + spouseName);
@@ -289,6 +296,12 @@ async function handleApplySubmit(event, source, successPayload) {
   if (isBasicCourseApplication && !phone) {
     if (!setApplySubmitStatus('전화번호를 입력해 주세요. (연락 및 현금영수증 발급 용도)', 'error')) {
       alert('전화번호를 입력해 주세요.');
+    }
+    return;
+  }
+  if (isBasicCourseApplication && isFullTimeMinistry && !ministryContext) {
+    if (!setApplySubmitStatus('사역 정보를 입력해 주세요.', 'error')) {
+      alert('사역 정보를 입력해 주세요.');
     }
     return;
   }
