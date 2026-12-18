@@ -49,8 +49,8 @@ test('October application route uses October focus and collects region-aware pay
   assert.match(apply, /name="payment_preference" required/);
   assert.match(apply, /name="installment_preference"/);
   assert.match(apply, /name="kakao_id"/);
-  assert.match(apply, /name="is_full_time_ministry"/);
-  assert.match(apply, /name="ministry_context"/);
+  assert.doesNotMatch(apply, /name="is_full_time_ministry"|name="ministry_context"|name="is_scholarship_request"|name="scholarship_context"/);
+  assert.match(apply, /풀타임 사역자\(목회자·선교사·선교단체 간사\)와 배우자에게는 수강료 반액 장학금이 적용됩니다/);
   assert.match(apply, /name="is_proxy_application"/);
   assert.match(apply, /name="proxy_name"/);
   assert.match(apply, /name="proxy_relationship"/);
@@ -128,8 +128,8 @@ test('Spring 2027 개강 시기와 할인·장학 안내가 카탈로그와 랜�
   assert.doesNotMatch(landing + apply + catalog, /2월 초/);
   assert.match(landing, /얼리버드[^<]*1월 10일까지/);
   assert.match(landing, /부부 함께 신청/);
-  assert.match(landing, /풀타임 사역자\(목회자·선교사·선교단체 간사\)와 배우자/);
-  assert.match(landing, /장학 신청란/);
+  assert.match(landing, /풀타임 사역자\(목회자·선교사·선교단체 간사\)와 배우자에게는 수강료 반액 장학금이 적용됩니다/);
+  assert.doesNotMatch(landing, /장학 신청란|재정 지원 장학금/);
 });
 
 test('기본과정 상단에 정가를 먼저 표시하고 2급 자격 취득 조건을 분리한다', () => {

@@ -185,12 +185,8 @@ async function handleApplySubmit(event, source, successPayload) {
   var paymentPreference = (formData.get('payment_preference') || '').toString().trim();
   var installmentPreference = (formData.get('installment_preference') || '').toString().trim();
   var oneLine = function (value) { return String(value || '').replace(/\s*[\r\n]+\s*/g, ' ').trim(); };
-  var isFullTimeMinistry = Boolean(formData.get('is_full_time_ministry'));
-  var ministryContext = oneLine(formData.get('ministry_context'));
   var isCoupleApplication = Boolean(formData.get('is_couple_application'));
   var spouseName = oneLine(formData.get('spouse_name'));
-  var isScholarshipRequest = Boolean(formData.get('is_scholarship_request'));
-  var scholarshipContext = oneLine(formData.get('scholarship_context'));
   var isProxyApplication = Boolean(formData.get('is_proxy_application'));
   var proxyName = (formData.get('proxy_name') || '').toString().trim();
   var proxyRelationship = (formData.get('proxy_relationship') || '').toString().trim();
@@ -206,18 +202,9 @@ async function handleApplySubmit(event, source, successPayload) {
   if (preferredTime) extraLines.push('희망 시간대: ' + preferredTime);
   var earlyCohortKey = (formData.get('cohort_key') || '').toString().trim();
   if (earlyCohortKey) extraLines.push('희망 기수: ' + earlyCohortKey);
-  if (isFullTimeMinistry) {
-    // Request review without the legacy marker that awards an automatic discount.
-    extraLines.push('사역자 반액 장학 신청: 희망');
-    if (ministryContext) extraLines.push('사역 정보: ' + ministryContext);
-  }
   if (isCoupleApplication) {
     extraLines.push('부부 동반 신청: 해당');
     if (spouseName) extraLines.push('배우자 이름: ' + spouseName);
-  }
-  if (isFullTimeMinistry || isScholarshipRequest) {
-    extraLines.push('장학 신청: 희망');
-    if (scholarshipContext) extraLines.push('재정 상황: ' + scholarshipContext);
   }
   if (isProxyApplication) {
     extraLines.push('대리 신청: 해당');
@@ -305,21 +292,9 @@ async function handleApplySubmit(event, source, successPayload) {
     }
     return;
   }
-  if (isBasicCourseApplication && isFullTimeMinistry && !ministryContext) {
-    if (!setApplySubmitStatus('사역 정보를 입력해 주세요.', 'error')) {
-      alert('사역 정보를 입력해 주세요.');
-    }
-    return;
-  }
   if (isBasicCourseApplication && isCoupleApplication && !spouseName) {
     if (!setApplySubmitStatus('함께 신청하는 배우자의 이름을 입력해 주세요.', 'error')) {
       alert('배우자 이름을 입력해 주세요.');
-    }
-    return;
-  }
-  if (isBasicCourseApplication && isScholarshipRequest && !scholarshipContext) {
-    if (!setApplySubmitStatus('장학 검토를 위해 재정 상황을 간단히 적어 주세요.', 'error')) {
-      alert('재정 상황을 입력해 주세요.');
     }
     return;
   }

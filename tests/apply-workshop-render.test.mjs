@@ -138,16 +138,12 @@ test('October Enneagram basic course link renders a dedicated direct application
   assert.match(html, /class="[^"]*text-er-green[^"]*"[^>]*>과정 상세 안내 보기/);
   assert.match(html, /name="kakao_id"/);
   assert.match(html, /카카오톡 ID/);
-  assert.match(html, /name="is_full_time_ministry"/);
-  assert.match(html, /사역자 반액 장학금을 신청합니다/);
+  assert.doesNotMatch(html, /name="is_full_time_ministry"|name="is_scholarship_request"|name="ministry_context"|name="scholarship_context"/);
+  assert.doesNotMatch(html, /장학금 신청|사역자 반액 장학금을 신청합니다|재정 지원 장학금을 신청합니다/);
+  assert.match(html, /풀타임 사역자\(목회자·선교사·선교단체 간사\)와 배우자에게는 수강료 반액 장학금이 적용됩니다/);
   assert.match(html, /name="is_couple_application"/);
   assert.match(html, /name="spouse_name"[^>]*data-required-when-visible/);
   assert.match(html, /할인은 중복 적용되지 않고/);
-  assert.match(html, /name="is_scholarship_request"/);
-  assert.match(html, /name="scholarship_context"[^>]*data-required-when-visible/);
-  assert.match(html, /재정 상황/);
-  assert.match(html, /name="ministry_context"[^>]*data-required-when-visible/);
-  assert.match(html, /교회·선교지·소속 단체/);
   assert.match(html, /name="is_proxy_application"/);
   assert.match(html, /다른 사람이나 가정을 위해 대신 신청하고 비용을 납부합니다/);
   assert.match(html, /name="proxy_name"[^>]*data-required-when-visible/);
@@ -191,8 +187,7 @@ test('October basic confirmation explains one receipt and payment email followed
   assert.match(html, /기본과정 신청이 접수되었습니다/);
   assert.match(html, /한국은 원화, 해외는 USD/);
   assert.match(html, /신청 접수와 결제 안내가 담긴 메일/);
-  assert.doesNotMatch(html, /50% 할인/);
-  assert.match(html, /사역자 반액 장학금.*심사 결과/);
+  assert.doesNotMatch(html, /50% 할인|장학 신청은 심사|재정 지원 장학금/);
   assert.match(html, /강의계획안과 자기관찰보고서 작성 안내/);
   assert.doesNotMatch(html, /Stripe/);
   assert.doesNotMatch(html, /24시간 이내|메일이 자동 발송되었습니다|사전 성찰 설문 링크/);
@@ -427,12 +422,8 @@ test('October basic course submission preserves the legacy program key and sends
         kakao_id: 'er_test',
         cohort_key: 'enneagram_basic_2027_02',
         category: '성경적 에니어그램 기본과정 8주 ($330 / ₩450,000)',
-        is_full_time_ministry: 'yes',
-        ministry_context: '서울, ER교회\n\n부부 동반 신청: 해당',
         is_couple_application: 'yes',
         spouse_name: '가상 배우자',
-        is_scholarship_request: 'yes',
-        scholarship_context: '실직 상태입니다.\n\n장학 신청: 희망',
         is_proxy_application: 'yes',
         proxy_name: '대리인',
         proxy_relationship: '가족',
@@ -454,11 +445,8 @@ test('October basic course submission preserves the legacy program key and sends
   assert.equal(requestBody.installment_preference, 'split_consult');
   assert.match(requestBody.message, /전화번호: 010-1234-5678/);
   assert.match(requestBody.message, /카카오톡 ID: er_test/);
-  assert.doesNotMatch(requestBody.message, /전임 사역자 및 사모: 해당/);
-  assert.match(requestBody.message, /사역자 반액 장학 신청: 희망/);
-  assert.match(requestBody.message, /사역 정보: 서울, ER교회 부부 동반 신청: 해당\n/);
+  assert.doesNotMatch(requestBody.message, /전임 사역자 및 사모: 해당|사역자 반액 장학 신청|장학 신청: 희망|재정 상황:/);
   assert.match(requestBody.message, /\n부부 동반 신청: 해당\n배우자 이름: 가상 배우자\n/);
-  assert.match(requestBody.message, /\n장학 신청: 희망\n재정 상황: 실직 상태입니다\. 장학 신청: 희망\n/);
   assert.doesNotMatch(requestBody.message, /\n\n.*(?:부부 동반 신청|장학 신청)/s);
   assert.match(requestBody.message, /대리 신청자 이름: 대리인/);
   assert.match(requestBody.message, /수강자와의 관계: 가족/);
