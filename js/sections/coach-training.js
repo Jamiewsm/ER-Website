@@ -140,7 +140,7 @@ function renderCoachTraining() {
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                         ${[
                             ['1단계', '에니어그램 기본과정 8주', '에니어그램 핵심 이론과 ER 관점을 배우고, 실제 적용의 기초를 세웁니다. 수료 후 2급 검정에 응시할 수 있습니다.'],
-                            ['2단계', '101 하위유형 스터디 (필수)', '1급 과정 지원을 위한 필수 심화입니다. 102·103·104와 200·300번대는 선택입니다.'],
+                            ['2단계', '101 하위유형 스터디 (필수)', '심화 스터디 중 1급 과정 지원에는 101만 필수이며, 나머지는 선택입니다.'],
                             ['3단계', '1년 코칭스쿨', '2급 자격과 101 수료 후 지원합니다. 이수 후 1급 검정에 응시할 수 있습니다.']
                         ].map(([step, title, body]) => `
                             <div class="rounded-2xl bg-er-base/60 border border-er-sand/50 p-5">
@@ -204,14 +204,9 @@ function renderCoachTraining() {
                     `).join('')}
                 </div>
 
-                <section id="advanced-studies" aria-labelledby="advanced-studies-title" class="mt-10 rounded-[2rem] bg-er-surface border border-er-sand/60 p-6 md:p-8 shadow-soft animate-fade-in-up">
-                    <div class="mb-6">
-                        <p class="text-[10px] font-bold tracking-[0.18em] uppercase text-er-green">Advanced Studies</p>
-                        <h3 id="advanced-studies-title" class="mt-2 text-xl md:text-2xl font-bold text-er-inkSoft break-keep">심화과정 스터디</h3>
-                        <p class="mt-2 text-sm text-er-body leading-relaxed break-keep max-w-3xl">기본과정 수료 후 이어지는 심화 스터디입니다. <strong class="text-er-inkSoft">101만 필수</strong>이고, 102부터는 관심에 맞게 선택합니다.</p>
-                    </div>
-
-                    <div class="space-y-8">
+                <div id="advanced-studies" class="program-target">
+                    ${renderProgramIntro('advanced')}
+                    <div id="study-list" tabindex="-1" class="program-target space-y-8 bg-er-surface rounded-2xl p-6 md:p-8">
                         <div>
                             <div class="flex items-center gap-2 mb-3">
                                 <h4 class="text-base font-bold text-er-inkSoft break-keep">100 · 이론·자기 심화</h4>
@@ -240,10 +235,11 @@ function renderCoachTraining() {
                             </div>
                         </div>
                     </div>
-                </section>
+                </div>
 
-                <div class="mt-10 rounded-[2rem] bg-er-surface border border-er-sand/60 p-6 md:p-8 shadow-soft animate-fade-in-up">
-                    <h3 class="text-lg font-bold text-er-inkSoft mb-3">1년 코칭스쿨 의무 트랙 (요약)</h3>
+                ${renderProgramIntro('coach')}
+                <div id="coach-tracks" tabindex="-1" class="program-target rounded-[2rem] bg-er-surface border border-er-sand/60 p-6 md:p-8 shadow-soft">
+                    <h4 class="text-lg font-bold text-er-inkSoft mb-3">1년 코칭스쿨 의무 트랙 (요약)</h4>
                     <div class="grid md:grid-cols-2 gap-4 text-sm text-er-body mb-4">
                         ${[
                             ['A. Formation Track', '개인 회복/성장, 월 1회 Formation Lab, N번 보고서, 연말 리트릿 연계'],

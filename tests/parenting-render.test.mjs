@@ -16,6 +16,7 @@ const indexSource = readFileSync(new URL('../index.html', import.meta.url), 'utf
 function loadParentingRenderer() {
   const context = {};
   vm.createContext(context);
+  vm.runInContext(readFileSync(new URL('../js/sections/program-intro.js', import.meta.url), 'utf8'), context);
   vm.runInContext(parentingSource, context, { filename: 'js/sections/parenting.js' });
   return context;
 }
@@ -40,7 +41,7 @@ test('renderParenting renders hero, three lenses, and focus anchors', () => {
   const { renderParenting } = loadParentingRenderer();
   const html = renderParenting();
 
-  assert.match(html, /아이를 바꾸기 전에/);
+  assert.match(html, /오늘 저녁, 아이에게/);
   assert.match(html, /CHILD/);
   assert.match(html, /PARENT/);
   assert.match(html, /RELATIONSHIP/);

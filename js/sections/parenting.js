@@ -260,25 +260,11 @@ function renderParenting(payload = null) {
 
     return `
         <div class="bg-er-base min-h-screen">
-            <section class="er-hero er-hero--parenting">
-                <div class="er-hero-inner">
-                    <span class="er-kicker">ER Parenting</span>
-                    <h2>
-                        아이를 바꾸기 전에,<br>아이를 바라보는 방법부터 달라져야 합니다.
-                    </h2>
-                    <p class="text-gray-300 text-sm md:text-base max-w-2xl mx-auto break-keep leading-relaxed">
-                        아이마다 사랑을 느끼는 방식, 불안을 표현하는 방식, 동기를 얻는 방식이 다릅니다. ER Parenting은 아이의 성향만 분석하지 않습니다. 부모와 아이의 차이, 반복되는 갈등, 실제 양육 상황을 함께 살펴봅니다.
-                    </p>
-                    <div class="mt-8 flex flex-col sm:flex-row items-center gap-3">
-                        <button onclick="renderSection('parenting', { focus: 'child' })" class="w-full sm:w-auto px-7 py-3.5 bg-white text-er-dark rounded-full font-bold shadow-lg hover:-translate-y-0.5 transition-all active:scale-95">
-                            우리 아이 이해하기
-                        </button>
-                        <button onclick="renderSection('parenting', { focus: 'guide' })" class="w-full sm:w-auto px-7 py-3.5 bg-white/10 text-white border border-white/20 rounded-full font-bold hover:bg-white/20 transition-all active:scale-95">
-                            부모–자녀 맞춤 가이드 보기
-                        </button>
-                    </div>
-                </div>
-            </section>
+            ${renderProgramIntro('parenting')}
+            <div class="mt-6 flex flex-wrap justify-center gap-4 text-er-green font-semibold">
+                <button onclick="renderSection('parenting', { focus: 'child' })">우리 아이 이해하기 →</button>
+                <button onclick="renderSection('parenting', { focus: 'guide' })">부모–자녀 맞춤 가이드 보기 →</button>
+            </div>
 
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
                     <div class="mt-12 mx-auto w-full max-w-3xl rounded-2xl overflow-hidden shadow-soft border border-white/10 bg-black aspect-video">

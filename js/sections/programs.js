@@ -95,7 +95,6 @@ function getProgramPageData(filterType) {
     const pages = {
         individual: {
             heroTitle: '나와 가족을 위한 상담·코칭',
-            heroLead: '지금 마음에 걸리는 일부터 시작하세요. 상황에 맞는 상담과 비용을 비교할 수 있어요.',
             cards: [
                 { t: '결과지 해석상담', question: '검사 결과를 함께 읽고 싶어요', d: '이미 받은 결과지에서 헷갈리는 유형과 핵심 동기를 함께 짚습니다.', duration: '60분', p: '$50', applyFocus: 'result_consult' },
                 { t: '유형 심층상담', question: '제 유형이 아직 헷갈려요', d: '사전 설문과 인터뷰로 비슷해 보이는 유형의 차이를 살펴봅니다.', duration: '90분', p: '$100', applyFocus: 'identity_session' },
@@ -107,7 +106,6 @@ function getProgramPageData(filterType) {
         },
         church: {
             heroTitle: '사역팀 팀워크',
-            heroLead: '목사·전도사·평신도 사역자가 함께 일할 때의 소통·역할·동역을 돕습니다.',
             title: '사역팀 팀워크',
             descLines: [
                 '목사·전도사·평신도 사역자가 함께 일할 때 필요한 팀워크·소통·역할 정렬을 돕습니다.'
@@ -118,7 +116,7 @@ function getProgramPageData(filterType) {
                 { t: '동역이 소진으로 이어져요', d: '헌신의 부족이 아니라 맞지 않는 역할과 반복되는 마찰이 소진을 키울 때가 많습니다.', i: 'fas fa-hand-holding-heart', f: 'ministry' }
             ],
             cards: [
-                { b: '세미나', t: '사역팀 팀워크 세미나', p: '기관당 2시간 $450 · 4시간 $850 · 대면 교통비 별도 · 사전 협의 후 주최 측 실비 부담', d: '사역팀의 역할·소통·갈등을 다룹니다.', o: '팀의 대화와 동역 원칙 정리', i: 'fas fa-people-group', href: '/teamwork-seminar' }
+                { b: '세미나', t: '사역팀 팀워크 세미나', d: '사역팀의 역할·소통·갈등을 다룹니다.', o: '팀의 대화와 동역 원칙 정리', i: 'fas fa-people-group', href: '/teamwork-seminar' }
             ]
         }
     };
@@ -132,28 +130,8 @@ function updateProgramView(filterType) {
     const selected = page.selected;
 
     if (filterType === 'individual') return;
-    const heroTitleEl = document.getElementById('program-hero-title');
-    const heroLeadEl = document.getElementById('program-hero-lead');
-    const kickerEl = document.getElementById('program-kicker');
     const problemCardsEl = document.getElementById('program-problem-cards');
     const cardsEl = document.getElementById('program-cards');
-    const primaryCtaEl = document.getElementById('program-primary-cta');
-
-    if (!selected || !selected.cards) return;
-
-    if (heroTitleEl) heroTitleEl.textContent = selected.heroTitle;
-    if (heroLeadEl) heroLeadEl.textContent = selected.heroLead;
-
-    if (primaryCtaEl) {
-        primaryCtaEl.textContent = filterType === 'church'
-            ? '사역팀 세미나 개최 문의'
-            : '부부 상담·코칭 신청';
-    }
-
-    if (kickerEl) {
-        kickerEl.textContent = page.filterType === 'church' ? 'Ministry Teams' : 'Relationships';
-        kickerEl.closest('[data-program]').dataset.program = page.filterType;
-    }
 
     if (problemCardsEl) {
         problemCardsEl.innerHTML = (selected.problems || []).map(p => `
@@ -183,7 +161,6 @@ function updateProgramView(filterType) {
                 </div>
                 <h4 class="text-base font-bold text-gray-900 mb-2">${c.t}</h4>
                 <p class="text-gray-500 text-xs leading-relaxed mb-4 flex-grow break-keep whitespace-pre-line">${c.d}</p>
-                <p class="text-sm font-normal text-er-dark mb-5">${c.p || ''}</p>
                 <p class="text-[11px] text-gray-500 mb-5 break-keep"><span class="font-bold text-er-dark">기대 효과:</span> ${c.o || ''}</p>
                 ${c.href
                     ? `<a href="${c.href}" class="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-er-sand px-4 text-xs font-bold text-er-green hover:bg-er-greenTint">프로그램 안내</a>`
@@ -196,15 +173,10 @@ function updateProgramView(filterType) {
 }
 
 function renderCounselingPage(selected) {
-    return `<section class="er-hero" data-program="individual">
-        <div class="er-hero-inner">
-            <span class="er-kicker">Counseling &amp; Coaching</span>
-            <h1>${selected.heroTitle}</h1><p>${selected.heroLead}</p>
-        </div>
-    </section>
-    ${applicationSwitch(false)}
+    return `${renderProgramIntro('couple')}
     <div class="journey">
-        <h2>지금 어떤 도움이 필요하세요?</h2>
+        <h2>${selected.heroTitle}</h2>
+        <p>지금 어떤 도움이 필요하세요?</p>
         <div class="journey-grid">
             ${selected.cards.map(card => `<article>
                 <span class="er-kicker">${card.t}</span>
@@ -246,20 +218,13 @@ function renderPrograms() {
 
     return `
         <div class="bg-er-base min-h-screen">
-            <section class="er-hero" data-program="${page.filterType}">
-                <div class="er-hero-inner">
-                    <span class="er-kicker" id="program-kicker">Ministry Teams</span>
-                    <h2 id="program-hero-title">${selected.heroTitle}</h2>
-                    <p id="program-hero-lead">${selected.heroLead}</p>
-                </div>
-            </section>
-
+            ${renderProgramIntro('team')}
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
                 <h3 class="er-section-heading">팀에서 무엇이 어렵나요?</h3>
                 <div id="program-problem-cards" class="mb-8 grid grid-cols-1 md:grid-cols-3 gap-4">
                 </div>
                 
-                <h3 class="er-section-heading">프로그램과 비용</h3>
+                <h3 class="er-section-heading">세미나 안내</h3>
                 <div id="program-cards" class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     </div>
 

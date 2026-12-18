@@ -61,6 +61,7 @@ test('Business links are explicit handoffs, not internal service tabs', () => {
   };
   vm.createContext(context);
   vm.runInContext(readFileSync(new URL('../js/app-helpers.js', import.meta.url), 'utf8'), context);
+  vm.runInContext(readFileSync(new URL('../js/sections/program-intro.js', import.meta.url), 'utf8'), context);
   vm.runInContext(programsSource, context, { filename: 'js/sections/programs.js' });
   vm.runInContext(applySource, context, { filename: 'js/sections/apply.js' });
 
@@ -96,11 +97,13 @@ test('Business links are explicit handoffs, not internal service tabs', () => {
   const cards = context.getProgramPageData('church').selected.cards;
   assert.equal(cards.length, 1);
   assert.equal(cards[0].t, '사역팀 팀워크 세미나');
-  assert.match(cards[0].p, /2시간 \$450 · 4시간 \$850/);
   for (const focus of ['ministry_team', 'teamwork_seminar']) {
     assert.match(context.renderApply({ track: 'org', focus }), /data-focus="teamwork_seminar" selected/);
   }
   const churchPage = context.renderPrograms();
+  assert.match(churchPage, /2시간<\/dt><dd>기관당 \$450/);
+  assert.match(churchPage, /4시간<\/dt><dd>기관당 \$850/);
+  assert.match(churchPage, /대면 교통비 별도 · 사전 협의 후 주최 측 실비 부담/);
   assert.match(churchPage, /사역팀 팀워크/);
   assert.match(churchPage, /일정·대상 협의/);
   assert.doesNotMatch(churchPage, /회기 구성 선택|회기별 운영|4회·8회 패키지/);

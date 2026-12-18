@@ -156,10 +156,7 @@
 
 /* Shared menu photography and typography. */
 .er-hero--about { --photo: url('/assets/er-visual/home-hands-green-763.webp'); }
-.er-hero--parenting { --photo: url('/assets/er-visual/home-parent-child-1100.webp'); }
 .er-hero--coach-training { --photo: url('/assets/er-visual/home-green-seat-764.webp'); }
-.er-hero[data-program="individual"] { --photo: url('/assets/er-visual/home-couple-1100.webp'); }
-.er-hero[data-program="church"] { --photo: url('/assets/er-visual/home-team-1100.webp'); }
 .er-hero {
     position: relative;
     isolation: isolate;
@@ -235,7 +232,6 @@
 .er-hero--coaches, .er-hero--apply, .er-hero--notices { --photo: url('/assets/er-visual/home-green-seat-764.webp'); }
 .er-hero--stories { --photo: url('/assets/er-visual/home-menu-window.webp'); }
 .er-hero--types { --photo: url('/assets/er-visual/home-menu-study.webp'); }
-.er-hero--test { --photo: url('/assets/er-visual/home-hands-green-763.webp'); }
 .er-hero--org { --photo: url('/assets/er-visual/home-menu-audience.webp'); }
 .er-hero--compact .er-hero-inner { min-height: 14rem; padding-block: 2.5rem; }
 
@@ -344,4 +340,133 @@
 @media(max-width: 379px) {
     #navbar img[alt="ER logo"] { height: 1.45rem; }
     #navbar #mobile-header-auth-btn, #navbar [aria-label="개인 상담 신청"] { padding-inline: .45rem; }
+}
+
+/* Public course and service introductions */
+.program-intro {
+    width: min(89%, 70rem);
+    margin: 38px auto 0;
+    color: #27382e;
+    font-size: 17px;
+    line-height: 1.68;
+    letter-spacing: -.025em;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+.program-nested { width: 100%; margin-bottom: 1.5rem; }
+.program-target { scroll-margin-top: 6rem; }
+.program-intro[data-theme="test"] {
+    --photo: url('/assets/er-visual/home-green-seat-764.webp');
+    --bg: #dbe5d7;
+    --ink: #233f32;
+    --accent: #43664b;
+}
+.program-intro[data-theme="advanced"] {
+    --photo: url('/assets/er-visual/home-team-1100.webp');
+    --bg: #0b4648;
+    --ink: #fffdf3;
+    --accent: #9edbd4;
+}
+.program-intro[data-theme="parenting"] {
+    --photo: url('/assets/er-visual/home-parent-child-1100.webp');
+    --bg: #f8dfca;
+    --ink: #552f22;
+    --accent: #9a4b2a;
+}
+.program-intro[data-theme="couple"] {
+    --photo: url('/assets/er-visual/home-couple-1100.webp');
+    --bg: #8e422e;
+    --ink: #fffaf3;
+    --accent: #ffd7b6;
+}
+.program-intro[data-theme="team"] {
+    --photo: url('/assets/er-visual/home-menu-audience.webp');
+    --bg: #354f69;
+    --ink: #fffefa;
+    --accent: #c2def3;
+}
+.program-intro[data-theme="coach"] {
+    --photo: url('/assets/er-visual/home-card-speaker.webp');
+    --bg: #152d46;
+    --ink: #fbfaf3;
+    --accent: #e1c294;
+}
+
+.program-banner {
+    background: var(--bg);
+    color: var(--ink);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 18px;
+}
+.program-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 55%;
+    background: linear-gradient(90deg,var(--bg),transparent 42%),var(--photo) center/cover;
+    z-index: -1;
+}
+.program-copy { width: 56%; padding: 48px 0 45px 50px; }
+.program-copy :is(h1,h3) { display: flex; align-items: center; gap: 12px; font-size: 18px; letter-spacing: -.02em; font-weight: 650; }
+.program-copy small { color: var(--accent); font: 600 12px Arial,sans-serif; letter-spacing: .16em; border-right: 1px solid; padding-right: 12px; }
+.program-headline { font-size: clamp(32px,3.05vw,46px); letter-spacing: -.05em; line-height: 1.29; margin: 23px 0 17px; font-weight: 750; }
+.program-description, .program-intro details p { font-size: 18px; max-width: 25em; line-height: 1.7; }
+.program-action { display: inline-block; text-align: center; background: var(--ink); color: var(--bg); border-radius: 50px; font-size: 16px; padding: 12px 22px; font-weight: 650; margin-top: 27px; }
+.program-action:hover { filter: brightness(1.12); text-decoration: underline; }
+.program-action span { margin-left: 22px; }
+.program-intro dl { padding: 24px 0; display: grid; grid-template-columns: repeat(3,1fr); border-bottom: 1px solid #d5d9ce; }
+.program-intro dl div { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.program-intro dl div + div { border-left: 1px solid #d5d9ce; }
+.program-intro dt { font-size: 14px; color: #5a635d; }
+.program-intro dd { font-weight: 650; }
+.program-intro summary { cursor: pointer; font-weight: 650; padding: 21px 0; }
+.program-intro details { border-bottom: 1px solid #d5d9ce; }
+.program-intro details p { max-width: 45em; padding-bottom: 22px; }
+.program-secondary, .program-note { display: block; padding: 16px 0; font-size: 15px; }
+.program-secondary { text-decoration: underline; text-underline-offset: 5px; }
+.program-intro:is([data-theme="test"],[data-theme="couple"],[data-theme="coach"]) .program-headline {
+    font-family: AppleMyungjo, 'Noto Serif KR', Georgia, serif;
+    font-weight: 600;
+    line-height: 1.39;
+}
+[data-theme="test"] .program-banner::before { background-position: center,72% center; }
+[data-theme="parenting"] .program-banner::before { background-position: center,60% center; }
+[data-theme="team"] .program-banner::before { background-position: center,55% center; }
+[data-theme="coach"] .program-banner::before { background-position: center,23% center; }
+[data-theme="coach"] .program-action { background: var(--accent); }
+:is([data-theme="advanced"],[data-theme="couple"]) .program-banner::before { width: 49%; background: var(--photo) center/cover; }
+:is([data-theme="advanced"],[data-theme="couple"]) .program-copy { width: 50%; padding-right: 25px; }
+[data-theme="advanced"] .program-headline { font-size: clamp(28px,2.8vw,42px); }
+@media (max-width: 1050px) {
+    .program-intro dl div { flex-direction: column; gap: 2px; }
+    .program-copy { padding-left: 28px; }
+    .program-description { font-size: 16px; max-width: 22em; }
+    .program-copy small { font-size: 10px; }
+}
+@media (max-width: 850px) {
+    .program-intro { width: 90%; margin-top: 20px; --image-height: clamp(185px,53vw,315px); }
+    .program-nested { width: 100%; }
+    .program-intro[data-theme] .program-banner::before {
+        width: 100%;
+        height: var(--image-height);
+        background: linear-gradient(0deg,var(--bg),transparent 35%),var(--photo) center 40%/cover;
+    }
+    .program-intro[data-theme="coach"] .program-banner::before { background-position: center,center 24%; }
+    .program-intro:is([data-theme="advanced"],[data-theme="couple"]) .program-banner::before { background: var(--photo) center 38%/cover; }
+    .program-intro .program-copy { width: 100%; padding: var(--image-height) 22px 25px; }
+    .program-intro:is([data-theme="advanced"],[data-theme="couple"]) .program-copy { padding-top: calc(var(--image-height) + 22px); }
+    .program-copy :is(h1,h3) { font-size: 15px; gap: 8px; flex-wrap: wrap; }
+    .program-copy small { letter-spacing: .105em; padding-right: 8px; }
+    .program-intro .program-headline { font-size: clamp(21px,6.38vw,33px); margin: 17px 0 12px; }
+    .program-description, .program-intro details p { max-width: none; font-size: 16px; }
+    .program-action { margin-top: 20px; width: 100%; font-size: 15px; padding: 11px 8px; }
+    .program-action span { margin-left: 10px; }
+    .program-intro dl { display: block; padding: 12px 0; }
+    .program-intro dl div { flex-direction: row; justify-content: space-between; padding: 5px 2px; }
+    .program-intro dl div + div { border: 0; }
+    .program-intro dd, .program-intro summary { font-size: 15px; }
+    .program-intro summary { padding: 15px 0; }
+    .program-secondary, .program-note { font-size: 14px; }
 }

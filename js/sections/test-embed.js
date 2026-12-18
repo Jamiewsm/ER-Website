@@ -137,16 +137,8 @@ function renderTest() {
         : 'bg-er-surface text-er-body border-er-sand hover:border-er-green hover:text-er-green';
     return `
         <div class="bg-er-base min-h-screen">
-            <section class="er-hero er-hero--test er-hero--compact">
-                <div class="er-hero-inner">
-                    <span class="er-kicker">Enneagram</span>
-                    <h1>${isKo ? '에니어그램 <span class="whitespace-nowrap">내러티브 테스트</span>' : 'Enneagram <span class="whitespace-nowrap">Narrative Test</span>'}</h1>
-                    <p>${isKo ? '단어와 일상의 이야기를 통해 핵심 동기와 유형을 살펴봅니다.' : 'Explore your core motivations through words and everyday stories.'}</p>
-                </div>
-            </section>
-
-            <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
-            <div class="mb-4 flex items-center justify-center gap-2">
+            ${renderProgramIntro(isKo ? 'test' : 'testEnglish')}
+            <div id="test-start" tabindex="-1" class="program-target max-w-5xl mx-auto px-4 sm:px-6 py-8">
                 <button onclick="setAdaptiveTestLanguage('ko')" class="px-5 min-h-11 rounded-full text-xs font-bold border transition ${langBtn(isKo)}">한국어 테스트</button>
                 <button onclick="setAdaptiveTestLanguage('en')" class="px-5 min-h-11 rounded-full text-xs font-bold border transition ${langBtn(!isKo)}">English Test</button>
             </div>
