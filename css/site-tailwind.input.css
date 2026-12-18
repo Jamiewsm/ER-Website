@@ -231,3 +231,10 @@
     .er-hero :is(h1,h2) { font-size: clamp(1.55rem, 7.25vw, 2rem); }
     .er-hero-inner > p, .er-hero--support p:not(.er-kicker) { font-size: .9375rem; }
 }
+
+.er-hero--coaches, .er-hero--apply, .er-hero--notices { --photo: url('/assets/er-visual/home-green-seat-764.webp'); }
+.er-hero--stories { --photo: url('/assets/er-visual/home-menu-window.webp'); }
+.er-hero--types { --photo: url('/assets/er-visual/home-menu-study.webp'); }
+.er-hero--test { --photo: url('/assets/er-visual/home-hands-green-763.webp'); }
+.er-hero--org { --photo: url('/assets/er-visual/home-menu-audience.webp'); }
+.er-hero--compact .er-hero-inner { min-height: 14rem; padding-block: 2.5rem; }

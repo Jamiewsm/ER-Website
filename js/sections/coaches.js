@@ -26,8 +26,7 @@ function renderCoaches() {
             ? `<span class="inline-flex items-center px-3 py-1 rounded-full bg-er-greenTint border border-er-green/20 text-er-green text-[11px] font-semibold tracking-wide">${coach.organizationBadge}</span>`
             : '';
 
-        const ctaTrack = coach.ministry ? 'ministry' : 'paid';
-        const ctaLabel = coach.ministry ? (C.ctaMinistry || '사역지원 신청하기') : (C.ctaApply || '상담 신청하기');
+        const ctaLabel = C.ctaApply || '상담 신청하기';
 
         const photoEl = coach.photo
             ? `<img src="${coach.photo}" alt="${coach.name}" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" loading="lazy" decoding="async" onerror="if(/\\.webp($|\\?)/.test(this.src)){this.onerror=null;this.src=this.src.replace(/\\.webp/,'.png');}else{this.parentElement.innerHTML='<div class=\\'w-full h-full flex items-center justify-center bg-er-base\\'><i class=\\'fas fa-user text-4xl text-er-muted\\' aria-hidden=\\'true\\'></i></div>';}">`
@@ -53,11 +52,12 @@ function renderCoaches() {
                             <p class="text-base text-er-muted font-medium mt-1">${coach.role}</p>
                             ${coach.locations ? `<p class="flex items-center text-sm text-er-muted mt-2 font-medium">${svgPin}${coach.locations}</p>` : ''}
                         </div>
-                        <button onclick="renderSection('apply', { track: '${ctaTrack}' })"
+                        <button onclick="renderSection('apply', { track: 'paid' })"
                             class="shrink-0 px-6 py-3 rounded-full bg-er-green text-white text-sm font-semibold hover:bg-er-greenDark transition-all shadow-md hover:shadow-lg active:scale-95 inline-flex items-center gap-2">
                             ${ctaLabel}
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                         </button>
+                        ${coach.ministry ? `<a class="text-sm py-3 text-er-green underline" href="/#apply?track=ministry">반액 장학 신청</a>` : ''}
                     </div>
 
                     <p class="text-base text-er-body leading-relaxed break-keep font-light mb-8 max-w-2xl">${coach.bio}</p>
@@ -95,35 +95,27 @@ function renderCoaches() {
 
     return `
     <section class="min-h-screen bg-er-base">
-        <div class="bg-er-dark text-white py-14 md:py-20 px-6 relative overflow-hidden rounded-b-[3rem]">
-            <div class="absolute top-[-20%] right-[-10%] w-[420px] h-[420px] bg-er-green/20 rounded-full blur-[110px] pointer-events-none"></div>
-            <div class="max-w-[1000px] mx-auto relative z-10 text-center">
-                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] md:text-xs font-bold tracking-widest uppercase text-er-greenTint mb-5">Coaches</span>
-                <h1 class="font-display text-3xl md:text-5xl font-extrabold tracking-[-0.03em] break-keep leading-tight">
-                    ${C.title || '회복의 여정을 함께할 코치를 소개합니다'}
-                </h1>
-                <p class="text-white/80 break-keep leading-relaxed text-base md:text-lg max-w-2xl mx-auto font-light mt-4">
-                    ${C.desc || '주님을 사랑하는 사람들이 여러분의 여정을 함께 걷습니다.'}
-                </p>
-            </div>
-        </div>
+            <section class="er-hero er-hero--coaches">
+                <div class="er-hero-inner">
+                    <span class="er-kicker">Our Coaches</span>
+                    <h1>${C.title}</h1>
+                    <p>${C.desc}</p>
+                </div>
+            </section>
 
         <div class="max-w-[1000px] mx-auto px-5 sm:px-6 pt-10 pb-24">
-            <div class="mb-10 rounded-2xl bg-er-surface border border-er-sand/60 shadow-soft px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-4 animate-fade-in-up">
+            <div class="flex flex-col gap-10">
+                ${coachCards}
+                ${emptyState}
+            </div>
+            <div class="mt-10 rounded-2xl bg-er-surface border border-er-sand/60 shadow-soft px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-4 animate-fade-in-up">
                 <div class="flex items-center gap-3">
                     <div class="w-8 h-8 rounded-full bg-er-greenTint text-er-green flex items-center justify-center shrink-0">
                         ${svgCross}
                     </div>
-                    <span class="text-er-body font-medium text-sm break-keep">목회자·선교사와 그 가족에게는 모든 프로그램·상담·코칭에 <span class="font-bold text-er-inkSoft">반액 장학</span>을 제공합니다.</span>
+                    <span class="text-er-body font-medium text-sm break-keep">목회자·선교사·사역자·사모와 그 가족에게는 모든 프로그램·상담·코칭에 <span class="font-bold text-er-inkSoft">반액 장학</span>을 제공합니다.</span>
                 </div>
-                <button onclick="renderSection('support')" class="shrink-0 px-4 py-2 rounded-lg bg-er-green text-white text-sm font-semibold hover:bg-er-greenDark transition-colors">
-                    반액 장학 알아보기
-                </button>
-            </div>
-
-            <div class="flex flex-col gap-10">
-                ${coachCards}
-                ${emptyState}
+                <a class="shrink-0 text-er-green underline" href="/#support">장학금 후원</a>
             </div>
 
             <div class="mt-16 animate-fade-in-up">

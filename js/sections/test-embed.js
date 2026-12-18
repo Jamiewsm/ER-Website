@@ -137,19 +137,18 @@ function renderTest() {
         : 'bg-er-surface text-er-body border-er-sand hover:border-er-green hover:text-er-green';
     return `
         <div class="bg-er-base min-h-screen">
-            <section class="bg-er-dark text-white py-10 md:py-14 px-6 relative overflow-hidden rounded-b-[2.5rem]">
-                <div class="absolute top-[-20%] right-[-10%] w-[320px] h-[320px] bg-er-green/20 rounded-full blur-[110px] pointer-events-none"></div>
-                <div class="max-w-5xl mx-auto relative z-10 text-center">
-                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] font-bold tracking-widest uppercase text-er-greenTint mb-4">Narrative Test</span>
-                    <h2 class="font-display text-2xl md:text-3xl font-extrabold tracking-[-0.03em] break-keep">${isKo ? '에니어그램 <span class="whitespace-nowrap">내러티브 테스트</span>' : 'Enneagram <span class="whitespace-nowrap">Narrative Test</span>'}</h2>
-                    <p class="mt-2 text-sm text-white/80 break-keep">${isKo ? '단어와 일상의 이야기를 통해 핵심 동기와 유형을 살펴봅니다.' : 'Explore your core motivations through words and everyday stories.'}</p>
+            <section class="er-hero er-hero--test er-hero--compact">
+                <div class="er-hero-inner">
+                    <span class="er-kicker">Enneagram</span>
+                    <h1>${isKo ? '에니어그램 <span class="whitespace-nowrap">내러티브 테스트</span>' : 'Enneagram <span class="whitespace-nowrap">Narrative Test</span>'}</h1>
+                    <p>${isKo ? '단어와 일상의 이야기를 통해 핵심 동기와 유형을 살펴봅니다.' : 'Explore your core motivations through words and everyday stories.'}</p>
                 </div>
             </section>
 
             <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
-            <div class="mb-4 flex items-center justify-end gap-2">
-                <button onclick="setAdaptiveTestLanguage('ko')" class="px-3 py-1.5 rounded-full text-xs font-bold border transition ${langBtn(isKo)}">한국어 테스트</button>
-                <button onclick="setAdaptiveTestLanguage('en')" class="px-3 py-1.5 rounded-full text-xs font-bold border transition ${langBtn(!isKo)}">English Test</button>
+            <div class="mb-4 flex items-center justify-center gap-2">
+                <button onclick="setAdaptiveTestLanguage('ko')" class="px-5 min-h-11 rounded-full text-xs font-bold border transition ${langBtn(isKo)}">한국어 테스트</button>
+                <button onclick="setAdaptiveTestLanguage('en')" class="px-5 min-h-11 rounded-full text-xs font-bold border transition ${langBtn(!isKo)}">English Test</button>
             </div>
             <div class="relative bg-er-surface rounded-3xl border border-er-sand/60 shadow-soft overflow-hidden">
                 <div id="adaptive-test-skeleton" class="absolute inset-0 z-10 bg-er-base/80 backdrop-blur-[1px] transition-opacity duration-300">

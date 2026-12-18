@@ -198,7 +198,7 @@ test('all seminar fees and travel terms agree on home, comparison and detail pag
   const home = app().context.renderHome();
   const comparison = read('church-programs.html');
   for (const page of [home, comparison, read('couple-seminar.html'), read('parenting-seminar.html'), read('teamwork-seminar.html')]) {
-    const count = page === home || page === comparison ? 3 : 1;
+    const count = page === home ? 3 : 1;
     assert.equal(page.split('기관당 2시간 $450 · 4시간 $850').length - 1, count);
     assert.equal(page.split('대면 교통비 별도 · 사전 협의 후 주최 측 실비 부담').length - 1, count);
   }
@@ -223,7 +223,24 @@ test('home distinguishes cumulative attendance, completed cohorts and ongoing tr
   const logos = [...hosts[1].matchAll(/<img src="([^"]+)" alt=""/g)];
   assert.equal(logos.length, 8);
   for (const [, src] of logos) assert.ok(read(src).length > 0);
-  assert.match(read('js/sections/community.js'), /500명 이상.*누적 참여/);
+  assert.doesNotMatch(read('js/sections/community.js'), /누적 참여|협력 교회·선교단체|누적 상담·코칭 세션/);
   assert.ok(html.includes('한국·미국·인도에서 ER 세미나를 함께한 교회와 기관입니다.'));
   assert.match(hosts[1], /SOIM \(인도\)/);
+});
+
+test('coach profile separates general counseling from scholarship applications', () => {
+  const {context} = app();
+  for (const path of ['js/strings.js', 'js/sections/coaches.js']) vm.runInContext(read(path), context);
+  const html = context.renderCoaches();
+  assert.match(html, /track: 'paid'/);
+  assert.match(html, /href="\/#apply\?track=ministry"/);
+  assert.match(html, /href="\/#support"/);
+});
+
+test('type guide shows all nine paths and only links to available details', () => {
+  const {context} = app();
+  vm.runInContext(read('js/sections/types-guide.js'), context);
+  const html = context.renderTypesGuide();
+  assert.equal(html.match(/>회복의 길</g).length, 9);
+  assert.deepEqual([...html.matchAll(/onclick="openTypeDetail\((\d+)\)"/g)].map(m => m[1]), ['1']);
 });

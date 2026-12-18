@@ -51,7 +51,7 @@
       year: 2027,
       seasonKo: '봄',
       seasonEn: 'Spring',
-      labelKo: '2027 Spring 반',
+      labelKo: '2027 봄반',
       startKo: '2027년 2월 둘째 주',
       startShortKo: '2월 둘째 주 개강',
       eyebrow: 'Spring 2027',

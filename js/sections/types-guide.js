@@ -216,45 +216,27 @@ function renderTypesGuide() {
 
     return `
         <div class="min-h-screen bg-er-base">
-            <section class="bg-er-dark text-white py-12 md:py-16 px-6 relative overflow-hidden rounded-b-[3rem]">
-                <div class="absolute top-[-20%] right-[-10%] w-[360px] h-[360px] bg-er-green/20 rounded-full blur-[110px] pointer-events-none"></div>
-                <div class="max-w-6xl mx-auto relative z-10">
-                    <button onclick="renderSection('test')" class="mb-5 px-3 py-1.5 bg-white/10 border border-white/15 rounded-full text-xs font-medium text-white/90 flex items-center gap-1 transition-all hover:bg-white/20 w-fit">
-                        <i class="fas fa-arrow-left"></i> 내러티브 테스트로
-                    </button>
-                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] font-bold tracking-widest uppercase text-er-greenTint mb-4">Types Guide</span>
-                    <h2 class="font-display text-2xl md:text-4xl font-extrabold tracking-[-0.03em] break-keep">9가지 유형별 회복의 길</h2>
-                    <p class="mt-3 text-sm text-white/80 break-keep max-w-2xl leading-relaxed">각 유형은 단순한 성격 분류가 아니라 회복의 방향을 안내하는 지도입니다. 유형별 설명과 회복 경로를 참고해 현재의 패턴을 점검해 보세요.</p>
+            <section class="er-hero er-hero--types">
+                <div class="er-hero-inner">
+                    <span class="er-kicker">Nine Types</span>
+                    <h1>9가지 유형별 회복의 길</h1>
+                    <p>각 유형의 동기와 회복을 위해 실천할 한 가지를 살펴보세요.</p>
+                    <button class="mt-4 underline min-h-11" onclick="renderSection('test')">내러티브 테스트로 →</button>
                 </div>
             </section>
 
             <div class="max-w-6xl mx-auto px-4 py-10">
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 animate-fade-in-up">
                     ${types.map((t) => `
-                        <div class="bg-er-surface rounded-2xl shadow-soft border border-er-sand/60 overflow-hidden hover:shadow-card transition-all duration-300 group">
-                            <div class="h-1.5 w-full ${t.bg.replace('bg-', 'bg-').replace('50', '400')}"></div>
-                            <div class="p-5">
-                                <div class="flex items-center justify-between mb-3">
-                                    <h3 class="text-base font-bold text-er-inkSoft relative z-10">${t.name.split('(')[0]}</h3>
-                                    <span class="text-3xl font-bold text-er-sand group-hover:text-er-green/30 transition-colors tabular-nums">${t.id}</span>
-                                </div>
-                                <p class="text-[10px] text-er-muted mb-3 -mt-4">${t.name.split('(')[1].replace(')','')}</p>
-                                <p class="text-er-body text-xs leading-relaxed mb-5 min-h-[2.5em] break-keep">${t.desc}</p>
-                                
-                                <div class="bg-er-base/60 rounded-xl p-3 border border-er-sand/40 group-hover:bg-er-greenTint/35 transition-colors">
-                                    <div class="flex items-start gap-2">
-                                        <i class="fas fa-seedling text-er-green mt-0.5 text-xs"></i>
-                                        <div>
-                                            <p class="text-[9px] text-er-muted font-bold tracking-wider">회복의 길</p>
-                                            <p class="text-xs text-er-inkSoft font-medium mt-0.5 break-keep">${t.healing}</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <button onclick="openTypeDetail(${t.id})" class="mt-4 w-full py-2.5 rounded-xl border border-er-sand text-er-body font-bold text-xs hover:bg-er-green hover:text-white hover:border-transparent transition-all">
-                                    자세히 알아보기
-                                </button>
-                            </div>
-                        </div>
+                        <article class="bg-er-surface border-t border-er-green p-6 break-keep">
+                            <span class="er-kicker">Type 0${t.id}</span>
+                            <h2 class="mt-3 text-xl font-bold text-er-inkSoft">${t.name.split('(')[0]}</h2>
+                            <p class="text-sm text-er-muted">${t.name.split('(')[1].replace(')','')}</p>
+                            <p class="my-5 text-er-body leading-relaxed">${t.desc}</p>
+                            <h3 class="text-sm font-bold text-er-green">회복의 길</h3>
+                            <p class="mt-1 leading-relaxed">${t.healing}</p>
+                            ${typeDetails[t.id] ? `<button onclick="openTypeDetail(${t.id})" class="mt-3 min-h-11 text-er-green underline">${t.id}번 자세히 알아보기</button>` : ''}
+                        </article>
                     `).join('')}
                 </div>
                 

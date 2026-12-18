@@ -257,25 +257,16 @@ function isOrganizationProgramFocus(focus) {
 }
 
 function renderOrganizationProgramApply(submitSource, focus) {
-    const [title] = organizationPrograms[focus];
     return `
-        <div class="parenting-apply-page min-h-screen bg-er-base px-4 pb-12 pt-6 md:px-6 md:py-10">
-            <div class="mx-auto grid max-w-5xl gap-5 lg:grid-cols-[minmax(270px,0.84fr)_minmax(430px,1fr)] lg:items-start">
-                <section class="parenting-apply-intro overflow-hidden rounded-lg border border-er-accentLight bg-er-dark text-white">
-                    ${focus === 'parenting_seminar' ? `<img
-                        src="/assets/parenting/parenting-seminar-hero.jpg"
-                        alt=""
-                        class="parenting-apply-photo h-28 w-full object-cover object-right sm:h-36 lg:h-64"
-                    />` : ''}
-                    <div class="p-5 sm:p-6">
-                        <h1 class="text-[1.7rem] font-bold leading-tight break-keep sm:text-3xl">${title}</h1>
-                        <p class="mt-2 text-lg font-semibold text-white">교회·기관 개최 문의</p>
-                        <p class="mt-5 text-sm leading-relaxed text-white/80 break-keep">
-                            교회·선교단체·기독교기관의 요청으로 진행합니다. 공동체의 필요에 맞춰 일정과 진행 형식을 협의합니다.
-                        </p>
-                    </div>
-                </section>
-
+        <div class="parenting-apply-page min-h-screen bg-er-base pb-12">
+            <section class="er-hero er-hero--org er-hero--compact">
+                <div class="er-hero-inner">
+                    <span class="er-kicker">Seminars</span>
+                    <h1>교회·기관 개최 문의</h1>
+                    <p>교회·선교단체·기독교기관의 요청으로 진행합니다.</p>
+                </div>
+            </section>
+            <div class="mx-auto max-w-2xl px-4 mt-8">
                 <section class="rounded-lg border border-er-accentLight bg-white p-5 shadow-soft sm:p-7">
                     <h2 class="text-lg font-bold text-er-dark">개최 문의 정보</h2>
                     <p class="mb-6 mt-2 text-sm leading-relaxed text-er-primary break-keep">
@@ -285,11 +276,14 @@ function renderOrganizationProgramApply(submitSource, focus) {
                     <form id="apply-form" class="space-y-5" data-submit-source="${escapeApplyAttribute(submitSource)}" data-apply-focus="${focus}" onsubmit="handleApplyFormSubmit(event)">
                         <div>
                             <label for="apply-category" class="mb-2 block text-sm font-bold text-gray-700">희망 주제</label>
-                            <select id="apply-category" name="category" required class="w-full rounded-lg border border-gray-200 bg-gray-50 px-4 py-3">
+                            <select id="apply-category" name="category" required onchange="document.getElementById('seminar-cost').hidden = !this.selectedOptions[0].dataset.focus.endsWith('_seminar')" class="w-full rounded-lg border border-gray-200 bg-gray-50 px-4 py-3">
                                 ${Object.entries(organizationPrograms).map(([key, [label, category]]) => `
                                     <option value="${category}" data-focus="${key}" ${key === focus ? 'selected' : ''}>${label}</option>
                                 `).join('')}
                             </select>
+                            <p id="seminar-cost" ${focus.endsWith('_seminar') ? '' : 'hidden'} class="mt-3 text-sm leading-relaxed text-er-body break-keep">
+                                기관당 2시간 $450 · 4시간 $850<br>대면 교통비 별도 · 사전 협의 후 주최 측 실비 부담
+                            </p>
                         </div>
 
                         <div>
@@ -376,7 +370,7 @@ function renderBasicCourseApply(submitSource, focus) {
     const cohortOptions = openCohorts.length
         ? openCohorts
         : [
-            { key: 'enneagram_basic_2027_02', labelKo: '2027 Spring 반', startShortKo: '2월 둘째 주 개강' },
+            { key: 'enneagram_basic_2027_02', labelKo: '2027 봄반', startShortKo: '2월 둘째 주 개강' },
             { key: 'enneagram_basic_2027_06', labelKo: '2027 여름반', startShortKo: '6월 개강' },
             { key: 'enneagram_basic_2027_10', labelKo: '2027 가을반', startShortKo: '10월 개강' }
         ];
@@ -400,7 +394,7 @@ function renderBasicCourseApply(submitSource, focus) {
                                 관계 속에서 드러나는 나를 이해하는 시간
                             </p>
                             <p class="mt-4 text-sm leading-relaxed text-gray-600 break-keep">
-                                내 안의 패턴을 이해하고, 하나님 안에서 본래의 나로 회복되는 여정을 시작합니다. 매년 Spring·여름·가을 세 번 개강합니다.
+                                내 안의 패턴을 이해하고, 하나님 안에서 본래의 나로 회복되는 여정을 시작합니다. 매년 봄·여름·가을 세 번 개강합니다.
                             </p>
                             <div class="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-er-accentLight pt-4 text-sm text-er-dark">
                                 <p><span class="block text-[11px] text-er-muted">기간</span>${periodLabel}</p>
@@ -666,7 +660,7 @@ function renderBasicCourseClosed() {
                     <span class="inline-flex rounded-full bg-er-greenTint px-3 py-1 text-[11px] font-bold text-er-green ring-1 ring-[#dce7cd]">모집 마감</span>
                     <h1 class="mt-4 text-[1.65rem] font-bold leading-tight text-er-dark sm:text-3xl break-keep">현재 모집 중인 기본과정 기수가 없습니다</h1>
                     <p class="mt-4 text-sm leading-relaxed text-er-primary break-keep">
-                        기본과정은 매년 Spring·여름·가을에 열립니다.<br>
+                        기본과정은 매년 봄·여름·가을에 열립니다.<br>
                         과정 소개와 다음 개강 일정은 아래에서 확인하실 수 있습니다.
                     </p>
                     <div class="mt-8 grid gap-3">
@@ -706,15 +700,6 @@ function renderApply(payload = null) {
             category: '우리자녀 기질상담 문의',
             message: '우리자녀 기질상담을 신청합니다.'
         },
-        parenting_workshop: {
-            track: 'paid',
-            title: 'Enneagram for Parenting 4주 워크샵 신청',
-            desc: '나를 알고, 아이를 이해하는 4주 자녀양육 워크샵(온라인 Zoom) 신청을 남겨 주세요.',
-            bannerTitle: 'Enneagram for Parenting — 심화 워크샵',
-            bannerBody: '에니어그램 입문 과정이 아닌 심화 과정입니다. 6월 셋째 주–7월 둘째 주, 소규모 선착순 모집($120). 일정은 인원 확정 후 안내드립니다.',
-            category: 'Enneagram for Parenting 4주 ($120)',
-            message: 'Enneagram for Parenting 4주 워크샵 신청합니다.'
-        },
         enneagram_basic: {
             track: 'paid',
             title: '성경적 에니어그램 기본과정 8주 신청',
@@ -745,11 +730,11 @@ function renderApply(payload = null) {
         enneagram_basic_spring: {
             track: 'paid',
             title: '성경적 에니어그램 기본과정 8주 신청',
-            desc: '2027 Spring 반 · 2월 둘째 주 개강 · 정원 8명',
+            desc: '2027 봄반 · 2월 둘째 주 개강 · 정원 8명',
             bannerTitle: '성경적 에니어그램 기본과정 8주',
             bannerBody: '9가지 유형의 핵심 동기와 패턴을 배우고, 관계와 회복의 관점으로 삶에 적용하는 온라인 과정입니다.',
             category: '성경적 에니어그램 기본과정 8주 ($330 / ₩450,000)',
-            message: '성경적 에니어그램 기본과정 8주 Spring 반 신청합니다.'
+            message: '성경적 에니어그램 기본과정 8주 봄반 신청합니다.'
         },
         enneagram_basic_summer: {
             track: 'paid',
@@ -860,15 +845,15 @@ function renderApply(payload = null) {
         isSupportTrack
             ? '후원·협력 문의'
             : isMinistryTrack
-                ? '사역지원 신청'
+                ? '반액 장학 신청'
                 : '상담 및 코칭 신청'
     );
     const trackDesc = childResultFocus?.desc || selectedFocus?.desc || (
         isSupportTrack
             ? '후원 및 협력 관련 문의를 남겨 주세요.'
             : isMinistryTrack
-                ? '목회자·선교사 사역지원(반액 장학) 신청을 남겨 주세요.'
-                : '신청 내용을 남겨주세요.'
+                ? '목회자·선교사·사역자·사모와 그 가족을 위한 반액 장학 신청입니다.'
+                : '희망하는 세션을 선택하고 연락처를 남겨 주세요.'
     );
 
     const categoryOptions = isSupportTrack
@@ -898,17 +883,20 @@ function renderApply(payload = null) {
             : isSupportTrack
                 ? '후원 문의, 교회·선교단체 파트너십, 공동 프로그램 협력 요청을 이곳에 남겨주세요. 현재 후원은 개별 안내로 진행됩니다.'
                 : isMinistryTrack
-                    ? '목회자·선교사 대상 반액 장학 트랙은 안내 후 적용됩니다.'
+                    ? '반액 장학은 안내 후 적용됩니다.'
                     : ''
     );
 
     return `
-        <div class="bg-er-base min-h-screen py-20 px-4">
-            <div class="max-w-2xl mx-auto">
-                <div class="text-center mb-10 animate-fade-in-up">
-                    <h2 class="text-3xl font-bold text-gray-900">${trackTitle}</h2>
-                    <p class="mt-3 text-gray-500 text-sm break-keep">${trackDesc}</p>
+        <div class="bg-er-base min-h-screen pb-12">
+            <section class="er-hero er-hero--apply er-hero--compact">
+                <div class="er-hero-inner">
+                    <span class="er-kicker">Application</span>
+                    <h1>${trackTitle}</h1>
+                    <p>${trackDesc}</p>
                 </div>
+            </section>
+            <div class="max-w-2xl mx-auto mt-8 px-4">
                 
                 <div class="bg-white rounded-3xl shadow-card floating-card p-8 md:p-10 animate-fade-in-up border border-white/40" style="animation-delay: 0.1s;">
                     ${bannerTitle ? `
@@ -918,15 +906,18 @@ function renderApply(payload = null) {
                         </div>
                     ` : ''}
 
-                    <div class="flex items-center justify-between mb-8 px-4 relative">
-                        <div class="absolute top-1/2 left-0 w-full h-px bg-gray-100 -z-10"></div>
-                        <div class="bg-white px-2"><span class="w-8 h-8 rounded-full bg-er-dark text-white flex items-center justify-center text-sm font-bold shadow-lg">1</span></div>
-                        <div class="bg-white px-2"><span class="w-8 h-8 rounded-full bg-gray-100 text-gray-400 flex items-center justify-center text-sm font-bold">2</span></div>
-                        <div class="bg-white px-2"><span class="w-8 h-8 rounded-full bg-gray-100 text-gray-400 flex items-center justify-center text-sm font-bold">3</span></div>
-                    </div>
-
                     <form id="apply-form" class="space-y-6" data-submit-source="${escapeApplyAttribute(submitSource)}" data-apply-focus="${escapeApplyAttribute(focus || '')}" onsubmit="handleApplyFormSubmit(event)">
                         
+                        <div>
+                            <label for="apply-category" class="block text-sm font-bold text-gray-700 mb-2">희망하는 세션</label>
+                            <div class="relative">
+                                <select name="category" class="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 appearance-none focus:ring-2 focus:ring-er-accent focus:border-transparent outline-none transition-all text-gray-600" id="apply-category">
+                                    ${categoryOptions.map((opt) => `<option ${opt === selectedCategory ? 'selected' : ''}>${opt}</option>`).join('')}
+                                </select>
+                                <div class="absolute right-4 top-3.5 text-gray-400 pointer-events-none"><i class="fas fa-chevron-down"></i></div>
+                            </div>
+                            ${!isSupportTrack && !isMinistryTrack ? '<p class="mt-2 text-xs leading-relaxed text-er-muted">기존 검사 결과는 해석상담($50), 인터뷰로 유형을 확인하려면 유형 상담($100)을 선택하세요.<br> <a href="/#apply?track=paid&focus=enneagram_basic" class="font-bold text-er-green underline underline-offset-2">기본과정 기수 신청</a></p>' : ''}
+                        </div>
                         <div>
                             <label for="apply-name" class="block text-sm font-bold text-gray-700 mb-2">이름</label>
                             <input type="text" name="name" required class="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 focus:ring-2 focus:ring-er-accent focus:border-transparent outline-none transition-all" placeholder="성함을 남겨주세요" id="apply-name">
@@ -947,18 +938,6 @@ function renderApply(payload = null) {
                                 <input type="text" name="preferred_time" class="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 focus:ring-2 focus:ring-er-accent focus:border-transparent outline-none transition-all" placeholder="예: Weekday PM (Dallas)" id="apply-preferred-time">
                             </div>
                         </div>
-                        
-                        <div>
-                            <label for="apply-category" class="block text-sm font-bold text-gray-700 mb-2">희망하는 세션</label>
-                            <div class="relative">
-                                <select name="category" class="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 appearance-none focus:ring-2 focus:ring-er-accent focus:border-transparent outline-none transition-all text-gray-600" id="apply-category">
-                                    ${categoryOptions.map((opt) => `<option ${opt === selectedCategory ? 'selected' : ''}>${opt}</option>`).join('')}
-                                </select>
-                                <div class="absolute right-4 top-3.5 text-gray-400 pointer-events-none"><i class="fas fa-chevron-down"></i></div>
-                            </div>
-                            ${!isSupportTrack && !isMinistryTrack ? '<p class="mt-2 text-xs leading-relaxed text-er-muted">기본과정은 기수별 전용 안내에서 신청합니다. <a href="/#apply?track=paid&focus=enneagram_basic" class="font-bold text-er-green underline underline-offset-2">기본과정 기수 신청</a></p>' : ''}
-                        </div>
-                        
                         <div>
                             <label for="apply-message" class="block text-sm font-bold text-gray-700 mb-2">나누고 싶은 이야기</label>
                             <textarea name="message" rows="4" class="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 focus:ring-2 focus:ring-er-accent focus:border-transparent outline-none transition-all resize-none" placeholder="지금의 고민이나 바라는 도움을 편하게 적어주세요." id="apply-message">${seededMessage}</textarea>
