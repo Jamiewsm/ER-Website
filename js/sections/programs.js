@@ -104,9 +104,10 @@ function getProgramPageData(filterType) {
                 { t: '아이와의 갈등이 반복돼요', d: '아이와 부모의 기질·반응 차이, 반복되는 양육 갈등은 Parenting 여정에서 더 깊이 다룹니다.', i: 'fas fa-child-reaching', to: 'parenting' }
             ],
             cards: [
-                { b: 'Step 1', t: '결과지 해석상담', d: '1시간 결과지 해석\n핵심 유형 + 하위유형 + 날개 + 신뢰도 + 헷갈리는 유형 정리', p: '$50', o: '혼자 읽고 끝내지 않고 실제 삶의 장면과 연결', i: 'fas fa-file-signature', applyFocus: 'result_consult' },
-                { b: 'Step 2', t: '개별 코칭 (1회 세션)', d: '60분 실전 코칭\n관계·감정의 막힌 지점을 뚫어내는 적용 코칭', p: '$80 / 1회', o: '실제 관계 장면에서 반응 패턴 교정과 실행 계획 수립', i: 'fas fa-route' },
-                { b: 'Step 3', t: '회복 코칭 프로그램', d: (typeof window !== 'undefined' && window.ERProgramCatalog) ? window.ERProgramCatalog.getRecoveryPackageCopy() : '4회 패키지: $300 (회당 $75)\n8회 패키지: $480 (회당 $60 · 가장 많이 선택)', p: '8회 $480 · 가장 많이 선택', o: '감정·관계·실행 루틴까지 이어지는 지속적 변화 정착', i: 'fas fa-layer-group', featured: true, applyFocus: 'recovery_journey_8' }
+                { b: '결과 해석', t: '결과지 해석상담', d: '기존 결과지 해석 · 60분\n핵심 유형 + 하위유형 + 날개 + 신뢰도 + 헷갈리는 유형 정리', p: '$50', o: '혼자 읽고 끝내지 않고 실제 삶의 장면과 연결', i: 'fas fa-file-signature', applyFocus: 'result_consult' },
+                { b: '개인', t: '개별 코칭 (1회 세션)', d: '60분 실전 코칭\n관계·감정의 막힌 지점을 뚫어내는 적용 코칭', p: '$80 / 1회', o: '실제 관계 장면에서 반응 패턴 교정과 실행 계획 수립', i: 'fas fa-route', applyFocus: 'coaching_single' },
+                { b: '부부', t: '부부 코칭 상담', d: '반복되는 갈등을 이해하고 서로의 차이를 고려한 대화 방식을 연습합니다.', p: '$220 / 1회', o: '두 사람이 함께 실천할 대화 방법 찾기', i: 'fas fa-comments', applyFocus: 'couple' },
+                { b: '연속 코칭', t: '회복 코칭 프로그램', d: (typeof window !== 'undefined' && window.ERProgramCatalog) ? window.ERProgramCatalog.getRecoveryPackageCopy() : '4회 패키지: $300 (회당 $75)\n8회 패키지: $480 (회당 $60 · 가장 많이 선택)', p: '4회 $300 · 8회 $480', o: '감정·관계·실행 루틴까지 이어지는 지속적 변화 정착', i: 'fas fa-layer-group', featured: true, applyFocus: 'recovery_journey_8' }
             ]
         },
         church: {
@@ -174,7 +175,7 @@ function updateProgramView(filterType) {
     }
 
     if (cardsEl) {
-        cardsEl.classList.toggle('md:grid-cols-3', selected.cards.length > 1);
+        cardsEl.classList.toggle('md:grid-cols-2', selected.cards.length > 1);
         cardsEl.innerHTML = selected.cards.map(c => `
             <div class="bg-er-surface rounded-2xl p-6 border ${c.featured ? 'border-er-green shadow-card ring-1 ring-er-green/30' : 'border-er-sand/60 shadow-sm'} hover:shadow-card transition-all group flex flex-col h-full relative">
                 ${c.featured ? `<span class="absolute -top-3 right-4 px-3 py-1 rounded-full bg-er-accent text-white text-[10px] font-bold tracking-wide">가장 많이 선택</span>` : ''}
@@ -219,12 +220,12 @@ function renderPrograms() {
             </section>
 
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-                <h3 class="er-section-heading">이런 문제를 함께 다룹니다</h3>
+                <h3 class="er-section-heading">${isSeminar ? '팀에서 무엇이 어렵나요?' : '이런 문제를 함께 다룹니다'}</h3>
                 <div id="program-problem-cards" class="mb-8 grid grid-cols-1 md:grid-cols-3 gap-4">
                 </div>
                 
                 <h3 class="er-section-heading">프로그램과 비용</h3>
-                <div id="program-cards" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div id="program-cards" class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     </div>
 
                 <div class="mt-20">
@@ -275,13 +276,13 @@ function renderPrograms() {
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                         ${[
                             ['USD 기준', '모든 서비스 가격은 USD 기준으로 안내됩니다. 국가별 결제 수단과 환율에 따라 최종 청구 금액이 달라질 수 있습니다.', null],
-                            ['사역지원 트랙', '목회자·선교사와 그 가족에게는 모든 프로그램·상담·코칭에 반액 장학을 제공합니다.', { label: '사역지원 보기', section: 'support' }],
+                            ['사역지원 트랙', '목회자·선교사·사모·사역자와 그 가족에게는 모든 프로그램·상담·코칭에 반액 장학을 제공합니다.', { label: '반액 장학 신청', section: 'apply' }],
                             ['회기 구성 선택', '한 가지 주제를 다루는 1회 코칭과 여러 회기에 걸쳐 실천을 이어가는 4회·8회 패키지를 선택할 수 있습니다. 초기 상담에서 현재 상황과 목표에 맞는 구성을 함께 정리합니다.', null]
                         ].map(([title, desc, link]) => `
                             <div class="rounded-2xl border border-er-sand/50 bg-er-base/60 p-5">
                                 <h4 class="text-sm font-bold text-er-dark">${title}</h4>
                                 <p class="mt-2 text-xs text-gray-500 break-keep">${desc}</p>
-                                ${link ? `<button onclick="renderSection('${link.section}')" class="mt-2 inline-flex min-h-11 items-center gap-1 text-xs font-bold text-er-accent transition-colors hover:text-er-dark">${link.label} <i class="fas fa-arrow-right text-[10px]"></i></button>` : ''}
+                                ${link ? `<button onclick="renderSection('${link.section}', { track: 'ministry' })" class="mt-2 inline-flex min-h-11 items-center gap-1 text-xs font-bold text-er-accent transition-colors hover:text-er-dark">${link.label} <i class="fas fa-arrow-right text-[10px]"></i></button>` : ''}
                             </div>
                         `).join('')}
                     </div>

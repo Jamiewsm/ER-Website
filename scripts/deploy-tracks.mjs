@@ -10,6 +10,7 @@ export const SITE_OVERLAY_GLOBS = [
   'biblical-enneagram/**',
   'enneagram-certification/**',
   'css/reading.css',
+  'css/menu-pages.css',
   'css/site-header.css',
   'partials/site-header.html',
   'design-system/tokens.css',

@@ -64,7 +64,9 @@ test('parenting seminar link renders a dedicated org hosting inquiry distinct fr
   assert.match(html, /교회·기관 개최 문의/);
   assert.match(html, /교회·선교단체·기독교기관의 요청으로 진행/);
   assert.doesNotMatch(html, /단회/);
-  assert.match(html, /assets\/parenting\/parenting-seminar-hero\.jpg/);
+  assert.match(html, /er-hero--org/);
+  assert.match(html, /기관당 2시간 \$450 · 4시간 \$850/);
+  assert.match(html, /대면 교통비 별도 · 사전 협의 후 주최 측 실비 부담/);
   assert.match(html, /value="부모교육 세미나 개최 문의" data-focus="parenting_seminar" selected/);
   assert.match(html, /개최 문의 보내기/);
   assert.match(html, /교회·기관명/);

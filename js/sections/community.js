@@ -18,40 +18,16 @@ function renderCommunity() {
     const visibleStories = filteredStories.length ? filteredStories : stories;
     return `
         <div class="bg-er-base min-h-screen">
-            <section class="bg-er-dark text-white py-14 md:py-20 px-6 relative overflow-hidden rounded-b-[3rem]">
-                <div class="absolute top-[-20%] right-[-10%] w-[420px] h-[420px] bg-er-green/20 rounded-full blur-[110px] pointer-events-none"></div>
-                <div class="max-w-6xl mx-auto relative z-10 text-center">
-                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] md:text-xs font-bold tracking-widest uppercase text-er-greenTint mb-5">Stories</span>
-                    <h2 class="font-display text-2xl md:text-4xl font-extrabold tracking-[-0.03em] break-keep">먼저 회복을 경험한 분들의 이야기</h2>
-                    <p class="mt-4 text-sm md:text-base text-white/80 break-keep max-w-xl mx-auto leading-relaxed">실제 회복 사례와 카테고리별 변화 패턴을 함께 모아 두었습니다.</p>
+            <section class="er-hero er-hero--stories">
+                <div class="er-hero-inner">
+                    <span class="er-kicker">Stories</span>
+                    <h1>회복을 경험한 분들의 이야기</h1>
+                    <p>자신을 이해하고 가족과 동료를 새롭게 만난 분들의 이야기를 나눕니다.</p>
                 </div>
             </section>
 
             <div class="px-4 sm:px-6 py-12 md:py-16">
             <div class="max-w-6xl mx-auto">
-                <div class="grid gap-5 md:grid-cols-4 mb-10 animate-fade-in-up">
-                    ${[
-                        ['500명 이상', '누적 참여'],
-                        ['350회+', '누적 상담·코칭 세션'],
-                        ['10곳', '협력 교회·선교단체'],
-                        ['100+', '훈련·교육 참여자']
-                    ].map(([value, label]) => `
-                        <div class="rounded-[2rem] border border-er-sand/60 bg-er-surface p-6 text-center shadow-soft floating-card">
-                            <p class="text-3xl md:text-4xl font-extrabold text-er-greenDeep tabular-nums">${value}</p>
-                            <p class="mt-2 text-sm text-er-muted break-keep">${label}</p>
-                        </div>
-                    `).join('')}
-                </div>
-
-                <div class="mb-10 animate-fade-in-up">
-                    <h3 class="text-lg font-bold text-er-inkSoft mb-4">회복 이야기 카테고리</h3>
-                    <div class="flex flex-wrap gap-2">
-                        ${['자기이해', '자기성찰', '부부관계', '양육상담', '선교·사역', '교회·사역팀'].map((tag) => `
-                            <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-er-greenTint text-er-inkSoft border border-er-sand/40">${tag}</span>
-                        `).join('')}
-                    </div>
-                </div>
-
                 <div class="mb-5 flex flex-wrap items-center gap-2 animate-fade-in-up">
                     ${storyFilter ? `
                         <span class="inline-flex px-3 py-1 rounded-full bg-er-greenTint text-er-green text-xs font-bold">선택된 후기 보기</span>
@@ -62,10 +38,10 @@ function renderCommunity() {
                 </div>
 
                 <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3 mb-10 animate-fade-in-up">
-                    ${visibleStories.map((item) => `
-                        <div class="rounded-[2rem] bg-er-surface border border-er-sand/60 p-6 shadow-soft floating-card">
+                    ${visibleStories.map((item, index) => `
+                        <div class="${index === 0 ? 'md:col-span-2 bg-er-greenTint md:p-10' : 'bg-er-surface'} border-t border-er-sand p-6">
                             <span class="inline-flex px-2.5 py-1 rounded-full bg-er-greenTint text-er-green text-[10px] font-bold tracking-wider">${item.tag || '후기'}</span>
-                            <p class="mt-4 text-sm text-er-body leading-relaxed break-keep">${item.quote || ''}</p>
+                            <p class="mt-4 ${index === 0 ? 'text-xl font-display' : 'text-base'} text-er-body leading-relaxed break-keep">${item.quote || ''}</p>
                             <div class="mt-4 pt-3 border-t border-er-sand/50">
                                 <p class="text-sm font-bold text-er-inkSoft">${item.person || ''}</p>
                                 <p class="text-[11px] text-er-muted uppercase tracking-[0.18em]">${item.meta || ''}</p>

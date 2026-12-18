@@ -32,11 +32,11 @@ function renderDetailSkeleton() {
     `;
 }
 function normalizeParentingNoticeHtml(html) {
-    // 4주 워크샵/브로셔 공개를 내린 뒤, 구 링크는 세미나 안내로 돌린다.
+    // 이전 브로셔와 워크숍 링크는 개인용 일정 알림 페이지로 연결한다.
     let out = String(html || '');
     out = out.replace(
         /href="\/(?:parents-brochure\.html|parenting-workshop(?:\.html)?(?:\/mobile-brochure\.pdf)?)[^"]*"/gi,
-        'href="/parenting-seminar.html"'
+        'href="/parenting-workshop.html"'
     );
     return out;
 }
@@ -327,14 +327,21 @@ function renderNotices() {
         ? `<button onclick="openNoticeEditor('create')" class="px-3 py-1.5 bg-er-dark text-white rounded-full text-xs font-bold hover:bg-gray-800">새 공지</button>`
         : `<div class="w-16"></div>`;
     return `
-        <div class="bg-white min-h-screen py-16">
+        <div class="bg-er-base min-h-screen pb-16">
+            <section class="er-hero er-hero--notices er-hero--compact">
+                <div class="er-hero-inner">
+                    <span class="er-kicker">News</span>
+                    <h1>공지사항</h1>
+                    <p>교육 일정과 모집 소식을 확인하세요.</p>
+                </div>
+            </section>
             <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="mb-8 flex items-center justify-between gap-4 animate-fade-in-up">
-                    <button onclick="renderSection('community')" class="px-3 py-1.5 bg-gray-50 rounded-full text-xs font-medium text-gray-600 hover:text-er-dark border border-gray-100">
-                        <i class="fas fa-arrow-left mr-1"></i> 함께한 이야기로
-                    </button>
-                    <h2 class="text-xl font-bold text-gray-900">공지사항</h2>
+                <nav aria-label="일정 바로가기" class="my-6 flex gap-5 flex-wrap text-er-green underline">
+                    <a href="/basic-course.html#cohorts">기본과정 일정</a>
+                    <a href="/enneagram-certification/#exam">자격 검정</a>
+                    <a href="/parenting-workshop.html">자녀양육 워크숍</a>
                     ${manageButton}
+                </nav>
                 </div>
                 ${renderNoticeEditor()}
 
@@ -402,7 +409,7 @@ function renderNoticeDetail(payload) {
     const footerHintHtml = isMagazineNotice
         ? '창간호 하이라이트를 보셨다면<br />교회·기관용 Parenting 세미나 안내를 확인해 보세요.'
         : isParentingNotice
-            ? '4주 워크샵은 현재 일정이 없습니다.<br />개인은 기질상담, 교회·기관은 세미나 개최 문의로 이어가 주세요.'
+            ? '개인은 <a class="underline" href="/parenting-workshop.html">4주 부모교육 워크숍 일정 알림</a>을 신청할 수 있습니다.<br />교회·기관은 세미나 개최를 문의해 주세요.'
             : '문의하거나 신청하시겠어요?';
 
     return `
