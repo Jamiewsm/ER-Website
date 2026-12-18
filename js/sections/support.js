@@ -128,6 +128,7 @@ function renderSupport() {
                 <p>ER은 목회자와 선교사, 사역자와 사모님, 그리고 그 가족이 비용 때문에 배움을 포기하지 않도록 수강료의 절반을 지원해 왔습니다. 형편이 특히 어려운 분께는 전액을 지원하기도 했습니다.</p>
                 <p>이 배움의 자리를 다음 한 사람에게도 열어 두고 싶습니다. 그분이 하나님 앞에서 자신을 돌아보고, 사랑하는 가족과 이웃을 새로운 마음으로 만날 수 있도록 함께해 주세요.</p>
                 <div class="sign">ER 드림</div>
+                <a class="textlink" href="#scholarship_news">장학 사역 소식 보기 →</a><br>
                 <button class="textlink" onclick="scrollToScholarshipSection('scholarship-giving-panel')">장학 후원하기 ↓</button></div></section>
         <section class="gift" id="scholarship-giving-panel" tabindex="-1"><div class="wrap">
                 <div class="tag">장학금으로 함께하기</div><h2>한 사람의 8주를 함께해 주세요</h2>

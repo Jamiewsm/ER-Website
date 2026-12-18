@@ -130,6 +130,8 @@ function renderSection(sectionId, payload = null, options = {}) {
         case 'programs': html = renderPrograms(); break;
         case 'parenting': html = renderParenting(payload); break;
         case 'coach_training': html = renderCoachTraining(); break;
+        case 'report2026': html = renderAnnualReport(); break;
+        case 'scholarship_news': html = renderScholarshipNews(); break;
         case 'community': html = renderCommunity(); break;
         case 'resources': html = renderResources(); break;
         case 'support': html = renderSupport(); break;
@@ -153,6 +155,7 @@ function renderSection(sectionId, payload = null, options = {}) {
         home: '홈', about: 'ER 소개', test: '내러티브 테스트', types_guide: '유형 안내',
         programs: state.programFilter === 'church' ? '사역팀 팀워크' : '상담·코칭', parenting: 'Parenting', coaches: '코치진 소개',
         coach_training: 'ER 전문가 과정', community: '회복 이야기', resources: '자료실',
+        report2026: '2026 ER 연간 사역 보고서', scholarship_news: '장학 사역 소식',
         support: '장학 후원', apply: '신청', thankyou: '접수 안내', notices: '공지사항',
         notice_detail: '공지 상세', privacy: '개인정보처리방침', terms: '이용약관', coach_admin: '코치 승인'
     };

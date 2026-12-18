@@ -361,6 +361,7 @@ function renderHome() {
                             </li>
                         `).join('')}
                     </ul>
+                    <a href="#report2026">2026년 연간 사역 보고서 보기 →</a>
                     <a href="/basic-course">2027년 8주 기본과정 보기 →</a>
                 </section>
             </section>

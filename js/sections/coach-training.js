@@ -81,27 +81,71 @@ function renderCoachTraining() {
 
     return `
         <div class="bg-er-base min-h-screen">
-            <section class="er-hero er-hero--coach-training">
-                <div class="er-hero-inner">
-                    <span class="er-kicker">전체 훈련 여정</span>
-                    <h2>ER 전문가 과정</h2>
-                    <p class="mt-4 text-sm md:text-base text-white/80 max-w-3xl mx-auto break-keep leading-relaxed">
-                        전문가 과정은 별도의 한 기수나 8주 과정 이름이 아닙니다. 에니어그램 기본과정, 101 하위유형 스터디, 선택 심화, 1년 코칭스쿨까지 이어지는 전체 훈련 여정을 뜻합니다.
-                    </p>
-                    <div class="mt-6 inline-flex flex-wrap items-center justify-center gap-2">
-                        <span class="inline-flex items-center px-3 py-1 rounded-full border border-er-greenTint/40 text-er-greenTint text-[11px] font-bold tracking-wide">등록 민간자격</span>
-                        <span class="inline-flex items-center px-3 py-1 rounded-full border border-white/20 text-white/90 text-[11px] font-semibold tracking-wide">ER에니어그램전문가 2급 · 1급</span>
+            <div class="er-edition">
+                <section class="pub-hero" style="--scene:url(/assets/er-visual/home-green-seat-764.webp)">
+                    <div class="pub-wrap">
+                        <div class="pub-ey">Coach training　 /　 ER 전문가 과정</div>
+                        <h1>나의 회복에서,<br>다른 사람의 회복을<br>돕는 사람으로.</h1>
+                        <p>내 이야기를 이해하는 데서 출발해, 다른 사람의 이야기를 듣고 함께 걸어가는 코치로 성장합니다.</p>
+                        <div class="pub-row">
+                            <button type="button" class="pub-btn" aria-controls="path" onclick="focusProgramContent('path')">성장 단계 살펴보기　↓</button>
+                            <button type="button" class="pub-line" aria-controls="er-cert-title" onclick="focusProgramContent('er-cert-title')">과정 상세 안내 ↓</button>
+                        </div>
                     </div>
+                </section>
+                <div id="path" tabindex="-1">
+                    <section>
+                        <div class="pub-wrap pub-pad">
+                            <div class="pub-ey">Growth path　 /　 단계별 안내</div>
+                            <h2>지금 어디에서 시작할까요?</h2>
+                            <p class="pub-intro">에니어그램 기본과정, 101 하위유형 스터디, 선택 심화, 1년 코칭스쿨로 이어집니다. 심화 스터디 중 코칭스쿨 지원에는 101만 필수입니다.</p><br>
+                            <div class="pub-step">
+                                <div class="pub-label">01</div>
+                                <div>
+                                    <h3>기본과정 8주</h3>
+                                    <small>자신을 이해하는 시간</small>
+                                </div>
+                                <div>
+                                    <p>내가 어떤 상황에서 마음을 닫는지, 비슷한 갈등을 왜 반복하는지 실제 경험을 통해 살핍니다.</p>
+                                    <div class="pub-prompt">온라인 강의와 매주 1:1 멘토링 · 수료 후 2급 검정 응시 가능</div>
+                                    <a class="pub-line" href="/basic-course">기본과정 일정 보기 →</a>
+                                </div>
+                            </div>
+                            <div class="pub-step">
+                                <div class="pub-label">02</div>
+                                <div>
+                                    <h3>101 하위유형 스터디</h3>
+                                    <small>같은 유형 안의 차이를 배우는 시간</small>
+                                </div>
+                                <div>
+                                    <p>나와 같은 유형이라도 무엇에 주의를 기울이는지에 따라 삶의 모습이 달라집니다. 서로의 경험을 듣고 해석을 넓힙니다.</p>
+                                    <div class="pub-prompt">기본과정 수료 후 · 101 필수 · 201 등 추가 심화는 선택</div>
+                                    <button type="button" class="pub-line" aria-controls="study-list" onclick="focusProgramContent('study-list')">심화과정 살펴보기 ↓</button>
+                                </div>
+                            </div>
+                            <div class="pub-step">
+                                <div class="pub-label">03</div>
+                                <div>
+                                    <h3>1년 코칭스쿨</h3>
+                                    <small>곁에서 듣고 질문하는 연습</small>
+                                </div>
+                                <div>
+                                    <p>자신의 반응을 알아차리며 상대가 스스로 이야기를 풀어 가도록 돕습니다. 코칭 기술과 강의 훈련을 통합 실습으로 연결합니다.</p>
+                                    <div class="pub-prompt">2급 취득과 101 수료 후 지원 · 이수 후 1급 검정 응시 가능</div>
+                                    <button type="button" class="pub-line" aria-controls="coach-tracks" onclick="focusProgramContent('coach-tracks')">코치 훈련 살펴보기 ↓</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
                 </div>
-            </section>
-
+            </div>
             <div class="px-4 sm:px-6 lg:px-8 py-12 md:py-16">
             <div class="max-w-6xl mx-auto">
                 <section aria-labelledby="er-cert-title" class="er-course-intro mb-8">
                     <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
                         <div>
                             <p class="text-[10px] font-bold tracking-[0.18em] uppercase text-er-green">Registered Private Qualification</p>
-                            <h3 id="er-cert-title" class="mt-2 text-xl md:text-2xl font-bold text-er-inkSoft break-keep">ER에니어그램전문가</h3>
+                            <h3 id="er-cert-title" tabindex="-1" class="mt-2 text-xl md:text-2xl font-bold text-er-inkSoft break-keep">ER에니어그램전문가</h3>
                             <p class="mt-2 text-sm text-er-body leading-relaxed break-keep max-w-2xl">등록 민간자격(제 2026-008332호). 발급기관은 에니어그램 포 레스토레이션입니다. 국가 공인자격이 아니며, 과정 수료만으로 자동 발급되지 않습니다.</p>
                         </div>
                         <div class="rounded-2xl border border-er-green/30 bg-er-greenTint/40 px-5 py-4 min-w-[16rem]">
@@ -134,75 +178,6 @@ function renderCoachTraining() {
                         </a>
                     </div>
                 </section>
-
-                <div class="rounded-[2rem] bg-er-surface border border-er-sand/60 p-6 md:p-8 shadow-soft animate-fade-in-up mb-8">
-                    <h3 class="text-lg font-bold text-er-inkSoft mb-4">과정 흐름</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        ${[
-                            ['1단계', '에니어그램 기본과정 8주', '에니어그램 핵심 이론과 ER 관점을 배우고, 실제 적용의 기초를 세웁니다. 수료 후 2급 검정에 응시할 수 있습니다.'],
-                            ['2단계', '101 하위유형 스터디 (필수)', '심화 스터디 중 1급 과정 지원에는 101만 필수이며, 나머지는 선택입니다.'],
-                            ['3단계', '1년 코칭스쿨', '2급 자격과 101 수료 후 지원합니다. 이수 후 1급 검정에 응시할 수 있습니다.']
-                        ].map(([step, title, body]) => `
-                            <div class="rounded-2xl bg-er-base/60 border border-er-sand/50 p-5">
-                                <p class="text-[10px] font-bold tracking-wider text-er-green uppercase">${step}</p>
-                                <h4 class="text-base font-bold text-er-inkSoft mt-2 mb-2 break-keep">${title}</h4>
-                                <p class="text-xs text-er-body leading-relaxed break-keep">${body}</p>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 animate-fade-in-up">
-                    ${[
-                        {
-                            b: '핵심 코스',
-                            t: '에니어그램 기본과정 8주',
-                            d: [
-                                '에니어그램 핵심 이론 + ER 핵심 관점 정리',
-                                '강의, 과제, 나눔을 통한 실제 적용 훈련',
-                                '수료 후 2급 검정 응시 가능'
-                            ],
-                            o: '나와 타인을 해석하고 돕는 기본 프레임 확보',
-                            i: 'fas fa-graduation-cap'
-                        },
-                        {
-                            b: '필수 심화',
-                            t: '101 하위유형 스터디',
-                            d: [
-                                '기본과정 수료자 대상 필수 심화',
-                                '하위유형·고착을 깊이 다루는 참여형 수업',
-                                '102 이후 100·200·300 과목은 선택'
-                            ],
-                            o: '1급 과정 지원을 위한 심화 기반 확보',
-                            i: 'fas fa-book-reader'
-                        },
-                        {
-                            b: '심화 코스',
-                            t: '1년 코칭스쿨',
-                            d: [
-                                'A. Formation / B. ER 전문 강사 / C. 코칭 스킬 / D. 통합 실습',
-                                '4개 트랙은 선택이 아닌 필수(의무) 과정',
-                                '이수 후 ER에니어그램전문가 1급 검정 응시 가능'
-                            ],
-                            o: '정식 코치로 사역할 수 있는 통합 역량 형성',
-                            i: 'fas fa-layer-group'
-                        }
-                    ].map(c => `
-                        <div class="bg-er-surface rounded-2xl p-6 border border-er-sand/60 shadow-soft floating-card flex flex-col h-full">
-                            <div class="flex items-center justify-between mb-4">
-                                <span class="px-2.5 py-1 rounded-full bg-er-greenTint text-er-green text-[10px] font-bold uppercase tracking-wider">${c.b}</span>
-                                <div class="w-8 h-8 rounded-full bg-er-base text-er-green flex items-center justify-center text-sm">
-                                    <i class="${c.i}"></i>
-                                </div>
-                            </div>
-                            <h3 class="text-base font-bold text-er-inkSoft mb-2">${c.t}</h3>
-                            <ul class="text-er-body text-xs leading-relaxed mb-4 flex-grow break-keep space-y-2">
-                                ${c.d.map((line) => `<li class="flex items-start gap-2"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-er-green"></span><span>${line}</span></li>`).join('')}
-                            </ul>
-                            <p class="text-[11px] text-er-muted break-keep"><span class="font-bold text-er-inkSoft">예상 결과:</span> ${c.o}</p>
-                        </div>
-                    `).join('')}
-                </div>
 
                 <div id="advanced-studies" class="program-target">
                     ${renderProgramIntro('advanced')}
