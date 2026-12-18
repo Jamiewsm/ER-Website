@@ -510,36 +510,6 @@ function renderBasicCourseApply(submitSource, focus) {
                             </div>
 
                         </div>
-                        <div class="rounded-lg border border-er-accentLight bg-er-base/60 p-4">
-                            <p class="text-sm font-bold text-gray-700">장학금 신청</p>
-                            <p class="mt-1 text-sm break-keep">사역자 반액 장학금과 재정 지원 장학금은 신청 후 검토를 거쳐 결정됩니다.</p>
-                            <label class="mt-4 flex cursor-pointer items-start gap-3">
-                                <input type="checkbox" name="is_full_time_ministry" value="yes" aria-controls="basic-course-ministry-details" aria-expanded="false" onchange="toggleApplyDetails(this, 'basic-course-ministry-details')" class="mt-0.5 h-4 w-4 shrink-0 accent-er-green">
-                                <span>
-                                    <span class="block text-sm font-bold text-gray-700 break-keep">사역자 반액 장학금을 신청합니다</span>
-                                    <span class="mt-1 block text-xs leading-relaxed text-gray-500 break-keep">풀타임 사역자(목회자·선교사·선교단체 간사)와 배우자가 신청할 수 있습니다. 승인 시 정가의 50%를 지원하며 본인 부담금은 ₩225,000 / $165입니다.</span>
-                                </span>
-                            </label>
-                            <div id="basic-course-ministry-details" class="mt-4 hidden" aria-hidden="true">
-                                <label for="apply-ministry-context" class="mb-2 block text-sm font-bold text-gray-700">사역 정보</label>
-                                <textarea name="ministry_context" rows="2" disabled data-required-when-visible class="w-full resize-none rounded-lg border border-amber-200 bg-white px-4 py-3 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-er-accent" placeholder="본인 또는 배우자의 직분, 지역, 교회·선교지·소속 단체를 간단히 적어주세요." id="apply-ministry-context"></textarea>
-                            </div>
-                        </div>
-
-                        <div class="rounded-lg border border-er-accentLight bg-white p-4">
-                            <label class="flex cursor-pointer items-start gap-3">
-                                <input type="checkbox" name="is_scholarship_request" value="yes" aria-controls="basic-course-scholarship-details" aria-expanded="false" onchange="toggleApplyDetails(this, 'basic-course-scholarship-details')" class="mt-0.5 h-4 w-4 shrink-0 accent-er-green">
-                                <span>
-                                    <span class="block text-sm font-bold text-er-dark break-keep">재정 지원 장학금을 신청합니다</span>
-                                    <span class="mt-1 block text-xs leading-relaxed text-er-primary break-keep">재정 때문에 수강을 망설이지 않으셔도 됩니다. 편하게 상황을 나눠 주세요.</span>
-                                </span>
-                            </label>
-                            <div id="basic-course-scholarship-details" class="mt-4 hidden" aria-hidden="true">
-                                <label for="apply-scholarship-context" class="mb-2 block text-sm font-bold text-gray-700">재정 상황</label>
-                                <textarea name="scholarship_context" rows="4" maxlength="800" disabled data-required-when-visible class="w-full resize-y rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-er-accent" placeholder="현재 상황과 필요한 도움을 자유롭게 적어주세요. (예: 수강료의 일부 또는 전부 지원이 필요합니다)" id="apply-scholarship-context"></textarea>
-                                <p class="mt-2 text-xs leading-relaxed text-gray-500 break-keep">적어주신 내용은 장학 검토를 맡은 운영진만 확인하며, 다른 용도로 사용하지 않습니다. 검토 결과와 장학이 반영된 수강료는 담당자가 별도로 안내드리니, 안내를 받으신 뒤 납부해 주세요.</p>
-                            </div>
-                        </div>
 
                         <div class="rounded-lg border border-er-accentLight bg-er-base/60 p-4">
                             <label class="flex cursor-pointer items-start gap-3">
@@ -661,6 +631,8 @@ function renderBasicCourseApply(submitSource, focus) {
                             </button>
                             <input type="hidden" name="turnstile_token" value="" id="apply-turnstile-token">
                         </div>
+
+                        <p class="text-xs leading-relaxed text-er-primary break-keep">풀타임 사역자(목회자·선교사·선교단체 간사)와 배우자에게는 수강료 반액 장학금이 적용됩니다.</p>
 
                         <p id="apply-submit-status" class="hidden rounded-lg px-4 py-3 text-sm break-keep" role="status" aria-live="polite"></p>
                         <button id="apply-submit-btn" type="submit" data-default-label="성경적 에니어그램 기본과정 신청하기" data-loading-label="접수 중..." class="w-full rounded-lg bg-er-dark py-4 font-bold text-white shadow-md transition-colors hover:bg-gray-800">
@@ -1085,7 +1057,7 @@ function renderThankYou(payload = null) {
                     <h2 class="mb-3 text-xl font-bold text-er-dark">기본과정 신청이 접수되었습니다</h2>
                     ${receiptHtml}
                     <p class="text-sm leading-relaxed text-er-primary break-keep">
-                        ${receipt?.warning ? '메일 발송 확인 후 결제 안내를 받으실 수 있습니다.' : '일반 신청은 신청 접수와 결제 안내가 담긴 메일을, 장학 신청은 심사 대기 안내 메일을 확인해 주세요.'} 한국은 원화, 해외는 USD 기준으로 안내하며, 사역자 반액 장학금 또는 재정 지원 장학금을 신청하신 경우에는 심사 결과와 최종 금액을 안내받은 뒤 납부해 주세요.<br>
+                        ${receipt?.warning ? '메일 발송 확인 후 결제 안내를 받으실 수 있습니다.' : '신청 접수와 결제 안내가 담긴 메일을 확인해 주세요.'} 한국은 원화, 해외는 USD 기준으로 안내합니다.<br>
                         담당자가 결제 내역과 수강 가능 여부를 확인한 뒤 등록을 확정하고, <strong>강의계획안과 자기관찰보고서 작성 안내</strong>를 보내드립니다. 메일이 보이지 않으면 스팸함을 확인하거나 <a href="mailto:json@er-coaching.com" class="underline">json@er-coaching.com</a>으로 문의해 주세요.
                     </p>
                     <div class="mt-8 grid gap-3">

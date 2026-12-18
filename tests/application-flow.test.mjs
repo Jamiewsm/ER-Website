@@ -300,15 +300,17 @@ test('homepage offer follows the enrollment and discount cutoffs in the course c
   assert.doesNotMatch(offer(), /수강 신청|10%/);
 });
 
-test('ministry scholarship alone requests review without triggering automatic half price', async () => {
+test('basic course apply form no longer collects scholarship request fields', async () => {
   const a = app({open:true});
+  const html = a.context.renderApply({ track: 'paid', focus: 'enneagram_basic' });
+  assert.doesNotMatch(html, /name="is_full_time_ministry"|name="is_scholarship_request"|장학금 신청/);
+  assert.match(html, /풀타임 사역자\(목회자·선교사·선교단체 간사\)와 배우자에게는 수강료 반액 장학금이 적용됩니다/);
   await a.submit({
     phone:'000', category:'성경적 에니어그램 기본과정', cohort_key:'enneagram_basic_2027_02',
     payment_region:'KR', payment_preference:'kr_bank', covenant_agree:'on',
-    is_full_time_ministry:'yes', ministry_context:'교회 사역'
+    is_full_time_ministry:'yes', ministry_context:'교회 사역',
+    is_scholarship_request:'yes', scholarship_context:'재정 지원 요청'
   }, 'enneagram_basic_spring');
   const message = a.requests[0].payload.message;
-  assert.match(message, /^사역자 반액 장학 신청: 희망$/m);
-  assert.match(message, /^장학 신청: 희망$/m);
-  assert.doesNotMatch(message, /전임 사역자 및 사모: 해당/);
+  assert.doesNotMatch(message, /사역자 반액 장학 신청|장학 신청: 희망|재정 상황:|전임 사역자 및 사모: 해당/);
 });
