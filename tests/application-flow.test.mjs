@@ -137,7 +137,7 @@ for(const warning of ['receipt_email_failed','email_delivery_uncertain','email_s
 for(const [category,focus] of [
   ['유형(Typing) 상담 ($100)',undefined],['회복 코칭 8회 ($480)',undefined],
   ['Enneagram for Parenting 4주 ($120)','parenting_workshop'],
-  ['목회자 사역지원 신청',undefined],['교회 공동체 워크숍 문의',undefined],['후원 문의',undefined]
+  ['목회자 사역지원 신청',undefined],['교회·기관 프로그램 문의',undefined],['후원 문의',undefined]
 ]){
   test('other program/inquiry payload and receipt survive: '+category,async()=>{
     const a=app();await a.submit({category,message:'Synthetic inquiry'},focus);
@@ -202,8 +202,12 @@ test('all seminar fees and travel terms agree on home, comparison and detail pag
     assert.equal(page.split('기관당 2시간 $450 · 4시간 $850').length - 1, count);
     assert.equal(page.split('대면 교통비 별도 · 사전 협의 후 주최 측 실비 부담').length - 1, count);
   }
-  assert.match(read('teamwork-seminar.html'), /워크숍<\/dt>\s*<dd[^>]*>2시간 \$500부터 · 6시간 \$1,300부터/);
-  assert.ok(!home.includes('워크숍 2시간 $500부터 · 6시간 $1,300부터'));
+  const team = read('teamwork-seminar.html').split('<main').pop();
+  assert.doesNotMatch(team, /워크[숍샵]|ts-.*-workshop|\$500|\$1,300/);
+  for (const source of [home, comparison, read('partials/site-header.html'), read('index.html')]) {
+    assert.doesNotMatch(source, /사역팀 워크숍|세미나·워크숍|워크숍 2시간 \$500/);
+  }
+  assert.ok(home.includes('4주 부모교육 워크숍'));
 });
 
 test('home distinguishes cumulative attendance, completed cohorts and ongoing training', () => {

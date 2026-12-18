@@ -247,8 +247,7 @@ const organizationPrograms = {
     couple_seminar: ['부부 세미나', '부부 세미나 개최 문의'],
     teamwork_seminar: ['사역팀 팀워크 세미나', '사역팀 팀워크 세미나 개최 문의'],
     organization_education: ['에니어그램 맞춤 교육', '교회·기관 에니어그램 교육 문의'],
-    church: ['교회·기관 프로그램', '교회 공동체 워크숍 문의'],
-    ministry_team: ['사역팀 팀워크·소통', '사역팀 팀워크·소통 문의'],
+    church: ['교회·기관 프로그램', '교회·기관 프로그램 문의'],
     church_debrief: ['교회 리더 디브리핑', '교회 리더 디브리핑 문의'],
     organization_other: ['기타 기독교기관 프로그램', '기독교 기관 프로그램 문의']
 };
@@ -692,6 +691,7 @@ function renderApply(payload = null) {
     const fromChildTypeTest = payload?.apply_source === 'child_type_test';
     const childTypeResult = fromChildTypeTest ? hydrateChildTypeTestResult() : null;
     let focus = normalizeApplyFocus(payload?.focus);
+    if (focus === 'ministry_team') focus = 'teamwork_seminar';
     if (focus === 'parents_workshop') focus = 'parenting_workshop';
     if (focus === 'team' || focus === 'business' || focus === 'business_team') {
         return renderBusinessHandoff('contact');

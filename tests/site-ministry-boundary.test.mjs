@@ -68,7 +68,7 @@ test('Business links are explicit handoffs, not internal service tabs', () => {
   assert.match(context.renderApply({ focus: 'team' }), /business\.er-coaching\.com\/contact/);
   assert.match(
     context.renderApply({ track: 'org', focus: 'church' }),
-    /value="교회 공동체 워크숍 문의" data-focus="church" selected/,
+    /value="교회·기관 프로그램 문의" data-focus="church" selected/,
   );
 
   let routedApply = null;
@@ -93,8 +93,17 @@ test('Business links are explicit handoffs, not internal service tabs', () => {
 
   context.state.currentPayload = { tab: 'church' };
   context.state.programFilter = 'church';
+  const cards = context.getProgramPageData('church').selected.cards;
+  assert.equal(cards.length, 1);
+  assert.equal(cards[0].t, '사역팀 팀워크 세미나');
+  assert.match(cards[0].p, /2시간 \$450 · 4시간 \$850/);
+  for (const focus of ['ministry_team', 'teamwork_seminar']) {
+    assert.match(context.renderApply({ track: 'org', focus }), /data-focus="teamwork_seminar" selected/);
+  }
   const churchPage = context.renderPrograms();
   assert.match(churchPage, /사역팀 팀워크/);
+  assert.match(churchPage, /일정·대상 협의/);
+  assert.doesNotMatch(churchPage, /회기 구성 선택|회기별 운영|4회·8회 패키지/);
   assert.doesNotMatch(churchPage, /tab-individual|관계·부부 코칭과 사역팀/);
   assert.doesNotMatch(programsSource, /교인을 위한 부모교육·부부 세미나는/);
   assert.doesNotMatch(programsSource, /href="\/parenting-seminar"/);
@@ -105,10 +114,10 @@ test('Business links are explicit handoffs, not internal service tabs', () => {
 test('church programs and forms stay intact with ministry-specific language', () => {
   assert.match(programsSource, /title: '사역팀 팀워크'/);
   assert.match(programsSource, /목사·전도사·평신도 사역자/);
-  assert.match(programsSource, /applyFocus: 'teamwork_seminar'/);
+  assert.match(programsSource, /href: '\/teamwork-seminar'/);
+  assert.doesNotMatch(programsSource, /사역팀 (기본|집중) 워크숍|\$500부터|\$1,300/);
   assert.doesNotMatch(programsSource, /title: '부모교육 세미나'/);
-  assert.match(applySource, /ministry_team:\s*\[/);
-  assert.match(applySource, /사역팀 팀워크·소통 문의/);
+  assert.doesNotMatch(applySource, /사역팀 팀워크·소통 문의|교회 공동체 워크숍 문의/);
   assert.match(communitySource, /label: '사역팀'.*사역자 팀워크/);
   assert.match(communitySource, /ER이 섬기는 영역/);
   assert.doesNotMatch(communitySource, /impactChart/);
