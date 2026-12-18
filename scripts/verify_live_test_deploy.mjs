@@ -18,11 +18,11 @@ const CHECKS = [
     path: 'js/sections/home.js',
     label: 'live home design assets',
     markers: [
-      ['home-parent-child-photo.jpg', 'home-parent-child-768.webp'],
-      ['home-couple-photo.jpg', 'home-couple-768.webp'],
-      ['home-team-photo.jpg', 'home-team-768.webp'],
-      ['hands and green.png', 'home-hands-green-763.webp'],
-      ['green and seat.png', 'home-green-seat-764.webp']
+      ['home-parent-child-photo.jpg', 'home-parent-child-768.webp', 'home-parent-child-1100.webp'],
+      ['home-couple-photo.jpg', 'home-couple-768.webp', 'home-couple-1100.webp'],
+      ['home-team-photo.jpg', 'home-team-768.webp', 'home-team-1100.webp'],
+      ['hands and green.png', 'home-hands-green-763.webp', 'images/living.png'],
+      ['green and seat.png', 'home-green-seat-764.webp', 'home-background-1535.webp', 'images/course.png']
     ]
   },
   {
