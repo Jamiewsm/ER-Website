@@ -139,7 +139,7 @@ test('October Enneagram basic course link renders a dedicated direct application
   assert.match(html, /name="kakao_id"/);
   assert.match(html, /카카오톡 ID/);
   assert.match(html, /name="is_full_time_ministry"/);
-  assert.match(html, /풀타임 사역자 또는 그 배우자에 해당합니다/);
+  assert.match(html, /사역자 반액 장학금을 신청합니다/);
   assert.match(html, /name="is_couple_application"/);
   assert.match(html, /name="spouse_name"[^>]*data-required-when-visible/);
   assert.match(html, /할인은 중복 적용되지 않고/);
@@ -191,7 +191,8 @@ test('October basic confirmation explains one receipt and payment email followed
   assert.match(html, /기본과정 신청이 접수되었습니다/);
   assert.match(html, /한국은 원화, 해외는 USD/);
   assert.match(html, /신청 접수와 결제 안내가 담긴 메일/);
-  assert.match(html, /50% 할인/);
+  assert.doesNotMatch(html, /50% 할인/);
+  assert.match(html, /사역자 반액 장학금.*심사 결과/);
   assert.match(html, /강의계획안과 자기관찰보고서 작성 안내/);
   assert.doesNotMatch(html, /Stripe/);
   assert.doesNotMatch(html, /24시간 이내|메일이 자동 발송되었습니다|사전 성찰 설문 링크/);
@@ -453,7 +454,8 @@ test('October basic course submission preserves the legacy program key and sends
   assert.equal(requestBody.installment_preference, 'split_consult');
   assert.match(requestBody.message, /전화번호: 010-1234-5678/);
   assert.match(requestBody.message, /카카오톡 ID: er_test/);
-  assert.match(requestBody.message, /전임 사역자 및 사모: 해당/);
+  assert.doesNotMatch(requestBody.message, /전임 사역자 및 사모: 해당/);
+  assert.match(requestBody.message, /사역자 반액 장학 신청: 희망/);
   assert.match(requestBody.message, /사역 정보: 서울, ER교회 부부 동반 신청: 해당\n/);
   assert.match(requestBody.message, /\n부부 동반 신청: 해당\n배우자 이름: 가상 배우자\n/);
   assert.match(requestBody.message, /\n장학 신청: 희망\n재정 상황: 실직 상태입니다\. 장학 신청: 희망\n/);

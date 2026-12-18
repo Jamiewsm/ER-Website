@@ -69,7 +69,8 @@
     <link rel="stylesheet" href="css/parenting-application.css?v=20260525a" />
     <link rel="stylesheet" href="css/course-application.css?v=20260603a" />
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
-    <link rel="stylesheet" href="css/site-tailwind.css?v=20261218-giving" />
+    <link rel="stylesheet" href="css/menu-pages.css?v=20261218-insights" />
+    <link rel="stylesheet" href="css/site-tailwind.css?v=20261218-insights" />
     <style>
         body {
             font-family: 'Pretendard Variable', 'Pretendard', sans-serif;
@@ -418,6 +419,10 @@
                         <div id="desktop-nav-community" class="absolute left-0 top-full hidden pt-3 z-[70] min-w-[14rem]">
                             <div class="rounded-2xl border border-gray-100 bg-white shadow-xl p-2">
                                 <button onclick="renderSection('community')" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-er-accentLight/30 transition-colors">회복 이야기</button>
+                                <a href="/insights/" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-er-accentLight/30 transition-colors">ER 인사이트</a>
+                                <a href="/insights/next/" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-er-accentLight/30 transition-colors">수료생 다음 여정</a>
+                                <button onclick="renderSection('report2026')" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-er-accentLight/30 transition-colors">2026 연간 사역 보고서</button>
+                                <button onclick="renderSection('scholarship_news')" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-er-accentLight/30 transition-colors">장학 사역 소식</button>
                                 <button onclick="renderSection('notices')" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-er-accentLight/30 transition-colors">공지사항</button>
                             </div>
                         </div>
@@ -532,6 +537,10 @@
                     </button>
                     <div id="mobile-nav-community" class="mobile-nav-panel hidden" aria-hidden="true">
                         <button type="button" onclick="renderSection('community')" class="mobile-nav-link">회복 이야기</button>
+                        <a href="/insights/" class="mobile-nav-link">ER 인사이트</a>
+                        <a href="/insights/next/" class="mobile-nav-link">수료생 다음 여정</a>
+                        <button type="button" onclick="renderSection('report2026')" class="mobile-nav-link">2026 연간 사역 보고서</button>
+                        <button type="button" onclick="renderSection('scholarship_news')" class="mobile-nav-link">장학 사역 소식</button>
                         <button type="button" onclick="renderSection('notices')" class="mobile-nav-link">공지사항</button>
                     </div>
                     <a href="#support" onclick="renderSection('support'); return false;" class="mobile-nav-link gap-2"><i class="fas fa-heart text-er-heart" aria-hidden="true"></i> 후원하기</a>
@@ -724,8 +733,12 @@
                     <a href="https://business.er-coaching.com/" class="hover:text-er-dark transition-colors">기업·팀 <span aria-hidden="true">↗</span></a>
                     <button type="button" onclick="renderSection('coach_training')" class="hover:text-er-dark transition-colors">에니어그램 교육</button>
                     <button type="button" onclick="renderSection('community')" class="hover:text-er-dark transition-colors">회복 이야기</button>
+                    <a href="/insights/" class="hover:text-er-dark transition-colors">ER 인사이트</a>
+                    <a href="/insights/next/" class="hover:text-er-dark transition-colors">수료생 다음 여정</a>
                     <button type="button" onclick="renderSection('coaches')" class="hover:text-er-dark transition-colors">코치진 소개</button>
                     <button type="button" onclick="renderSection('support')" class="hover:text-er-dark transition-colors"><i class="fas fa-heart text-er-heart" aria-hidden="true"></i> 후원하기</button>
+                    <button type="button" onclick="renderSection('report2026')" class="hover:text-er-dark transition-colors">2026 연간 사역 보고서</button>
+                    <button type="button" onclick="renderSection('scholarship_news')" class="hover:text-er-dark transition-colors">장학 사역 소식</button>
                     <button type="button" onclick="renderSection('notices')" class="hover:text-er-dark transition-colors">공지사항</button>
                     <button type="button" onclick="renderSection('privacy')" class="hover:text-er-dark transition-colors">Privacy</button>
                     <button type="button" onclick="renderSection('terms')" class="hover:text-er-dark transition-colors">Terms</button>
@@ -740,7 +753,7 @@
     <script defer src="js/config.js?v=20260922-kakao-channel"></script>
     <script defer src="js/supabase-client.js"></script>
     <script defer src="js/auth.js?v=20260914a"></script>
-    <script defer src="js/api.js?v=20261107-org-seminar"></script>
+    <script defer src="js/api.js?v=20261218-insights"></script>
     <script defer src="js/strings.js?v=20261219-menu"></script>
 
     <!-- App state & utilities -->
@@ -749,20 +762,21 @@
     <script defer src="js/app-adaptive-data.js"></script>
 
     <!-- Sections -->
-    <script defer src="js/program-catalog.js?v=20261219-menu"></script>
+    <script defer src="js/program-catalog.js?v=20261220-fees"></script>
     <script defer src="js/basic-course-promo.js?v=20260827b"></script>
     <script defer src="js/parents-workshop-promo.js?v=20261107-org-seminar"></script>
-    <script defer src="js/sections/home.js?v=20261218-team"></script>
+    <script defer src="js/sections/home.js?v=20261218-insights"></script>
     <script defer src="js/sections/about.js?v=20261218-menu"></script>
     <script defer src="js/sections/theology.js?v=20260915c"></script>
     <script defer src="js/sections/program-intro.js?v=20261218-six"></script>
-    <script defer src="js/sections/programs.js?v=20261218-six"></script>
+    <script defer src="js/sections/programs.js?v=20261218-phase1"></script>
     <script defer src="js/sections/parenting.js?v=20261218-six"></script>
-    <script defer src="js/sections/coaches.js?v=20261219-menu"></script>
-    <script defer src="js/sections/coach-training.js?v=20261218-six"></script>
-    <script defer src="js/sections/community.js?v=20261218-visitors"></script>
-    <script defer src="js/sections/support.js?v=20261218-giving"></script>
-    <script defer src="js/sections/apply.js?v=20261218-visitors"></script>
+    <script defer src="js/sections/coaches.js?v=20261218-insights"></script>
+    <script defer src="js/sections/coach-training.js?v=20261218-insights"></script>
+    <script defer src="js/sections/publications.js?v=20261218-insights"></script>
+    <script defer src="js/sections/community.js?v=20261218-insights"></script>
+    <script defer src="js/sections/support.js?v=20261218-insights"></script>
+    <script defer src="js/sections/apply.js?v=20261218-insights"></script>
     <script defer src="js/sections/notices.js?v=20261219-menu"></script>
     <script defer src="js/sections/types-guide.js?v=20261218-course"></script>
     <script defer src="js/sections/test-embed.js?v=20261218-six"></script>
@@ -773,7 +787,7 @@
     <script defer src="js/coach/tasks.js?v=20260406a"></script>
 
     <!-- Core routing & init -->
-    <script defer src="js/app-core.js?v=20261218-visitors"></script>
+    <script defer src="js/app-core.js?v=20261218-insights"></script>
     <script defer src="js/app-init.js?v=20261018-site-review-v1"></script>
     <script defer src="js/coach-portal.js?v=20260914a"></script>
 </body>

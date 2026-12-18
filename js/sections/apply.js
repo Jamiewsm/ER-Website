@@ -388,8 +388,9 @@ function renderBasicCourseApply(submitSource, focus) {
         ? `${selected.startShortKo} · 온라인 Zoom · 정원 8명`
         : '봄 · 여름 · 가을 · 온라인 Zoom · 정원 8명';
     const earlyBirdCohort = cohorts.find((cohort) => cohort.open && cohort.earlyBirdEnd && Date.now() <= Date.parse(cohort.earlyBirdEnd));
+    const deadlines = openCohorts.filter(c => c.deadlineKo).map(c => c.labelKo + ' ' + c.deadlineKo);
     const earlyBirdNote = earlyBirdCohort
-        ? `<li>${escapeApplyAttribute(earlyBirdCohort.seasonEn)} 반 얼리버드: ${escapeApplyAttribute(earlyBirdCohort.earlyBirdEndKo || '')}까지 신청하면 10% 할인 (자동 적용)</li>`
+        ? `<li>${escapeApplyAttribute(earlyBirdCohort.labelKo)} 얼리버드 · ${escapeApplyAttribute(earlyBirdCohort.earlyBirdEndKo)} 오후 11시 59분까지(미국 태평양 시간) 10% 할인 · 1인 ₩405,000 / $297</li>`
         : '';
     const periodLabel = selected
         ? `${selected.startKo} 개강 · 8주`
@@ -428,7 +429,7 @@ function renderBasicCourseApply(submitSource, focus) {
                                 <p><span class="block text-[11px] text-er-muted">방식</span>온라인 Zoom</p>
                                 <p><span class="block text-[11px] text-er-muted">구성</span>교재 + 강의 + 1:1 멘토링</p>
                                 <p><span class="block text-[11px] text-er-muted">정원</span>8명</p>
-                                <p class="col-span-2"><span class="block text-[11px] text-er-muted">수강료</span>한국 계좌이체 ₩450,000 · 미국 Zelle·Venmo $330</p>
+                                <p class="col-span-2"><span class="block text-[11px] text-er-muted">정가</span>한국 계좌이체 ₩450,000 · 미국 Zelle·Venmo $330</p>
                                 <p class="col-span-2"><span class="block text-[11px] text-er-muted">요일·시간</span>참여자 희망 시간대를 모아 조율합니다</p>
                             </div>
                             <a href="/basic-course.html" class="mt-4 inline-block text-sm font-bold text-er-green underline underline-offset-2 hover:text-er-greenDark">과정 상세 안내 보기 →</a>
@@ -439,7 +440,7 @@ function renderBasicCourseApply(submitSource, focus) {
                 <section class="rounded-lg border border-er-accentLight bg-white p-5 shadow-soft sm:p-7">
                     <h2 class="text-lg font-bold text-er-dark">기본과정 신청 정보</h2>
                     <p class="mb-6 mt-2 text-sm leading-relaxed text-er-primary break-keep">
-                        희망 기수를 선택한 뒤 신청해 주세요. 접수와 결제 안내를 한 통의 메일로 보내드립니다. 한국은 원화, 해외는 USD 기준이며, 해당하는 할인 항목에 체크하시면 할인된 금액을 안내합니다. 할인은 중복 적용되지 않고 가장 큰 하나만 적용됩니다.
+                        희망 기수를 선택한 뒤 신청해 주세요. 접수와 결제 안내를 한 통의 메일로 보내드립니다. 한국은 원화, 해외는 USD 기준이며, 장학금을 신청하신 분은 심사 결과와 최종 금액을 안내받은 뒤 납부해 주세요.
                     </p>
 
                     <form id="apply-form" class="space-y-5" data-submit-source="${escapeApplyAttribute(submitSource)}" data-apply-focus="enneagram_basic" onsubmit="handleApplyFormSubmit(event)">
@@ -490,9 +491,9 @@ function renderBasicCourseApply(submitSource, focus) {
                             <p class="text-sm font-bold text-gray-700">수강료 할인</p>
                             <ul class="mt-2 list-disc space-y-1 pl-5 text-xs leading-relaxed text-gray-600 break-keep">
                                 ${earlyBirdNote}
-                                <li>부부가 함께 신청하면 각각 10% 할인</li>
-                                <li>풀타임 사역자(목회자·선교사·선교단체 간사)와 그 배우자는 50% 할인</li>
-                                <li>할인은 중복 적용되지 않고, 해당되는 것 중 가장 큰 할인 하나만 적용됩니다.</li>
+                                <li>부부 동반 10% 할인 · 1인 ₩405,000 / $297 · 두 분 합계 ₩810,000 / $594</li>
+                                ${deadlines.length ? `<li>부부 신청 마감 · ${escapeApplyAttribute(deadlines.join(' · '))} (각 미국 태평양 시간 오후 11시 59분)</li>` : ''}
+                                <li>할인은 중복 적용되지 않고, 얼리버드와 부부 할인 중 하나만 적용됩니다.</li>
                             </ul>
 
                             <label class="mt-4 flex cursor-pointer items-start gap-3">
@@ -507,11 +508,15 @@ function renderBasicCourseApply(submitSource, focus) {
                                 <input type="text" name="spouse_name" disabled data-required-when-visible class="w-full rounded-lg border border-amber-200 bg-white px-4 py-3 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-er-accent" placeholder="함께 신청하는 배우자의 성함" id="apply-spouse-name">
                             </div>
 
+                        </div>
+                        <div class="rounded-lg border border-er-accentLight bg-er-base/60 p-4">
+                            <p class="text-sm font-bold text-gray-700">장학금 신청</p>
+                            <p class="mt-1 text-sm break-keep">사역자 반액 장학금과 재정 지원 장학금은 신청 후 검토를 거쳐 결정됩니다.</p>
                             <label class="mt-4 flex cursor-pointer items-start gap-3">
                                 <input type="checkbox" name="is_full_time_ministry" value="yes" aria-controls="basic-course-ministry-details" aria-expanded="false" onchange="toggleApplyDetails(this, 'basic-course-ministry-details')" class="mt-0.5 h-4 w-4 shrink-0 accent-er-green">
                                 <span>
-                                    <span class="block text-sm font-bold text-gray-700 break-keep">풀타임 사역자 또는 그 배우자에 해당합니다</span>
-                                    <span class="mt-1 block text-xs leading-relaxed text-gray-500 break-keep">목회자, 선교사, 선교단체 간사 등 풀타임 사역자 본인 또는 배우자께서는 체크해 주세요.</span>
+                                    <span class="block text-sm font-bold text-gray-700 break-keep">사역자 반액 장학금을 신청합니다</span>
+                                    <span class="mt-1 block text-xs leading-relaxed text-gray-500 break-keep">풀타임 사역자(목회자·선교사·선교단체 간사)와 배우자가 신청할 수 있습니다. 승인 시 정가의 50%를 지원하며 본인 부담금은 ₩225,000 / $165입니다.</span>
                                 </span>
                             </label>
                             <div id="basic-course-ministry-details" class="mt-4 hidden" aria-hidden="true">
@@ -524,7 +529,7 @@ function renderBasicCourseApply(submitSource, focus) {
                             <label class="flex cursor-pointer items-start gap-3">
                                 <input type="checkbox" name="is_scholarship_request" value="yes" aria-controls="basic-course-scholarship-details" aria-expanded="false" onchange="toggleApplyDetails(this, 'basic-course-scholarship-details')" class="mt-0.5 h-4 w-4 shrink-0 accent-er-green">
                                 <span>
-                                    <span class="block text-sm font-bold text-er-dark break-keep">재정적인 어려움이 있어 장학을 신청합니다</span>
+                                    <span class="block text-sm font-bold text-er-dark break-keep">재정 지원 장학금을 신청합니다</span>
                                     <span class="mt-1 block text-xs leading-relaxed text-er-primary break-keep">재정 때문에 수강을 망설이지 않으셔도 됩니다. 편하게 상황을 나눠 주세요.</span>
                                 </span>
                             </label>
@@ -581,9 +586,9 @@ function renderBasicCourseApply(submitSource, focus) {
                                     <label for="apply-payment-preference" class="mb-2 block text-sm font-bold text-gray-700">희망 결제수단</label>
                                     <select name="payment_preference" required class="w-full rounded-lg border border-gray-200 bg-white px-4 py-3 text-gray-700 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-er-accent" id="apply-payment-preference">
                                         <option value="" disabled selected>선택해 주세요</option>
-                                        <option value="kr_bank">한국 원화 계좌이체 · ₩450,000</option>
-                                        <option value="zelle">미국 Zelle · $330</option>
-                                        <option value="venmo">미국 Venmo · $330</option>
+                                        <option value="kr_bank">한국 원화 계좌이체 · 정가 ₩450,000</option>
+                                        <option value="zelle">미국 Zelle · 정가 $330</option>
+                                        <option value="venmo">미국 Venmo · 정가 $330</option>
                                     </select>
                                 </div>
                             </div>
@@ -1079,7 +1084,7 @@ function renderThankYou(payload = null) {
                     <h2 class="mb-3 text-xl font-bold text-er-dark">기본과정 신청이 접수되었습니다</h2>
                     ${receiptHtml}
                     <p class="text-sm leading-relaxed text-er-primary break-keep">
-                        ${receipt?.warning ? '메일 발송 확인 후 결제 안내를 받으실 수 있습니다.' : '신청 접수와 결제 안내가 담긴 메일을 확인해 주세요.'} 한국은 원화, 해외는 USD 기준으로 안내하며, 사역자 항목에 체크하신 경우 50% 할인이 적용됩니다.<br>
+                        ${receipt?.warning ? '메일 발송 확인 후 결제 안내를 받으실 수 있습니다.' : '신청 접수와 결제 안내가 담긴 메일을 확인해 주세요.'} 한국은 원화, 해외는 USD 기준으로 안내하며, 사역자 반액 장학금 또는 재정 지원 장학금을 신청하신 경우에는 심사 결과와 최종 금액을 안내받은 뒤 납부해 주세요.<br>
                         담당자가 결제 내역과 수강 가능 여부를 확인한 뒤 등록을 확정하고, <strong>강의계획안과 자기관찰보고서 작성 안내</strong>를 보내드립니다. 메일이 보이지 않으면 스팸함을 확인하거나 <a href="mailto:json@er-coaching.com" class="underline">json@er-coaching.com</a>으로 문의해 주세요.
                     </p>
                     <div class="mt-8 grid gap-3">

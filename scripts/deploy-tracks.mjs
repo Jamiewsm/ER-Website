@@ -47,6 +47,7 @@ export const SITE_OVERLAY_GLOBS = [
   'js/strings.js',
   'js/sections/**',
   'images/**',
+  'insights/**',
   'assets/er-social-share-landing.jpg',
   'assets/er-visual/home-*.webp',
   'assets/er-visual/hosts/*.png',

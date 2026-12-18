@@ -128,6 +128,7 @@ function renderSupport() {
                 <p>ER은 목회자와 선교사, 사역자와 사모님, 그리고 그 가족이 비용 때문에 배움을 포기하지 않도록 수강료의 절반을 지원해 왔습니다. 형편이 특히 어려운 분께는 전액을 지원하기도 했습니다.</p>
                 <p>이 배움의 자리를 다음 한 사람에게도 열어 두고 싶습니다. 그분이 하나님 앞에서 자신을 돌아보고, 사랑하는 가족과 이웃을 새로운 마음으로 만날 수 있도록 함께해 주세요.</p>
                 <div class="sign">ER 드림</div>
+                <a class="textlink" href="#scholarship_news">장학 사역 소식 보기 →</a><br>
                 <button class="textlink" onclick="scrollToScholarshipSection('scholarship-giving-panel')">장학 후원하기 ↓</button></div></section>
         <section class="gift" id="scholarship-giving-panel" tabindex="-1"><div class="wrap">
                 <div class="tag">장학금으로 함께하기</div><h2>한 사람의 8주를 함께해 주세요</h2>
@@ -141,7 +142,7 @@ function renderSupport() {
             </details>
             <details>
                 <summary>전액 장학도 받을 수 있나요?</summary>
-                <p>목회자·선교사·사역자·사모와 그 가족에게 모든 프로그램·상담·코칭 비용의 절반을 반액 장학으로 지원합니다. 경제적 어려움이 큰 분께 전액을 지원한 사례가 있습니다. 참여를 희망하는 과정과 상황을 알려 주시면 등록 전에 지원 가능 여부와 비용을 안내드립니다.</p>
+                <p>목회자·선교사·사역자·사모와 그 가족은 모든 프로그램·상담·코칭 비용의 절반을 지원하는 반액 장학금을 신청할 수 있습니다. 신청 후 검토를 거쳐 지원 여부를 안내합니다. 경제적 어려움이 큰 분께 전액을 지원한 사례가 있습니다. 참여를 희망하는 과정과 상황을 알려 주시면 등록 전에 지원 가능 여부와 비용을 안내드립니다.</p>
             </details>
             <details>
                 <summary>후원금이 어떻게 쓰였는지 알 수 있나요?</summary>
@@ -152,6 +153,7 @@ function renderSupport() {
                 <p>${escapeHtml(receiptNotice)}</p>
             </details>
             <div class="help"><a class="textlink" href="mailto:hello@er-coaching.com">후원 문의 · hello@er-coaching.com</a>
+                <a class="textlink" href="/insights/share/?card=scholarship">후원 카드 만들기</a>
                 <button class="textlink" onclick="shareScholarshipPage()">후원 페이지 공유하기</button></div>
             <p id="scholarship-share-status" role="status"></p>
             <div class="help"><span>장학 지원이 필요하신가요?</span><a class="textlink" target=_blank rel=noopener href="/#apply?track=ministry">사역자 장학 신청 안내 ↗</a></div>

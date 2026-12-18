@@ -210,10 +210,15 @@ test('all seminar fees and travel terms agree on home, comparison and detail pag
   assert.ok(home.includes('4주 부모교육 워크숍'));
 });
 
-test('home distinguishes cumulative attendance, completed cohorts and ongoing training', () => {
+test('home distinguishes cumulative attendance, annual cohorts and ongoing training', () => {
   const html = app().context.renderHome();
   assert.match(html, /500명 이상[\s\S]*누적 참여/);
-  assert.match(html, /3개 기수[\s\S]*기본과정 수료[\s\S]*2026년/);
+  assert.match(html, /11개 기수[\s\S]*2026년 운영/);
+  assert.match(html, /에니어그램 기본과정 · 3개월<\/p>\s*<strong>5개 기수/);
+  assert.match(html, /심화과정 101 · 10주<\/p>\s*<strong>4개 기수<\/strong>\s*<small>진행 중인 기수 포함/);
+  assert.match(html, /심화과정 201 · 10주<\/p>\s*<strong>1개 기수/);
+  assert.match(html, /코치 트레이닝 · 1년<\/p>\s*<strong>1개 기수<\/strong>\s*<small>첫 기수 마무리 중/);
+  assert.match(html, /2027년 8주 기본과정 보기/);
   assert.match(html, /21명[\s\S]*심화·코치 훈련 참여 중[\s\S]*2026년 12월 기준/);
   assert.doesNotMatch(html, /전문가 경험|10년\+|10년 이상/);
   const hosts = html.match(/class="seminar-track">\s*<ul>(.*?)<\/ul>\s*<ul aria-hidden="true">(.*?)<\/ul>/);
@@ -275,4 +280,33 @@ test('changing personal service updates the submission and preserves user-writte
   assert.equal(form.dataset.applyFocus, 'coaching_single');
   assert.equal(form.dataset.submitSource, 'paid:coaching_single');
   assert.equal(message.value, '직접 쓴 내용');
+});
+
+test('homepage offer follows the enrollment and discount cutoffs in the course catalog', () => {
+  const {context, clock} = app({open: true});
+  const spring = context.window.ERProgramCatalog.getNextBasicCourseCohort();
+  const offer = () => context.renderHome().match(/<aside class="er-enrollment">([\s\S]*?)<\/aside>/)[1];
+  clock.now = Date.parse(spring.earlyBirdEnd);
+  assert.match(offer(), /1월 10일까지 10% 할인/);
+  clock.now++;
+  assert.doesNotMatch(offer(), /10%/);
+  assert.match(offer(), /focus=enneagram_basic_spring/);
+  clock.now = Date.parse(spring.recruitmentEnd) + 1;
+  assert.match(offer(), /focus=enneagram_basic_summer/);
+  assert.doesNotMatch(offer(), /봄반|10%/);
+  clock.now = Date.parse('2028-01-01');
+  assert.doesNotMatch(offer(), /수강 신청|10%/);
+});
+
+test('ministry scholarship alone requests review without triggering automatic half price', async () => {
+  const a = app({open:true});
+  await a.submit({
+    phone:'000', category:'성경적 에니어그램 기본과정', cohort_key:'enneagram_basic_2027_02',
+    payment_region:'KR', payment_preference:'kr_bank', covenant_agree:'on',
+    is_full_time_ministry:'yes', ministry_context:'교회 사역'
+  }, 'enneagram_basic_spring');
+  const message = a.requests[0].payload.message;
+  assert.match(message, /^사역자 반액 장학 신청: 희망$/m);
+  assert.match(message, /^장학 신청: 희망$/m);
+  assert.doesNotMatch(message, /전임 사역자 및 사모: 해당/);
 });
