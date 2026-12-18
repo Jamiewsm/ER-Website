@@ -35,7 +35,7 @@ test('prototype property names cannot select a focus configuration', () => {
   const app = renderer();
   for (const focus of ['__proto__', 'constructor', 'toString']) {
     const html = app.renderApply({ focus });
-    assert.match(html, /상담 및 코칭 신청/);
+    assert.match(html, /개인·가정 상담 신청/);
     assert.match(html, /data-submit-source="paid"/);
     assert.doesNotMatch(html, /undefined/);
   }

@@ -91,3 +91,18 @@ test('sharing still supports clipboard fallback and quiet native-share cancellat
   await context.shareScholarshipPage();
   assert.equal(shareStatus.textContent, '');
 });
+
+test('copy uses the displayed destination and explains manual copying if blocked', async () => {
+  const { context } = createApp();
+  const status = { textContent: '' };
+  const transfer = { querySelector: selector => selector === 'strong' ? { textContent: 'displayed-address' } : status };
+  const button = { closest: () => transfer };
+  let copied;
+  context.navigator.clipboard = { writeText: async text => { copied = text; } };
+  await context.copyScholarshipAddress(button);
+  assert.equal(copied, 'displayed-address');
+  assert.match(status.textContent, /복사했습니다/);
+  context.navigator.clipboard = undefined;
+  await context.copyScholarshipAddress(button);
+  assert.match(status.textContent, /직접 선택/);
+});

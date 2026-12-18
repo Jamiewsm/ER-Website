@@ -237,10 +237,42 @@ test('coach profile separates general counseling from scholarship applications',
   assert.match(html, /href="\/#support"/);
 });
 
-test('type guide shows all nine paths and only links to available details', () => {
+test('each public type has a scene, practice and basic course invitation without deep lesson content', () => {
   const {context} = app();
   vm.runInContext(read('js/sections/types-guide.js'), context);
   const html = context.renderTypesGuide();
-  assert.equal(html.match(/>회복의 길</g).length, 9);
-  assert.deepEqual([...html.matchAll(/onclick="openTypeDetail\((\d+)\)"/g)].map(m => m[1]), ['1']);
+  assert.equal(html.match(/onclick="selectTypeScene/g).length, 9);
+  assert.doesNotMatch(html, /openTypeDetail/);
+  const panels = new Set();
+  for (let index = 0; index < 9; index++) {
+    const panel = context.typeScenePanel(index);
+    assert.match(panel, /<blockquote>“.+”<\/blockquote>/);
+    assert.match(panel, /오늘 해볼 한 가지/);
+    assert.match(panel, /href="\/basic-course"/);
+    assert.match(panel, /<h2>에니어그램 기본과정 8주<\/h2>/);
+    assert.match(panel, /정원 8명.*매주 1:1 멘토링/);
+    panels.add(panel.match(/<p>([^<]+[?])<\/p>/)[1]);
+  }
+  assert.equal(panels.size, 9);
+});
+
+test('unfocused inquiries require a choice and cross-link without preselecting an offer', () => {
+  const {context} = app();
+  for (const track of ['paid', 'org']) {
+    const html = context.renderApply({track});
+    assert.match(html, /<option value="" selected disabled>/);
+    assert.match(html, new RegExp('href="/#apply[?]track=' + (track === 'paid' ? 'org' : 'paid') + '"'));
+  }
+});
+
+test('changing personal service updates the submission and preserves user-written text', () => {
+  const {context} = app();
+  context.document.getElementById('counseling-intro').remove = () => {};
+  const message = {value: '직접 쓴 내용', defaultValue: '기본 안내'};
+  const form = {dataset: {applyFocus: 'couple'}, elements: {message}};
+  const option = {dataset: {service: 'coaching_single', message: '개인 코칭'}};
+  context.changeCounselingSelection({form, selectedOptions: [option]});
+  assert.equal(form.dataset.applyFocus, 'coaching_single');
+  assert.equal(form.dataset.submitSource, 'paid:coaching_single');
+  assert.equal(message.value, '직접 쓴 내용');
 });

@@ -10,7 +10,9 @@ function handleApplyFormSubmit(event) {
     const selectedTopic = form.elements?.category?.selectedOptions?.[0]?.dataset.focus;
     const focus = normalizeApplyFocus(selectedTopic || form.dataset.applyFocus);
     const source = form.dataset.submitSource || 'paid';
-    const submitSource = selectedTopic ? buildApplySubmitSource('org', focus, source.split(':')[2]) : source;
+    const submitSource = selectedTopic
+        ? buildApplySubmitSource('org', focus, form.dataset.attribution || source.split(':')[2])
+        : source;
     return handleApplySubmit(event, submitSource, focus ? { focus } : undefined);
 }
 
@@ -256,33 +258,58 @@ function isOrganizationProgramFocus(focus) {
     return Object.hasOwn(organizationPrograms, focus);
 }
 
-function renderOrganizationProgramApply(submitSource, focus) {
+function applicationSwitch(isOrganization) {
+    return isOrganization
+        ? `<div class="journey-switch">나와 가족을 위한 상담을 찾으시나요? <a href="/#apply?track=paid">개인·가정 상담 신청 →</a></div>`
+        : `<div class="journey-switch">교회나 기관에서 강사를 초청하시나요? <a href="/#apply?track=org">기관 세미나 개최 문의 →</a></div>`;
+}
+
+function changeCounselingSelection(select) {
+    const form = select.form;
+    const option = select.selectedOptions[0];
+    if (!option) return;
+    const message = form.elements.message;
+    // Never overwrite a visitor's edits when switching services.
+    if (message.value === message.defaultValue) {
+        message.value = message.defaultValue = option.dataset.message || '';
+    }
+    const focus = normalizeApplyFocus(option.dataset.service);
+    form.dataset.applyFocus = focus;
+    form.dataset.submitSource = buildApplySubmitSource('paid', focus, form.dataset.attribution);
+    document.getElementById('counseling-title').textContent = '개인·가정 상담 신청';
+    document.getElementById('counseling-description').textContent = option.dataset.description || '본인이나 가족을 위한 상담을 선택해 주세요.';
+    document.getElementById('counseling-intro')?.remove();
+}
+
+function renderOrganizationProgramApply(submitSource, focus, attribution = '') {
     return `
         <div class="parenting-apply-page min-h-screen bg-er-base pb-12">
             <section class="er-hero er-hero--org er-hero--compact">
                 <div class="er-hero-inner">
                     <span class="er-kicker">Seminars</span>
-                    <h1>교회·기관 개최 문의</h1>
-                    <p>교회·선교단체·기독교기관의 요청으로 진행합니다.</p>
+                    <h1>교회·기관 세미나 개최 문의</h1>
+                    <p>교회·선교단체·기독교기관의 요청으로 진행합니다. 강사를 초청할 기관 담당자가 작성해 주세요.</p>
                 </div>
             </section>
+            ${applicationSwitch(true)}
             <div class="mx-auto max-w-2xl px-4 mt-8">
                 <section class="rounded-lg border border-er-accentLight bg-white p-5 shadow-soft sm:p-7">
-                    <h2 class="text-lg font-bold text-er-dark">개최 문의 정보</h2>
+                    <h2 class="text-lg font-bold text-er-dark">교회·기관 개최 문의 정보</h2>
                     <p class="mb-6 mt-2 text-sm leading-relaxed text-er-primary break-keep">
                         담당자 정보를 남겨 주시면 대상·일정·형식을 함께 조율합니다. 기업 팀 교육은 <a href="https://business.er-coaching.com/contact" class="font-bold text-er-green underline">ER Business</a>에서 문의할 수 있습니다.
                     </p>
 
-                    <form id="apply-form" class="space-y-5" data-submit-source="${escapeApplyAttribute(submitSource)}" data-apply-focus="${focus}" onsubmit="handleApplyFormSubmit(event)">
+                    <form id="apply-form" class="space-y-5" data-attribution="${escapeApplyAttribute(attribution)}" data-submit-source="${escapeApplyAttribute(submitSource)}" data-apply-focus="${focus}" onsubmit="handleApplyFormSubmit(event)">
                         <div>
                             <label for="apply-category" class="mb-2 block text-sm font-bold text-gray-700">희망 주제</label>
-                            <select id="apply-category" name="category" required onchange="document.getElementById('seminar-cost').hidden = !this.selectedOptions[0].dataset.focus.endsWith('_seminar')" class="w-full rounded-lg border border-gray-200 bg-gray-50 px-4 py-3">
+                            <select id="apply-category" name="category" required onchange="document.getElementById('seminar-cost').hidden = !(this.selectedOptions[0].dataset.focus || '').endsWith('_seminar')" class="w-full rounded-lg border border-gray-200 bg-gray-50 px-4 py-3">
+                                ${!focus ? '<option value="" selected disabled>개최 주제를 선택해 주세요</option>' : ''}
                                 ${Object.entries(organizationPrograms).map(([key, [label, category]]) => `
                                     <option value="${category}" data-focus="${key}" ${key === focus ? 'selected' : ''}>${label}</option>
                                 `).join('')}
                             </select>
-                            <p id="seminar-cost" ${focus.endsWith('_seminar') ? '' : 'hidden'} class="mt-3 text-sm leading-relaxed text-er-body break-keep">
-                                기관당 2시간 $450 · 4시간 $850<br>대면 교통비 별도 · 사전 협의 후 주최 측 실비 부담
+                            <p id="seminar-cost" ${!focus || focus.endsWith('_seminar') ? '' : 'hidden'} class="mt-3 text-sm leading-relaxed text-er-body break-keep">
+                                세미나 기관당 2시간 $450 · 4시간 $850<br>대면 교통비 별도 · 사전 협의 후 주최 측 실비 부담
                             </p>
                         </div>
 
@@ -827,8 +854,8 @@ function renderApply(payload = null) {
     const applyAttribution = fromTest ? 'test' : (fromChildTypeTest ? 'child_type_test' : (payload?.apply_source || ''));
     const submitSource = buildApplySubmitSource(track, focus, applyAttribution);
     if (track === 'org') {
-        const organizationFocus = isOrganizationProgramFocus(focus) ? focus : 'church';
-        return renderOrganizationProgramApply(buildApplySubmitSource('org', organizationFocus, applyAttribution), organizationFocus);
+        const organizationFocus = isOrganizationProgramFocus(focus) ? focus : '';
+        return renderOrganizationProgramApply(buildApplySubmitSource('org', organizationFocus, applyAttribution), organizationFocus, applyAttribution);
     }
     if (isParentingWorkshopFocus(focus)) {
         return renderParentingWorkshopApply(submitSource);
@@ -846,14 +873,14 @@ function renderApply(payload = null) {
             ? '후원·협력 문의'
             : isMinistryTrack
                 ? '반액 장학 신청'
-                : '상담 및 코칭 신청'
+                : '개인·가정 상담 신청'
     );
     const trackDesc = childResultFocus?.desc || selectedFocus?.desc || (
         isSupportTrack
             ? '후원 및 협력 관련 문의를 남겨 주세요.'
             : isMinistryTrack
                 ? '목회자·선교사·사역자·사모와 그 가족을 위한 반액 장학 신청입니다.'
-                : '희망하는 세션을 선택하고 연락처를 남겨 주세요.'
+                : '본인이나 가족을 위한 상담과 코칭을 신청하는 곳입니다.'
     );
 
     const categoryOptions = isSupportTrack
@@ -861,10 +888,11 @@ function renderApply(payload = null) {
         : isMinistryTrack
             ? ['목회자 사역지원 신청', '선교사 사역지원 신청', '긴급 지원 요청', '기타 사역지원 문의']
             : getPaidApplyCategoryOptions();
-    const defaultPaidCategory = '테스트 결과지 해석상담 ($50)';
+    const serviceByCategory = new Map(Object.entries(focusConfig).map(([key, service]) => [service.category, { key, ...service }]));
+    const allowServiceChange = !isMinistryTrack && !fromTest && !fromChildTypeTest;
     const selectedCategory = selectedFocus && categoryOptions.includes(selectedFocus.category)
         ? selectedFocus.category
-        : (categoryOptions[0] || defaultPaidCategory);
+        : (allowServiceChange ? '' : categoryOptions[0]);
     const seededMessage = (fromTest || fromChildTypeTest) && testSummary
         ? `${testSummary}\n${selectedFocus?.message || '유형(Typing) 상담 신청합니다.'}`
         : (selectedFocus?.message || '');
@@ -892,31 +920,40 @@ function renderApply(payload = null) {
             <section class="er-hero er-hero--apply er-hero--compact">
                 <div class="er-hero-inner">
                     <span class="er-kicker">Application</span>
-                    <h1>${trackTitle}</h1>
-                    <p>${trackDesc}</p>
+                    <h1 id="counseling-title">${trackTitle}</h1>
+                    <p id="counseling-description">${trackDesc}</p>
                 </div>
             </section>
+            ${isMinistryTrack ? '' : applicationSwitch(false)}
             <div class="max-w-2xl mx-auto mt-8 px-4">
                 
                 <div class="bg-white rounded-3xl shadow-card floating-card p-8 md:p-10 animate-fade-in-up border border-white/40" style="animation-delay: 0.1s;">
                     ${bannerTitle ? `
-                        <div class="mb-6 p-4 rounded-2xl border border-er-accent/30 bg-er-accent/10">
+                        <div id="counseling-intro" class="mb-6 p-4 rounded-2xl border border-er-accent/30 bg-er-accent/10">
                             <p class="text-sm font-bold text-er-dark mb-1">${bannerTitle}</p>
                             <p class="text-xs text-gray-600 break-keep">${bannerBody}</p>
                         </div>
                     ` : ''}
 
-                    <form id="apply-form" class="space-y-6" data-submit-source="${escapeApplyAttribute(submitSource)}" data-apply-focus="${escapeApplyAttribute(focus || '')}" onsubmit="handleApplyFormSubmit(event)">
+                    <form id="apply-form" class="space-y-6" data-attribution="${escapeApplyAttribute(applyAttribution)}" data-submit-source="${escapeApplyAttribute(submitSource)}" data-apply-focus="${escapeApplyAttribute(focus || '')}" onsubmit="handleApplyFormSubmit(event)">
                         
                         <div>
                             <label for="apply-category" class="block text-sm font-bold text-gray-700 mb-2">희망하는 세션</label>
                             <div class="relative">
-                                <select name="category" class="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 appearance-none focus:ring-2 focus:ring-er-accent focus:border-transparent outline-none transition-all text-gray-600" id="apply-category">
-                                    ${categoryOptions.map((opt) => `<option ${opt === selectedCategory ? 'selected' : ''}>${opt}</option>`).join('')}
+                                <select name="category" class="w-full bg-gray-50 border border-gray-200 rounded-xl py-3 px-4 appearance-none focus:ring-2 focus:ring-er-accent focus:border-transparent outline-none transition-all text-gray-600" id="apply-category" required
+                                    ${allowServiceChange ? 'onchange="changeCounselingSelection(this)"' : ''}>
+                                    ${!selectedCategory ? '<option value="" selected disabled>상담 종류를 선택해 주세요</option>' : ''}
+                                    ${categoryOptions.map(opt => {
+                                        const service = serviceByCategory.get(opt);
+                                        const data = allowServiceChange && service
+                                            ? `data-service="${service.key}" data-description="${escapeApplyAttribute(service.desc)}" data-message="${escapeApplyAttribute(service.message)}"`
+                                            : '';
+                                        return `<option ${opt === selectedCategory ? 'selected' : ''} ${data}>${opt}</option>`;
+                                    }).join('')}
                                 </select>
                                 <div class="absolute right-4 top-3.5 text-gray-400 pointer-events-none"><i class="fas fa-chevron-down"></i></div>
                             </div>
-                            ${!isSupportTrack && !isMinistryTrack ? '<p class="mt-2 text-xs leading-relaxed text-er-muted">기존 검사 결과는 해석상담($50), 인터뷰로 유형을 확인하려면 유형 상담($100)을 선택하세요.<br> <a href="/#apply?track=paid&focus=enneagram_basic" class="font-bold text-er-green underline underline-offset-2">기본과정 기수 신청</a></p>' : ''}
+                            ${!isSupportTrack && !isMinistryTrack ? '<p class="mt-2 text-xs leading-relaxed text-er-muted"><a class="underline" href="/#programs?tab=individual">상담 종류와 비용 비교하기</a>　 <a href="/#apply?track=paid&focus=enneagram_basic" class="font-bold text-er-green underline underline-offset-2">기본과정 기수 신청</a></p>' : ''}
                         </div>
                         <div>
                             <label for="apply-name" class="block text-sm font-bold text-gray-700 mb-2">이름</label>
@@ -967,8 +1004,8 @@ function renderApply(payload = null) {
                             <input type="hidden" name="turnstile_token" value="" id="apply-turnstile-token">
                         </div>
                         
-                        <button id="apply-submit-btn" type="submit" class="w-full py-4 bg-er-dark text-white rounded-xl font-bold shadow-lg hover:bg-gray-800 transition-all hover:-translate-y-1">
-                            신청하기
+                        <button id="apply-submit-btn" type="submit" data-default-label="${isMinistryTrack ? '반액 장학 신청하기' : '상담 신청하기'}" class="w-full py-4 bg-er-dark text-white rounded-xl font-bold shadow-lg hover:bg-gray-800 transition-all hover:-translate-y-1">
+                            ${isMinistryTrack ? '반액 장학 신청하기' : '상담 신청하기'}
                         </button>
                         <p id="apply-submit-status" class="hidden text-sm leading-relaxed break-keep" role="status" aria-live="polite"></p>
                     </form>

@@ -1,5 +1,5 @@
 /* Public landing pages use the same photo treatment as the in-app menu. */
-.cover-theology { --cover: url('/assets/er-visual/home-menu-candles.webp'); }
+.cover-theology { --cover: url('/assets/er-visual/home-menu-study.webp'); }
 .cover-faith { --cover: url('/assets/er-visual/home-menu-window.webp'); }
 .cover-cert { --cover: url('/assets/er-visual/home-menu-study.webp'); }
 .cover-basic { --cover: url('/assets/er-visual/basic-course-hero.webp'); }
@@ -120,4 +120,19 @@
   .menu-cover .lead, .menu-note { font-size: .95rem; }
   .menu-actions { width: 100%; gap: .5rem; }
   .menu-actions a { flex: 1 1 12rem; font-size: .9rem; padding-inline: .65rem; }
+}
+
+.menu-cover.cover-theology {
+  background: linear-gradient(90deg,#f9f6ec 34%,transparent 73%,#f9f6ec33),
+    var(--cover) right 48%/66% auto no-repeat, #f9f6ec;
+}
+.menu-cover.cover-theology h1 { color: #193e32; }
+.menu-cover.cover-theology .lead { color: #374b3e; }
+.menu-cover.cover-theology .crumb { color: #795936; }
+@media (max-width: 850px) {
+  .menu-cover.cover-theology {
+    background: linear-gradient(0deg,#faf7ed 0%,#faf7edf7 32%,transparent 72%,#faf7ed35),
+      var(--cover) center 50%/cover;
+  }
+  .menu-cover.cover-theology > div { min-height: 360px; padding: 170px 0 28px; justify-content: flex-end; }
 }

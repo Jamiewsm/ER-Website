@@ -25,7 +25,7 @@ const staticPages = [
 test('shared site-header CSS and partial exist', () => {
   assert.equal(existsSync(join(root, 'css/site-header.css')), true);
   assert.equal(existsSync(join(root, 'partials/site-header.html')), true);
-  assert.match(partial, /관계·부부 소개/);
+  assert.match(partial, /상담·코칭 안내/);
   assert.match(partial, /사역팀 팀워크 소개/);
   assert.match(partial, /parenting-workshop/);
   assert.match(partial, /에니어그램 교육/);
@@ -37,7 +37,7 @@ test('static pages include synced site header markers and full menus', () => {
     assert.match(html, /<!-- ER_SITE_HEADER_BEGIN -->/, file);
     assert.match(html, /<!-- ER_SITE_HEADER_END -->/, file);
     assert.match(html, /class="site-header"/, file);
-    assert.match(html, /관계·부부/, file);
+    assert.match(html, /상담·코칭/, file);
     assert.match(html, /교회·사역/, file);
     assert.match(html, /Parenting/, file);
     assert.match(html, /id="content"/, file);
@@ -55,7 +55,7 @@ test('sync-site-header --check reports no drift', () => {
 
 test('SPA couple and church menus follow parenting-style journey structure', () => {
   assert.match(indexHtml, /id="desktop-nav-couple"/);
-  assert.match(indexHtml, /관계·부부 소개/);
+  assert.match(indexHtml, /상담·코칭 안내/);
   assert.match(indexHtml, /focus: 'couple'/);
   assert.match(indexHtml, /focus: 'result_consult'/);
   assert.match(indexHtml, /focus: 'recovery_journey_8'/);
