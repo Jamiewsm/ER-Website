@@ -102,6 +102,8 @@ test('Business links are explicit handoffs, not internal service tabs', () => {
   }
   const churchPage = context.renderPrograms();
   assert.match(churchPage, /사역팀 팀워크/);
+  assert.match(churchPage, /일정·대상 협의/);
+  assert.doesNotMatch(churchPage, /회기 구성 선택|회기별 운영|4회·8회 패키지/);
   assert.doesNotMatch(churchPage, /tab-individual|관계·부부 코칭과 사역팀/);
   assert.doesNotMatch(programsSource, /교인을 위한 부모교육·부부 세미나는/);
   assert.doesNotMatch(programsSource, /href="\/parenting-seminar"/);

@@ -206,12 +206,13 @@ function renderPrograms() {
     const page = getProgramPageData(state.currentPayload?.tab || state.programFilter);
     state.programFilter = page.filterType;
     const { selected } = page;
+    const isSeminar = page.filterType === 'church';
 
     return `
         <div class="bg-er-base min-h-screen">
             <section class="er-hero" data-program="${page.filterType}">
                 <div class="er-hero-inner">
-                    <span class="er-kicker" id="program-kicker">${page.filterType === 'church' ? 'Ministry Teams' : 'Relationships'}</span>
+                    <span class="er-kicker" id="program-kicker">${isSeminar ? 'Ministry Teams' : 'Relationships'}</span>
                     <h2 id="program-hero-title">${selected.heroTitle}</h2>
                     <p id="program-hero-lead">${selected.heroLead}</p>
                 </div>
@@ -235,24 +236,24 @@ function renderPrograms() {
                         <div class="bg-er-surface p-6 md:p-8 rounded-3xl text-center shadow-soft relative group floating-card border border-er-sand/50">
                             <div class="absolute top-1/2 -right-4 hidden md:block text-gray-200 z-10"><i class="fas fa-chevron-right text-xl"></i></div>
                             <div class="w-12 h-12 bg-er-base text-er-accent rounded-2xl flex items-center justify-center text-xl mx-auto mb-4 group-hover:scale-110 transition-transform"><i class="far fa-file-alt"></i></div>
-                            <h4 class="font-bold text-base mb-1">1. 신청서 작성</h4>
-                            <p class="text-xs text-gray-500 break-keep">현재 상황과 니즈를 파악합니다.</p>
+                            <h4 class="font-bold text-base mb-1">${isSeminar ? '1. 개최 문의' : '1. 신청서 작성'}</h4>
+                            <p class="text-xs text-gray-500 break-keep">${isSeminar ? '담당자 연락처와 희망 일정을 남겨 주세요.' : '현재 상황과 니즈를 파악합니다.'}</p>
                         </div>
                         <div class="bg-er-surface p-6 md:p-8 rounded-3xl text-center shadow-soft relative group floating-card border border-er-sand/50">
                             <div class="absolute top-1/2 -right-4 hidden md:block text-gray-200 z-10"><i class="fas fa-chevron-right text-xl"></i></div>
                             <div class="w-12 h-12 bg-er-base text-er-accent rounded-2xl flex items-center justify-center text-xl mx-auto mb-4 group-hover:scale-110 transition-transform"><i class="far fa-comments"></i></div>
-                            <h4 class="font-bold text-base mb-1">2. 사전 인터뷰</h4>
-                            <p class="text-xs text-gray-500 break-keep">코치와 상담을 통해 방향을 설정합니다.</p>
+                            <h4 class="font-bold text-base mb-1">${isSeminar ? '2. 일정·대상 협의' : '2. 사전 인터뷰'}</h4>
+                            <p class="text-xs text-gray-500 break-keep">${isSeminar ? '대상과 인원에 맞춰 진행 시간과 주제를 정합니다.' : '코치와 상담을 통해 방향을 설정합니다.'}</p>
                         </div>
                         <div class="bg-er-surface p-6 md:p-8 rounded-3xl text-center shadow-soft group floating-card border border-er-sand/50">
                             <div class="w-12 h-12 bg-er-base text-er-accent rounded-2xl flex items-center justify-center text-xl mx-auto mb-4 group-hover:scale-110 transition-transform"><i class="fas fa-chalkboard-teacher"></i></div>
-                            <h4 class="font-bold text-base mb-1">3. ${page.filterType === 'church' ? '세미나 진행' : '코칭/강의'}</h4>
-                            <p class="text-xs text-gray-500 break-keep">맞춤형 커리큘럼으로 진행됩니다.</p>
+                            <h4 class="font-bold text-base mb-1">3. ${isSeminar ? '세미나 진행' : '코칭/강의'}</h4>
+                            <p class="text-xs text-gray-500 break-keep">${isSeminar ? '사역팀의 소통과 역할 분담, 갈등을 다룹니다.' : '맞춤형 커리큘럼으로 진행됩니다.'}</p>
                         </div>
                     </div>
                     <div class="text-center mt-10">
                         <button id="program-primary-cta" onclick="openProgramApply()" class="bg-er-dark text-white px-8 py-3.5 rounded-full font-bold shadow-soft hover:bg-gray-800 hover:-translate-y-0.5 transition-all text-sm w-full sm:w-auto">
-                            ${state.programFilter === 'church' ? '사역팀 세미나 개최 문의' : '부부 상담·코칭 신청'}
+                            ${isSeminar ? '사역팀 세미나 개최 문의' : '부부 상담·코칭 신청'}
                         </button>
                     </div>
                 </div>
@@ -265,6 +266,7 @@ function renderPrograms() {
                     </a>
                 </aside>
 
+                ${isSeminar ? '' : `
                 <div class="mt-16 rounded-[2rem] bg-er-surface border border-er-sand/60 p-6 md:p-8 shadow-soft animate-fade-in-up">
                     <div class="flex items-center justify-between gap-3 mb-4">
                         <h3 class="text-lg font-bold text-er-dark">가격 및 진행 정책</h3>
@@ -303,6 +305,7 @@ function renderPrograms() {
                         `).join('')}
                     </div>
                 </div>
+                `}
             </div>
         </div>
     `;
