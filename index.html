@@ -69,7 +69,7 @@
     <link rel="stylesheet" href="css/parenting-application.css?v=20260525a" />
     <link rel="stylesheet" href="css/course-application.css?v=20260603a" />
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
-    <link rel="stylesheet" href="css/site-tailwind.css?v=20261219-menu" />
+    <link rel="stylesheet" href="css/site-tailwind.css?v=20261218-visitors" />
     <style>
         body {
             font-family: 'Pretendard Variable', 'Pretendard', sans-serif;
@@ -284,9 +284,9 @@
 </head>
 <body class="antialiased selection:bg-er-accent selection:text-white flex flex-col min-h-screen">
     <nav class="fixed w-full top-0 z-50 transition-all duration-300 bg-white/80 backdrop-blur-md border-b border-gray-100" id="navbar">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16 md:h-20 items-center">
-               <div class="flex items-center cursor-pointer group lg:mr-8" onclick="renderSection('home')">
+               <div class="flex items-center cursor-pointer group shrink-0 lg:mr-4" onclick="renderSection('home')">
                     <img 
                         src="ER-logo-header.png" 
                         alt="ER logo"
@@ -296,7 +296,7 @@
                     >
                </div>
                 
-                <div class="desktop-nav hidden xl:flex space-x-6 items-center">
+                <div class="desktop-nav hidden xl:flex gap-4 items-center">
                     <div class="relative group py-2">
                         <button type="button" onclick="toggleDesktopNav(this)" aria-expanded="false" aria-controls="desktop-nav-er" class="desktop-nav-trigger text-sm font-medium text-gray-500 hover:text-er-dark transition-colors flex items-center gap-1 cursor-pointer">
                             ER 소개
@@ -357,13 +357,13 @@
                     </div>
                     <div class="relative group py-2">
                         <button type="button" onclick="toggleDesktopNav(this)" aria-expanded="false" aria-controls="desktop-nav-couple" class="desktop-nav-trigger text-sm font-medium text-gray-500 hover:text-er-dark transition-colors flex items-center gap-1 cursor-pointer">
-                            관계·부부
+                            상담·코칭
                             <i class="fas fa-chevron-down text-[9px] opacity-60 group-hover:opacity-100 transition"></i>
                         </button>
                         <div id="desktop-nav-couple" class="absolute left-0 top-full hidden pt-3 z-[70] min-w-[17rem]">
                             <div class="rounded-2xl border border-gray-100 bg-white shadow-xl p-2">
                                 <button onclick="renderSection('programs', { tab: 'individual' })" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-er-accentLight/30 transition-colors">
-                                    관계·부부 소개
+                                    상담·코칭 안내
                                     <span class="block text-[11px] font-normal text-gray-400 mt-0.5">개인·가정을 위한 상담과 코칭</span>
                                 </button>
                                 <button onclick="renderSection('apply', { track: 'paid', focus: 'couple', apply_source: 'nav_couple' })" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-er-accentLight/30 transition-colors">부부 상담·코칭</button>
@@ -388,6 +388,7 @@
                                     사역팀 팀워크 소개
                                     <span class="block text-[11px] font-normal text-gray-400 mt-0.5">목사·전도사·평신도 사역자 팀의 소통</span>
                                 </button>
+                                <button onclick="renderSection('apply', { track: 'org' })" class="block w-full text-left px-4 py-2.5 text-sm font-semibold text-er-green">기관 세미나 문의</button>
                                 <a href="/teamwork-seminar" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-er-accentLight/30 transition-colors">사역팀 팀워크 세미나</a>
                                 <button onclick="renderSection('apply', { track: 'org', focus: 'teamwork_seminar', apply_source: 'nav_org' })" class="block w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-700 hover:bg-er-accentLight/30 transition-colors">사역팀 세미나 개최 문의</button>
                                 <div class="my-1 h-px bg-gray-100 mx-3"></div>
@@ -427,15 +428,16 @@
                     <div class="h-4 w-px bg-gray-200 mx-2"></div>
 
                     <button onclick="renderSection('apply', { track: 'paid' })" class="bg-er-green text-white hover:bg-er-greenDark px-6 py-2.5 rounded-full text-sm font-semibold shadow-md hover:shadow-lg transition-all hover:-translate-y-0.5 active:scale-95">
-                        상담 신청
+                        개인 상담 신청
                     </button>
+                    <button onclick="renderSection('apply', { track: 'org' })" class="org-header-link text-sm font-semibold text-er-green whitespace-nowrap">기관 세미나 문의</button>
                     <a id="desktop-auth-btn" href="https://coach.er-coaching.com/education.html" class="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-er-sand px-4 text-sm font-semibold text-er-dark transition-colors hover:bg-er-greenTint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-er-green focus-visible:ring-offset-2">
                         코치/학생 로그인 <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i>
                     </a>
                 </div>
                 
                 <div class="parenting-hide-on-focused xl:hidden flex items-center gap-1.5 sm:gap-3">
-                    <button onclick="renderSection('apply', { track: 'paid' })" aria-label="상담 신청" class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-er-green px-3 text-xs font-bold text-white shadow-sm transition-colors hover:bg-er-greenDark sm:px-4">상담<span class="hidden sm:inline"> 신청</span></button>
+                    <button onclick="renderSection('apply', { track: 'paid' })" aria-label="개인 상담 신청" class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-er-green px-3 text-xs font-bold text-white shadow-sm transition-colors hover:bg-er-greenDark sm:px-4">개인 상담<span class="hidden sm:inline"> 신청</span></button>
                     <a id="mobile-header-auth-btn" href="https://coach.er-coaching.com/education.html" class="inline-flex min-h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-er-greenTint px-3 text-[11px] font-bold leading-tight text-er-dark transition-colors hover:bg-er-sand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-er-green focus-visible:ring-offset-2 sm:px-3.5 sm:text-xs" aria-label="코치/학생 로그인">코치/학생 로그인</a>
                     <button id="mobile-menu-toggle" type="button" onclick="toggleMobileMenu()" class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-gray-600 transition-colors hover:bg-er-greenTint hover:text-er-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-er-green focus-visible:ring-offset-2" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-menu">
                         <i class="fas fa-bars text-xl" aria-hidden="true"></i>
@@ -448,7 +450,8 @@
         <div id="mobile-menu" class="hidden xl:hidden fixed w-full left-0 z-[48] top-16 md:top-20 max-h-[calc(100dvh-4rem)] md:max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-y-contain border-b border-er-accentLight shadow-xl">
             <div class="px-4 py-4 space-y-1">
                 <a id="mobile-auth-btn" href="https://coach.er-coaching.com/education.html" class="flex min-h-11 w-full items-center justify-between rounded-xl px-4 py-2.5 text-sm font-semibold text-er-dark transition-colors hover:bg-er-accentLight/30">코치/학생 로그인 <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i></a>
-                <button onclick="renderSection('apply', { track: 'paid' })" class="block w-full text-center px-4 py-3 mt-1 text-sm font-bold bg-er-green text-white rounded-xl shadow-sm hover:bg-er-greenDark transition-colors">상담 신청</button>
+                <button onclick="renderSection('apply', { track: 'paid' })" class="block w-full text-center px-4 py-3 mt-1 text-sm font-bold bg-er-green text-white rounded-xl shadow-sm hover:bg-er-greenDark transition-colors">개인 상담 신청</button>
+                <button onclick="renderSection('apply', { track: 'org' })" class="block w-full text-center px-4 py-3 mt-1 text-sm font-bold text-er-green border border-er-green rounded-xl">기관 세미나 문의</button>
                 <div class="h-px bg-gray-100 my-2"></div>
 
                 <nav class="mobile-nav-accordion" aria-label="모바일 메뉴">
@@ -489,11 +492,11 @@
                     </div>
 
                     <button type="button" class="mobile-nav-trigger" aria-expanded="false" aria-controls="mobile-nav-couple" onclick="toggleMobileNavGroup('mobile-nav-couple', this)">
-                        <span>관계·부부</span>
+                        <span>상담·코칭</span>
                         <i class="fas fa-chevron-down mobile-nav-chevron" aria-hidden="true"></i>
                     </button>
                     <div id="mobile-nav-couple" class="mobile-nav-panel hidden" aria-hidden="true">
-                        <button type="button" onclick="renderSection('programs', { tab: 'individual' })" class="mobile-nav-link">관계·부부 소개</button>
+                        <button type="button" onclick="renderSection('programs', { tab: 'individual' })" class="mobile-nav-link">상담·코칭 안내</button>
                         <button type="button" onclick="renderSection('apply', { track: 'paid', focus: 'couple', apply_source: 'nav_couple' })" class="mobile-nav-link">부부 상담·코칭</button>
                         <button type="button" onclick="renderSection('apply', { track: 'paid', focus: 'result_consult', apply_source: 'nav_couple' })" class="mobile-nav-link">결과지 해석상담</button>
                         <button type="button" onclick="renderSection('apply', { track: 'paid', focus: 'recovery_journey_8', apply_source: 'nav_couple' })" class="mobile-nav-link">회복 코칭 프로그램</button>
@@ -716,7 +719,7 @@
                     <a href="/christian-enneagram/" class="inline-flex min-h-11 items-center px-2 hover:text-er-greenDark">기독교 에니어그램 안내</a>
                     <button type="button" onclick="renderSection('test')" class="hover:text-er-dark transition-colors">유형검사</button>
                     <button type="button" onclick="renderSection('parenting')" class="font-semibold text-er-dark hover:text-er-accent transition-colors">Parenting</button>
-                    <button type="button" onclick="renderSection('programs', { tab: 'individual' })" class="hover:text-er-dark transition-colors">관계·부부</button>
+                    <button type="button" onclick="renderSection('programs', { tab: 'individual' })" class="hover:text-er-dark transition-colors">상담·코칭</button>
                     <button type="button" onclick="renderSection('programs', { tab: 'church' })" class="hover:text-er-dark transition-colors">사역팀 팀워크</button>
                     <a href="https://business.er-coaching.com/" class="hover:text-er-dark transition-colors">기업·팀 <span aria-hidden="true">↗</span></a>
                     <button type="button" onclick="renderSection('coach_training')" class="hover:text-er-dark transition-colors">에니어그램 교육</button>
@@ -752,15 +755,15 @@
     <script defer src="js/sections/home.js?v=20261218-team"></script>
     <script defer src="js/sections/about.js?v=20261218-menu"></script>
     <script defer src="js/sections/theology.js?v=20260915c"></script>
-    <script defer src="js/sections/programs.js?v=20261219-menu"></script>
+    <script defer src="js/sections/programs.js?v=20261218-visitors"></script>
     <script defer src="js/sections/parenting.js?v=20261218-menu"></script>
     <script defer src="js/sections/coaches.js?v=20261219-menu"></script>
     <script defer src="js/sections/coach-training.js?v=20261218-menu"></script>
-    <script defer src="js/sections/community.js?v=20261219-menu"></script>
+    <script defer src="js/sections/community.js?v=20261218-visitors"></script>
     <script defer src="js/sections/support.js?v=20261218-menu"></script>
-    <script defer src="js/sections/apply.js?v=20261219-menu"></script>
+    <script defer src="js/sections/apply.js?v=20261218-visitors"></script>
     <script defer src="js/sections/notices.js?v=20261219-menu"></script>
-    <script defer src="js/sections/types-guide.js?v=20261219-menu"></script>
+    <script defer src="js/sections/types-guide.js?v=20261218-visitors"></script>
     <script defer src="js/sections/test-embed.js?v=20261219-menu"></script>
     <script defer src="js/sections/account.js?v=20260914a"></script>
     <script defer src="js/sections/pages.js?v=20261107-org-seminar"></script>
@@ -769,7 +772,7 @@
     <script defer src="js/coach/tasks.js?v=20260406a"></script>
 
     <!-- Core routing & init -->
-    <script defer src="js/app-core.js?v=20261114-page-split"></script>
+    <script defer src="js/app-core.js?v=20261218-visitors"></script>
     <script defer src="js/app-init.js?v=20261018-site-review-v1"></script>
     <script defer src="js/coach-portal.js?v=20260914a"></script>
 </body>

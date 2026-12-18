@@ -1,252 +1,101 @@
-// ER Section: Types Guide
-function renderTypesGuide() {
-    const typeDetails = {
-        1: {
-            title: "에니어그램 1번: 올바른 사람 (The Right Person)",
-            oneLine: "나는 틀리고 싶지 않다. 그래서 나는 올바르게 살아야 한다.",
-            coreSummary: "세상을 바르게 만들고 싶은 사람",
-            basicTraits: [
-                "옳고 그름에 민감함",
-                "기준이 높고 책임감이 강함",
-                "실수에 예민하고 스스로를 엄격하게 봄",
-                "분노가 있지만 잘 드러내지 않음"
-            ],
-            subtypes: [
-                {
-                    name: "자기보존 1번 (SP1)",
-                    subtitle: "걱정형",
-                    catch: "혹시 잘못되면 어떡하지...",
-                    traits: [
-                        "늘 대비하고 준비함",
-                        "불안과 걱정이 많음",
-                        "자기비판이 매우 강함",
-                        "겉으로는 온화하고 착해 보임"
-                    ],
-                    core: "완벽해야 안전하다",
-                    relationStress: [
-                        "혼자 책임을 많이 짐",
-                        "속으로 억울함이 쌓임",
-                        "작은 실수에도 자신을 심하게 비난"
-                    ],
-                    jobs: ["회계, 재무, 감사", "품질관리(QA), 데이터 검증", "행정, 공공기관", "연구 / 분석 직무"],
-                    jobReason: "리스크를 줄이고 안정성을 만드는 능력",
-                    growth: ["이 정도면 충분하다를 배우기", "불안이 아닌 신뢰로 살아가기"]
-                },
-                {
-                    name: "성적(일대일) 1번 (SX1)",
-                    subtitle: "열정형 / 개혁가",
-                    catch: "이건 반드시 바로잡아야 해!",
-                    traits: [
-                        "분노를 밖으로 표현",
-                        "강한 신념과 추진력",
-                        "사람과 세상을 바꾸려는 열정",
-                        "직설적이고 강한 에너지"
-                    ],
-                    core: "나는 옳고, 이건 바뀌어야 한다",
-                    relationStress: [
-                        "상대를 바꾸려는 압박",
-                        "비판이 직접적으로 나감",
-                        "갈등을 피하지 않음"
-                    ],
-                    jobs: ["변호사, 인권/정의 관련 직업", "컨설턴트, 조직개선", "창업 / 혁신 프로젝트", "리더십, 운동/캠페인"],
-                    jobReason: "틀린 것을 그냥 두지 못하는 에너지",
-                    growth: ["내가 항상 옳은 것은 아니다 인정", "사람을 바꾸기보다 이해하기"]
-                },
-                {
-                    name: "사회적 1번 (SO1)",
-                    subtitle: "원칙형 / 시스템형",
-                    catch: "이 공동체는 올바르게 돌아가야 한다",
-                    traits: [
-                        "규칙, 질서, 시스템 중시",
-                        "감정보다 원칙 중심",
-                        "책임감 매우 강함",
-                        "모범적인 역할을 하려 함"
-                    ],
-                    core: "나는 기준이 되어야 한다",
-                    relationStress: [
-                        "융통성이 부족해 보일 수 있음",
-                        "사람보다 규칙을 우선시",
-                        "꼰대처럼 보일 위험"
-                    ],
-                    jobs: ["공공 리더십, 행정", "조직 운영 / 정책 설계", "교육, 교수, 훈련", "기업 시스템/운영 관리"],
-                    jobReason: "질서와 기준을 세우는 능력",
-                    growth: ["규칙보다 사람을 보는 연습", "유연함과 따뜻함 회복"]
-                }
-            ],
-            quickSummary: [
-                { subtype: "자기보존", core: "걱정, 안정", career: "정확성/관리" },
-                { subtype: "성적(일대일)", core: "열정, 개혁", career: "변화/리더십" },
-                { subtype: "사회적", core: "원칙, 질서", career: "시스템/조직" }
-            ],
-            gospelRecovery: {
-                originalDesign: "올바르고 선한 존재",
-                falseSelf: "완벽해야 가치 있다",
-                restoration: [
-                    "나는 이미 하나님 안에서 옳다",
-                    "완벽을 증명하는 삶이 아니라 자유롭게 살아가는 삶으로 이동"
-                ]
-            },
-            closing: "1번은 완벽해지려는 사람이 아니라, 이미 충분한데 그걸 믿지 못했던 사람입니다."
-        }
-    };
-
-    const types = [
-        { id: 1, name: "1번 올바른 사람 (The Reformer)", color: "border-red-200", bg: "bg-red-50", desc: "올바름을 추구하며 실수를 두려워합니다.", healing: "불완전함을 수용하는 연습, 괜찮아!" },
-        { id: 2, name: "2번 아낌없이 주는 사람 (The Helper)", color: "border-orange-200", bg: "bg-orange-50", desc: "사랑받기 위해 타인을 돕습니다.", healing: "내면의 욕구를 돌보는 연습" },
-        { id: 3, name: "3번 열매맺는 사람 (The Achiever)", color: "border-yellow-200", bg: "bg-yellow-50", desc: "성공을 통해 가치를 증명하려 합니다.", healing: "사람들의 인정보다, 내가 좋아하는 것을 찾기" },
-        { id: 4, name: "4번 독창적인 사람 (The Individualist)", color: "border-purple-200", bg: "bg-purple-50", desc: "독특함과 깊이를 추구합니다.", healing: "감정의 균형과 일상성 회복" },
-        { id: 5, name: "5번 지혜로운 사람 (The Investigator)", color: "border-blue-200", bg: "bg-blue-50", desc: "지식을 통해 유능함을 추구합니다.", healing: "신체 감각 깨우기와 연결" },
-        { id: 6, name: "6번 충실한 사람 (The Loyalist)", color: "border-indigo-200", bg: "bg-indigo-50", desc: "안전을 위해 대비하고 의심합니다.", healing: "내면의 신뢰와 용기 회복" },
-        { id: 7, name: "7번 열정적인 사람 (The Enthusiast)", color: "border-green-200", bg: "bg-green-50", desc: "새로운 경험과 즐거움을 쫓습니다.", healing: "현재의 고요함에 머무르기" },
-        { id: 8, name: "8번 보호하는 사람 (The Challenger)", color: "border-pink-200", bg: "bg-pink-50", desc: "강함을 통해 통제하려 합니다.", healing: "연약함을 드러내는 용기" },
-        { id: 9, name: "9번 조화로운 사람 (The Peacemaker)", color: "border-gray-200", bg: "bg-gray-50", desc: "평화를 위해 갈등을 회피합니다.", healing: "자기 목소리 내는 연습" }
-    ];
-
-    function openTypeDetail(typeId) {
-        const detail = typeDetails[typeId];
-
-        if (!detail) {
-            window.alert('해당 유형의 상세 설명은 준비 중입니다.');
-            return;
-        }
-
-        const existing = document.getElementById('type-detail-modal');
-        if (existing) existing.remove();
-
-        const modal = document.createElement('div');
-        modal.id = 'type-detail-modal';
-        modal.className = 'fixed inset-0 z-50 flex items-end md:items-center justify-center p-4 bg-black/40 backdrop-blur-sm';
-        modal.innerHTML = `
-            <div class="bg-er-surface rounded-[2rem] w-full max-w-2xl max-h-[85vh] overflow-y-auto shadow-2xl animate-fade-in-up border border-er-sand/60">
-                <div class="sticky top-0 bg-er-surface rounded-t-[2rem] px-6 pt-6 pb-4 border-b border-er-sand/50 flex items-center justify-between">
-                    <div>
-                        <span class="text-er-green font-bold text-[10px] tracking-widest uppercase">Type Detail</span>
-                        <h3 class="text-lg font-bold text-er-inkSoft mt-0.5">${detail.title}</h3>
-                    </div>
-                    <button onclick="document.getElementById('type-detail-modal').remove()" class="w-9 h-9 rounded-full bg-er-base flex items-center justify-center text-er-muted hover:bg-er-green hover:text-white transition-colors">
-                        <i class="fas fa-times text-sm"></i>
-                    </button>
-                </div>
-                <div class="p-6 grid gap-4">
-                    <div class="rounded-2xl border border-er-sand/50 bg-er-base/60 p-4">
-                        <p class="text-[11px] font-bold text-er-muted tracking-[0.15em] uppercase mb-2">한 문장 핵심</p>
-                        <p class="text-sm text-er-body break-keep leading-relaxed">${detail.oneLine}</p>
-                    </div>
-                    <div class="rounded-2xl border border-er-sand/50 bg-er-surface p-4">
-                        <p class="text-[11px] font-bold text-er-muted tracking-[0.15em] uppercase mb-2">기본 특징</p>
-                        <ul class="space-y-2">
-                            ${detail.basicTraits.map(item => `<li class="text-sm text-er-body break-keep leading-relaxed">• ${item}</li>`).join('')}
-                        </ul>
-                        <p class="mt-3 text-sm text-er-inkSoft font-semibold break-keep">핵심: ${detail.coreSummary}</p>
-                    </div>
-                    <div class="rounded-2xl border border-er-sand/50 bg-er-surface p-4">
-                        <p class="text-[11px] font-bold text-er-muted tracking-[0.15em] uppercase mb-3">하위유형별 상세</p>
-                        <div class="grid gap-3">
-                            ${detail.subtypes.map(item => `
-                                <div class="rounded-xl border border-er-sand/40 bg-er-base/55 p-4">
-                                    <p class="text-sm font-bold text-er-dark">${item.name} · ${item.subtitle}</p>
-                                    <p class="mt-1 text-sm text-gray-700 break-keep leading-relaxed">"${item.catch}"</p>
-                                    <p class="mt-2 text-xs font-bold text-gray-500 tracking-wide">특징</p>
-                                    <ul class="mt-1 space-y-1">
-                                        ${item.traits.map(row => `<li class="text-sm text-gray-700 break-keep leading-relaxed">• ${row}</li>`).join('')}
-                                    </ul>
-                                    <p class="mt-2 text-sm text-er-dark font-semibold break-keep">핵심: ${item.core}</p>
-                                    <p class="mt-3 text-xs font-bold text-gray-500 tracking-wide">관계/스트레스</p>
-                                    <ul class="mt-1 space-y-1">
-                                        ${item.relationStress.map(row => `<li class="text-sm text-gray-700 break-keep leading-relaxed">• ${row}</li>`).join('')}
-                                    </ul>
-                                    <p class="mt-3 text-xs font-bold text-gray-500 tracking-wide">잘 맞는 직업</p>
-                                    <ul class="mt-1 space-y-1">
-                                        ${item.jobs.map(row => `<li class="text-sm text-gray-700 break-keep leading-relaxed">• ${row}</li>`).join('')}
-                                    </ul>
-                                    <p class="mt-2 text-sm text-gray-700 break-keep"><span class="font-bold">이유:</span> ${item.jobReason}</p>
-                                    <p class="mt-3 text-xs font-bold text-gray-500 tracking-wide">성장 방향</p>
-                                    <ul class="mt-1 space-y-1">
-                                        ${item.growth.map(row => `<li class="text-sm text-gray-700 break-keep leading-relaxed">• ${row}</li>`).join('')}
-                                    </ul>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-                    <div class="rounded-2xl border border-er-sand/50 bg-er-surface p-4">
-                        <p class="text-[11px] font-bold text-er-muted tracking-[0.15em] uppercase mb-3">한눈에 정리</p>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-sm">
-                                <thead>
-                                    <tr class="text-left text-gray-500">
-                                        <th class="pb-2">하위유형</th>
-                                        <th class="pb-2">핵심</th>
-                                        <th class="pb-2">직업 방향</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    ${detail.quickSummary.map(row => `
-                                        <tr class="border-t border-gray-100">
-                                            <td class="py-2 text-gray-800">${row.subtype}</td>
-                                            <td class="py-2 text-gray-700">${row.core}</td>
-                                            <td class="py-2 text-gray-700">${row.career}</td>
-                                        </tr>
-                                    `).join('')}
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                    <div class="rounded-2xl border border-er-sand/50 bg-er-surface p-4">
-                        <p class="text-[11px] font-bold text-er-muted tracking-[0.15em] uppercase mb-2">복음적 회복</p>
-                        <p class="text-sm text-er-body break-keep leading-relaxed"><span class="font-bold">Original Design:</span> ${detail.gospelRecovery.originalDesign}</p>
-                        <p class="mt-1 text-sm text-er-body break-keep leading-relaxed"><span class="font-bold">False Self:</span> ${detail.gospelRecovery.falseSelf}</p>
-                        <ul class="mt-2 space-y-1">
-                            ${detail.gospelRecovery.restoration.map(item => `<li class="text-sm text-er-body break-keep leading-relaxed">• ${item}</li>`).join('')}
-                        </ul>
-                    </div>
-                    <div class="rounded-2xl border border-er-green/25 bg-er-greenTint/50 p-4">
-                        <p class="text-sm text-er-inkSoft font-semibold break-keep">한 줄 마무리</p>
-                        <p class="mt-1 text-sm text-er-body break-keep leading-relaxed">${detail.closing}</p>
-                    </div>
-                </div>
-            </div>
-        `;
-        modal.addEventListener('click', (e) => { if (e.target === modal) modal.remove(); });
-        document.body.appendChild(modal);
+const typeScenes = [
+    {
+        "name": "올바른 사람",
+        "scene": "다들 잘했다고 하는데, 집에 오는 길엔 한 가지 실수만 떠올라요.",
+        "practice": "오늘 고치고 싶은 점을 적기 전에, 잘해낸 일 한 가지를 먼저 적어 보세요.",
+        "question": "무엇이 잘한 일보다 작은 실수를 더 오래 붙잡게 할까요?"
+    },
+    {
+        "name": "아낌없이 주는 사람",
+        "scene": "친구들 생일은 다 챙기면서, 정작 제 생일에 뭘 하고 싶냐고 물으면 막막해요.",
+        "practice": "가까운 사람에게 오늘 내가 원하는 작은 것 하나를 말해 보세요.",
+        "question": "남을 챙기는 일은 익숙한데 내 바람을 말하기는 왜 어려울까요?"
+    },
+    {
+        "name": "열매맺는 사람",
+        "scene": "큰일을 마쳤는데도 쉬기가 어색해서 다음 할 일을 찾아요.",
+        "practice": "오늘은 성과를 설명하지 않고 하루가 어땠는지 한 문장으로 나눠 보세요.",
+        "question": "무언가를 해내지 않는 날에도 내 가치를 느낄 수 있을까요?"
+    },
+    {
+        "name": "독창적인 사람",
+        "scene": "다 같이 즐겁게 보낸 날에도, 내 마음을 알아준 사람은 없었던 것 같아요.",
+        "practice": "알아주길 바랐던 마음 하나를 믿을 만한 사람에게 직접 전해 보세요.",
+        "question": "어떤 순간에 나는 누군가가 내 마음을 알아줬다고 느낄까요?"
+    },
+    {
+        "name": "지혜로운 사람",
+        "scene": "회의에서 좋은 생각이 떠올라도 좀 더 정리해서 말하려다 기회를 놓쳐요.",
+        "practice": "다음 대화에서는 “아직 생각 중인데요”로 말을 시작해 보세요.",
+        "question": "아직 생각이 다 정리되지 않았을 때 내게 필요한 건 무엇일까요?"
+    },
+    {
+        "name": "충실한 사람",
+        "scene": "여행 준비를 다 마치고도 혹시 빠뜨린 게 있을까 봐 가방을 다시 열어요.",
+        "practice": "걱정되는 일 하나와 이미 준비한 것 하나를 나란히 적어 보세요.",
+        "question": "충분히 준비한 뒤에도 마음을 놓기 어려운 이유는 무엇일까요?"
+    },
+    {
+        "name": "열정적인 사람",
+        "scene": "친구가 속상한 얘기를 꺼내면 어느새 즐거운 계획을 제안하고 있어요.",
+        "practice": "새로운 제안을 하기 전에 “그때 어떤 마음이었어?”라고 물어보세요.",
+        "question": "누군가의 속상함을 마주할 때 내 안에는 어떤 감정이 떠오를까요?"
+    },
+    {
+        "name": "보호하는 사람",
+        "scene": "가족이 힘들다고 하면 제가 먼저 나서서 해결부터 하려고 해요.",
+        "practice": "“같이 방법을 찾아볼까, 일단 들어줄까?”라고 먼저 물어보세요.",
+        "question": "내가 아끼는 사람을 지키고 싶을 때 어떤 마음이 앞설까요?"
+    },
+    {
+        "name": "조화로운 사람",
+        "scene": "다들 편한 시간에 만나자고 해놓고, 나중에 제 일정을 전부 옮겨요.",
+        "practice": "약속을 정할 때 내가 편한 시간을 하나 먼저 제안해 보세요.",
+        "question": "내가 원하는 것을 말하면 우리 사이에 어떤 일이 생길 것 같나요?"
     }
+];
 
-    if (typeof window !== 'undefined') {
-        window.openTypeDetail = openTypeDetail;
-    }
-
-    return `
-        <div class="min-h-screen bg-er-base">
-            <section class="er-hero er-hero--types">
-                <div class="er-hero-inner">
-                    <span class="er-kicker">Nine Types</span>
-                    <h1>9가지 유형별 회복의 길</h1>
-                    <p>각 유형의 동기와 회복을 위해 실천할 한 가지를 살펴보세요.</p>
-                    <button class="mt-4 underline min-h-11" onclick="renderSection('test')">내러티브 테스트로 →</button>
-                </div>
-            </section>
-
-            <div class="max-w-6xl mx-auto px-4 py-10">
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 animate-fade-in-up">
-                    ${types.map((t) => `
-                        <article class="bg-er-surface border-t border-er-green p-6 break-keep">
-                            <span class="er-kicker">Type 0${t.id}</span>
-                            <h2 class="mt-3 text-xl font-bold text-er-inkSoft">${t.name.split('(')[0]}</h2>
-                            <p class="text-sm text-er-muted">${t.name.split('(')[1].replace(')','')}</p>
-                            <p class="my-5 text-er-body leading-relaxed">${t.desc}</p>
-                            <h3 class="text-sm font-bold text-er-green">회복의 길</h3>
-                            <p class="mt-1 leading-relaxed">${t.healing}</p>
-                            ${typeDetails[t.id] ? `<button onclick="openTypeDetail(${t.id})" class="mt-3 min-h-11 text-er-green underline">${t.id}번 자세히 알아보기</button>` : ''}
-                        </article>
-                    `).join('')}
-                </div>
-                
-                <div class="mt-12 text-center pb-10">
-                    <button onclick="renderSection('apply', { track: 'paid' })" class="bg-er-green text-white px-8 py-3 rounded-full font-bold shadow-md hover:bg-er-greenDark transition-colors text-sm">
-                        전문가 상담 신청하기
-                    </button>
-                </div>
-            </div>
+function basicCourseInvitation(question = '같은 행동에도 다른 마음이 있어요.') {
+    return `<section class="journey-course">
+        <div>
+            <span class="er-kicker">ER Basic Course　/　8 Weeks</span>
+            <h2>${question}</h2>
+            <p>8주 동안 아홉 유형의 실제 이야기를 통해 내 선택을 이끄는 동기를 살피고, 하나님이 주신 강점을 관계에서 어떻게 쓸지 배웁니다.</p>
+            <a href="/basic-course" class="journey-action">기본과정 8주 살펴보기　→</a>
         </div>
-    `;
+        <img src="/assets/er-visual/home-cover-basic.webp" alt="" width="220" height="308">
+    </section>`;
 }
 
+function typeScenePanel(index) {
+    const { name, scene, practice, question } = typeScenes[index];
+    return `<div class="journey-feature journey-scene">
+        <div><span class="er-kicker">Type 0${index + 1}　/　${name}</span><blockquote>“${scene}”</blockquote></div>
+        <div><h3 class="er-kicker">오늘 해볼 한 가지</h3><p>${practice}</p></div>
+    </div>${basicCourseInvitation(question)}`;
+}
+
+function selectTypeScene(button, index) {
+    const panel = document.getElementById('type-scene');
+    if (!panel || !typeScenes[index]) return;
+    for (const sibling of button.parentElement.children) sibling.setAttribute('aria-pressed', sibling === button);
+    panel.innerHTML = typeScenePanel(index);
+}
+
+function renderTypesGuide() {
+    return `<section class="er-hero er-hero--types"><div class="er-hero-inner">
+        <span class="er-kicker">Nine Types</span>
+        <h1>내 이야기 같은 순간이 있나요?</h1>
+        <p>아홉 가지 일상 장면에서 내게 익숙한 모습을 찾아보세요.</p>
+        <a class="mt-5 underline underline-offset-4" href="/#test">유형 검사 해보기 →</a>
+    </div></section>
+    <div class="journey">
+        <h2>아홉 가지 마음의 습관</h2>
+        <p>번호를 눌러 예시를 읽어 보세요. 한 장면만으로 유형을 정할 수는 없어요.</p>
+        <div class="journey-tabs journey-numbers" role="group" aria-label="유형별 일상 장면">
+            ${typeScenes.map(({name}, index) => `<button aria-pressed="${index === 0}" aria-label="${index + 1}번 ${name}"
+                onclick="selectTypeScene(this, ${index})">${index + 1}</button>`).join('')}
+        </div>
+        <div id="type-scene" aria-live="polite">${typeScenePanel(0)}</div>
+    </div>`;
+}

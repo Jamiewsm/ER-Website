@@ -94,20 +94,15 @@ function getProgramPageData(filterType) {
     }
     const pages = {
         individual: {
-            heroTitle: '관계·부부 코칭',
-            heroLead: '부부 관계와 자기 이해를 위한 코칭·상담입니다. 자녀 양육과 부모교육은 Parenting 메뉴에서 안내합니다.',
-            title: '관계·부부 코칭',
-            desc: '',
-            problems: [
-                { t: '우리 부부가 달라졌어요', d: '부부의 차이와 충돌 지점을 구조적으로 해석해, 반복되는 갈등을 대화 가능한 관계로 전환합니다.', i: 'fas fa-heart', f: 'couple' },
-                { t: '하나님이 창조하신 나의 모습 회복하기', d: '나의 original design, 강점, 거짓말, 취약점을 함께 짚어보고, 삶과 관계 안에서 은사와 소명을 발견하며, 서로 다른 유형의 사람들을 이해하고 소통하는 코칭을 진행합니다.', i: 'fas fa-compass', f: 'personal' },
-                { t: '아이와의 갈등이 반복돼요', d: '아이와 부모의 기질·반응 차이, 반복되는 양육 갈등은 Parenting 여정에서 더 깊이 다룹니다.', i: 'fas fa-child-reaching', to: 'parenting' }
-            ],
+            heroTitle: '나와 가족을 위한 상담·코칭',
+            heroLead: '지금 마음에 걸리는 일부터 시작하세요. 상황에 맞는 상담과 비용을 비교할 수 있어요.',
             cards: [
-                { b: '결과 해석', t: '결과지 해석상담', d: '기존 결과지 해석 · 60분\n핵심 유형 + 하위유형 + 날개 + 신뢰도 + 헷갈리는 유형 정리', p: '$50', o: '혼자 읽고 끝내지 않고 실제 삶의 장면과 연결', i: 'fas fa-file-signature', applyFocus: 'result_consult' },
-                { b: '개인', t: '개별 코칭 (1회 세션)', d: '60분 실전 코칭\n관계·감정의 막힌 지점을 뚫어내는 적용 코칭', p: '$80 / 1회', o: '실제 관계 장면에서 반응 패턴 교정과 실행 계획 수립', i: 'fas fa-route', applyFocus: 'coaching_single' },
-                { b: '부부', t: '부부 코칭 상담', d: '반복되는 갈등을 이해하고 서로의 차이를 고려한 대화 방식을 연습합니다.', p: '$220 / 1회', o: '두 사람이 함께 실천할 대화 방법 찾기', i: 'fas fa-comments', applyFocus: 'couple' },
-                { b: '연속 코칭', t: '회복 코칭 프로그램', d: (typeof window !== 'undefined' && window.ERProgramCatalog) ? window.ERProgramCatalog.getRecoveryPackageCopy() : '4회 패키지: $300 (회당 $75)\n8회 패키지: $480 (회당 $60 · 가장 많이 선택)', p: '4회 $300 · 8회 $480', o: '감정·관계·실행 루틴까지 이어지는 지속적 변화 정착', i: 'fas fa-layer-group', featured: true, applyFocus: 'recovery_journey_8' }
+                { t: '결과지 해석상담', question: '검사 결과를 함께 읽고 싶어요', d: '이미 받은 결과지에서 헷갈리는 유형과 핵심 동기를 함께 짚습니다.', duration: '60분', p: '$50', applyFocus: 'result_consult' },
+                { t: '유형 심층상담', question: '제 유형이 아직 헷갈려요', d: '사전 설문과 인터뷰로 비슷해 보이는 유형의 차이를 살펴봅니다.', duration: '90분', p: '$100', applyFocus: 'identity_session' },
+                { t: '개인 코칭', question: '혼자 풀기 어려운 관계가 있어요', d: '최근 마음에 남은 대화를 돌아보고 다음에 해볼 행동을 정합니다.', duration: '60분', p: '$80', applyFocus: 'coaching_single' },
+                { t: '부부 코칭', question: '부부가 같은 일로 자꾸 다퉈요', d: '두 사람이 함께 대화가 엇갈리는 순간을 살피고 다른 표현을 연습합니다.', duration: '1회', p: '$220', applyFocus: 'couple' },
+                { t: '우리자녀 기질상담', question: '아이에게 맞는 대화법을 찾고 싶어요', d: '아이의 기질과 부모의 반응을 함께 살펴봅니다.', duration: '', p: '비용 문의', applyFocus: 'parenting' },
+                { t: '회복 코칭', question: '꾸준히 연습하고 싶어요', d: '일상에서 시도한 일을 다음 회기에 돌아보고 변화를 이어갑니다.', duration: '', p: '4회 $300 · 8회 $480', applyFocus: 'recovery_journey_4' }
             ]
         },
         church: {
@@ -136,6 +131,7 @@ function updateProgramView(filterType) {
     state.programFilter = filterType;
     const selected = page.selected;
 
+    if (filterType === 'individual') return;
     const heroTitleEl = document.getElementById('program-hero-title');
     const heroLeadEl = document.getElementById('program-hero-lead');
     const kickerEl = document.getElementById('program-kicker');
@@ -199,6 +195,45 @@ function updateProgramView(filterType) {
     }
 }
 
+function renderCounselingPage(selected) {
+    return `<section class="er-hero" data-program="individual">
+        <div class="er-hero-inner">
+            <span class="er-kicker">Counseling &amp; Coaching</span>
+            <h1>${selected.heroTitle}</h1><p>${selected.heroLead}</p>
+        </div>
+    </section>
+    ${applicationSwitch(false)}
+    <div class="journey">
+        <h2>지금 어떤 도움이 필요하세요?</h2>
+        <div class="journey-grid">
+            ${selected.cards.map(card => `<article>
+                <span class="er-kicker">${card.t}</span>
+                <h3>${card.question}</h3>
+                <p>${card.d}</p>
+                <div class="journey-price">
+                    <strong>${card.duration ? card.duration + ' · ' : ''}${card.p}</strong>
+                    ${card.applyFocus === 'recovery_journey_4' ? `
+                        <a href="/#apply?track=paid&amp;focus=recovery_journey_4">4회 신청 →</a>
+                        <a href="/#apply?track=paid&amp;focus=recovery_journey_8">8회 신청 →</a>` :
+                        `<a href="/#apply?track=paid&amp;focus=${card.applyFocus}">${card.t} ${card.applyFocus === 'parenting' ? '문의' : '신청'} →</a>`}
+                </div>
+            </article>`).join('')}
+        </div>
+        <h2>신청 전에 자주 묻는 질문</h2>
+        <details><summary>아이와의 관계를 더 배우고 싶어요.</summary>
+            <a href="/#parenting">Parenting에서 자세히 보기 →</a></details>
+        <details><summary>결과지 해석과 유형 심층상담은 어떻게 다른가요?</summary>
+            <p>기존 결과지를 함께 읽으려면 해석상담을, 설문과 인터뷰로 유형을 탐색하려면 심층상담을 선택하세요.</p></details>
+        <details><summary>부부 코칭과 부부 세미나는 누가 신청하나요?</summary>
+            <p>두 분의 관계를 다루려면 부부 코칭을 신청하세요. 여러 부부를 대상으로 교육을 열려면 주최 측 담당자가 세미나를 문의해 주세요.</p>
+            <a href="/#apply?track=org&amp;focus=couple_seminar">부부 세미나 개최 문의 →</a></details>
+        <details><summary>비용과 장학 혜택은 어떻게 되나요?</summary>
+            <p>미국 달러 기준이며 결제 수단과 환율에 따라 최종 청구액이 달라질 수 있습니다. 목회자·선교사·사역자·사모와 그 가족은 반액 장학을 신청할 수 있습니다.</p>
+            <a href="/#apply?track=ministry">반액 장학 신청 →</a></details>
+        <a href="/#community">참여자들의 회복 이야기 읽기 →</a>
+    </div>`;
+}
+
 function renderPrograms() {
     if (state.currentPayload?.tab === 'business' || state.programFilter === 'business') {
         return renderBusinessHandoff();
@@ -207,20 +242,20 @@ function renderPrograms() {
     const page = getProgramPageData(state.currentPayload?.tab || state.programFilter);
     state.programFilter = page.filterType;
     const { selected } = page;
-    const isSeminar = page.filterType === 'church';
+    if (page.filterType === 'individual') return renderCounselingPage(selected);
 
     return `
         <div class="bg-er-base min-h-screen">
             <section class="er-hero" data-program="${page.filterType}">
                 <div class="er-hero-inner">
-                    <span class="er-kicker" id="program-kicker">${isSeminar ? 'Ministry Teams' : 'Relationships'}</span>
+                    <span class="er-kicker" id="program-kicker">Ministry Teams</span>
                     <h2 id="program-hero-title">${selected.heroTitle}</h2>
                     <p id="program-hero-lead">${selected.heroLead}</p>
                 </div>
             </section>
 
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-                <h3 class="er-section-heading">${isSeminar ? '팀에서 무엇이 어렵나요?' : '이런 문제를 함께 다룹니다'}</h3>
+                <h3 class="er-section-heading">팀에서 무엇이 어렵나요?</h3>
                 <div id="program-problem-cards" class="mb-8 grid grid-cols-1 md:grid-cols-3 gap-4">
                 </div>
                 
@@ -237,24 +272,24 @@ function renderPrograms() {
                         <div class="bg-er-surface p-6 md:p-8 rounded-3xl text-center shadow-soft relative group floating-card border border-er-sand/50">
                             <div class="absolute top-1/2 -right-4 hidden md:block text-gray-200 z-10"><i class="fas fa-chevron-right text-xl"></i></div>
                             <div class="w-12 h-12 bg-er-base text-er-accent rounded-2xl flex items-center justify-center text-xl mx-auto mb-4 group-hover:scale-110 transition-transform"><i class="far fa-file-alt"></i></div>
-                            <h4 class="font-bold text-base mb-1">${isSeminar ? '1. 개최 문의' : '1. 신청서 작성'}</h4>
-                            <p class="text-xs text-gray-500 break-keep">${isSeminar ? '담당자 연락처와 희망 일정을 남겨 주세요.' : '현재 상황과 니즈를 파악합니다.'}</p>
+                            <h4 class="font-bold text-base mb-1">1. 개최 문의</h4>
+                            <p class="text-xs text-gray-500 break-keep">담당자 연락처와 희망 일정을 남겨 주세요.</p>
                         </div>
                         <div class="bg-er-surface p-6 md:p-8 rounded-3xl text-center shadow-soft relative group floating-card border border-er-sand/50">
                             <div class="absolute top-1/2 -right-4 hidden md:block text-gray-200 z-10"><i class="fas fa-chevron-right text-xl"></i></div>
                             <div class="w-12 h-12 bg-er-base text-er-accent rounded-2xl flex items-center justify-center text-xl mx-auto mb-4 group-hover:scale-110 transition-transform"><i class="far fa-comments"></i></div>
-                            <h4 class="font-bold text-base mb-1">${isSeminar ? '2. 일정·대상 협의' : '2. 사전 인터뷰'}</h4>
-                            <p class="text-xs text-gray-500 break-keep">${isSeminar ? '대상과 인원에 맞춰 진행 시간과 주제를 정합니다.' : '코치와 상담을 통해 방향을 설정합니다.'}</p>
+                            <h4 class="font-bold text-base mb-1">2. 일정·대상 협의</h4>
+                            <p class="text-xs text-gray-500 break-keep">대상과 인원에 맞춰 진행 시간과 주제를 정합니다.</p>
                         </div>
                         <div class="bg-er-surface p-6 md:p-8 rounded-3xl text-center shadow-soft group floating-card border border-er-sand/50">
                             <div class="w-12 h-12 bg-er-base text-er-accent rounded-2xl flex items-center justify-center text-xl mx-auto mb-4 group-hover:scale-110 transition-transform"><i class="fas fa-chalkboard-teacher"></i></div>
-                            <h4 class="font-bold text-base mb-1">3. ${isSeminar ? '세미나 진행' : '코칭/강의'}</h4>
-                            <p class="text-xs text-gray-500 break-keep">${isSeminar ? '사역팀의 소통과 역할 분담, 갈등을 다룹니다.' : '맞춤형 커리큘럼으로 진행됩니다.'}</p>
+                            <h4 class="font-bold text-base mb-1">3. 세미나 진행</h4>
+                            <p class="text-xs text-gray-500 break-keep">사역팀의 소통과 역할 분담, 갈등을 다룹니다.</p>
                         </div>
                     </div>
                     <div class="text-center mt-10">
                         <button id="program-primary-cta" onclick="openProgramApply()" class="bg-er-dark text-white px-8 py-3.5 rounded-full font-bold shadow-soft hover:bg-gray-800 hover:-translate-y-0.5 transition-all text-sm w-full sm:w-auto">
-                            ${isSeminar ? '사역팀 세미나 개최 문의' : '부부 상담·코칭 신청'}
+                            사역팀 세미나 개최 문의
                         </button>
                     </div>
                 </div>
@@ -267,46 +302,6 @@ function renderPrograms() {
                     </a>
                 </aside>
 
-                ${isSeminar ? '' : `
-                <div class="mt-16 rounded-[2rem] bg-er-surface border border-er-sand/60 p-6 md:p-8 shadow-soft animate-fade-in-up">
-                    <div class="flex items-center justify-between gap-3 mb-4">
-                        <h3 class="text-lg font-bold text-er-dark">가격 및 진행 정책</h3>
-                        <span class="text-[11px] text-gray-400">USD 기준 안내</span>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        ${[
-                            ['USD 기준', '모든 서비스 가격은 USD 기준으로 안내됩니다. 국가별 결제 수단과 환율에 따라 최종 청구 금액이 달라질 수 있습니다.', null],
-                            ['사역지원 트랙', '목회자·선교사·사모·사역자와 그 가족에게는 모든 프로그램·상담·코칭에 반액 장학을 제공합니다.', { label: '반액 장학 신청', section: 'apply' }],
-                            ['회기 구성 선택', '한 가지 주제를 다루는 1회 코칭과 여러 회기에 걸쳐 실천을 이어가는 4회·8회 패키지를 선택할 수 있습니다. 초기 상담에서 현재 상황과 목표에 맞는 구성을 함께 정리합니다.', null]
-                        ].map(([title, desc, link]) => `
-                            <div class="rounded-2xl border border-er-sand/50 bg-er-base/60 p-5">
-                                <h4 class="text-sm font-bold text-er-dark">${title}</h4>
-                                <p class="mt-2 text-xs text-gray-500 break-keep">${desc}</p>
-                                ${link ? `<button onclick="renderSection('${link.section}', { track: 'ministry' })" class="mt-2 inline-flex min-h-11 items-center gap-1 text-xs font-bold text-er-accent transition-colors hover:text-er-dark">${link.label} <i class="fas fa-arrow-right text-[10px]"></i></button>` : ''}
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-
-                <div class="mt-16 rounded-[2rem] bg-er-surface border border-er-sand/60 p-6 md:p-8 shadow-soft animate-fade-in-up">
-                    <div class="flex items-center justify-between gap-3 mb-4">
-                        <h3 class="text-lg font-bold text-er-dark">프로그램 자료</h3>
-                        <span class="text-[11px] text-gray-400">Teaching Materials</span>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        ${[
-                            ['워크북 자료', '개인/그룹 진행 시 바로 활용할 수 있는 실습 시트와 안내 자료'],
-                            ['강의 슬라이드', '교회·선교단체 대상 프로그램에 사용하는 핵심 강의 자료 모음'],
-                            ['진행 가이드', '회기별 운영 순서와 질문 프롬프트를 담은 코치용 가이드']
-                        ].map(([title, desc]) => `
-                            <div class="rounded-2xl border border-er-sand/50 bg-er-base/60 p-5">
-                                <h4 class="text-sm font-bold text-er-dark">${title}</h4>
-                                <p class="mt-2 text-xs text-gray-500 break-keep">${desc}</p>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-                `}
             </div>
         </div>
     `;

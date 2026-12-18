@@ -61,7 +61,7 @@ test('reading page headers mirror main-site IA with CSS-only mobile nav', () => 
     assert.match(html, /class="desktop-nav"/);
     assert.match(html, /ER 소개/);
     assert.match(html, /Parenting/);
-    assert.match(html, /관계·부부/);
+    assert.match(html, /상담·코칭/);
     assert.match(html, /교회·사역/);
     assert.match(html, /에니어그램 교육/);
     assert.match(html, /href="\/theology\/"/);

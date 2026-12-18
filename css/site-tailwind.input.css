@@ -238,3 +238,83 @@
 .er-hero--test { --photo: url('/assets/er-visual/home-hands-green-763.webp'); }
 .er-hero--org { --photo: url('/assets/er-visual/home-menu-audience.webp'); }
 .er-hero--compact .er-hero-inner { min-height: 14rem; padding-block: 2.5rem; }
+
+/* Public type guide, counseling and participant stories */
+.journey {
+    width: min(89%, 69rem);
+    margin: 2.75rem auto 4rem;
+    color: #233428;
+    font-size: 1.0625rem;
+    line-height: 1.72;
+    letter-spacing: -.025em;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+.journey :is(h2,h3,blockquote) { letter-spacing: -.045em; line-height: 1.4; font-weight: 700; }
+.journey h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+.journey h3 { font-size: 1.3rem; margin-block: .5rem; }
+.journey p { margin-top: .5rem; color: #505f54; }
+.journey .er-kicker { font-size: .85rem; color: #765736; letter-spacing: .06em; font-weight: 700; }
+.journey a, .journey-switch a { display: inline-flex; align-items: center; min-height: 44px; color: #405d3b; font-weight: 650; }
+.journey a:hover, .journey-switch a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.journey-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.6rem 0; }
+.journey-tabs button { flex: auto; border: 1px solid #bcc5b7; border-radius: 2rem; padding: .55rem 1rem; min-height: 44px; font-size: 1rem; }
+.journey-tabs button:hover { border-color: #40563d; }
+.journey-tabs button[aria-pressed=true] { background: #40563d; color: white; border-color: #40563d; }
+.journey-feature, .journey-grid article {
+    background: #fffefa;
+    border: 1px solid #dedfd5;
+    border-radius: 1rem;
+    padding: 2.5rem;
+}
+.journey-feature { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2.75rem; align-items: center; }
+.journey-scene > div + div { border-left: 1px solid #dadbcc; padding-left: 2.5rem; }
+.journey-feature blockquote { font: 600 clamp(1.35rem,2.35vw,1.85rem)/1.6 AppleMyungjo,'Noto Serif KR',serif; margin: .8rem 0; }
+.journey-quote { background: #eff0e7; border-radius: 0; border-top: 2px solid #79815f; }
+.journey-quote blockquote::before { content: '“'; display: block; color: #927546; font: 4rem/.6 Georgia,serif; }
+.journey-course {
+    background: linear-gradient(90deg,#122815f5,#162e20ce 50%,#162e202b),url('/assets/er-visual/basic-course-hero.webp') center/cover;
+    color: white;
+    padding: 2.5rem;
+    margin-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    border-radius: 1rem;
+}
+.journey-course > div { max-width: 35rem; }
+.journey-course .er-kicker { color: #f5dbac; }
+.journey-course h2 { margin: .65rem 0; }
+.journey-course p { color: #faf7ef; }
+.journey-course img { width: 12rem; transform: rotate(5deg); box-shadow: 4px 4px #e8dfcc, 10px 18px 26px #17201670; margin-right: 6%; }
+.journey-course .journey-action { padding: .65rem 1.25rem; border-radius: 2rem; color: #263925; background: #fffaf1; margin-top: 1.3rem; }
+.journey-switch { background: #eaece2; text-align: center; padding: .4rem 5%; word-break: keep-all; }
+.journey-switch a { margin-inline: .75rem; }
+.journey-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 1.5rem 0 2.8rem; }
+.journey-grid article { padding: 1.75rem; display: flex; flex-direction: column; align-items: flex-start; }
+.journey-grid p { margin-bottom: 1.2rem; }
+.journey-price, .journey-grid article > a { margin-top: auto; }
+.journey-price { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; width: 100%; font-size: 1rem; }
+.journey-price strong { margin-right: auto; }
+.journey details { padding: 1rem 0; border-bottom: 1px solid #dadbcc; }
+.journey summary { cursor: pointer; font-weight: 600; }
+.journey > a { margin-top: 1rem; }
+@media(max-width: 850px) {
+    .journey { margin-top: 1.8rem; font-size: 1rem; }
+    .journey-tabs { gap: .35rem; margin: 1rem 0; }
+    .journey-tabs button { font-size: .9rem; padding-inline: .65rem; }
+    .journey-numbers button { flex: 1; padding-inline: 0; }
+    .journey-feature, .journey-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+    .journey-grid article, .journey-feature, .journey-course { padding: 1.35rem; }
+    .journey-scene > div + div { border: 0; border-top: 1px solid #dadbcc; padding: 1rem 0 0; }
+    .journey-course { flex-direction: column-reverse; align-items: start; background-image: linear-gradient(0deg,#132918fa,#102519ce 64%,#162e2020),url('/assets/er-visual/basic-course-hero.webp'); }
+    .journey-course img { width: 6.5rem; align-self: end; }
+    .journey-switch { font-size: .9rem; padding-top: .8rem; }
+    .journey-switch a { display: flex; justify-content: center; }
+}
+@media(max-width: 1439px) { .org-header-link { display: none; } }
+@media(max-width: 379px) {
+    #navbar img[alt="ER logo"] { height: 1.45rem; }
+    #navbar #mobile-header-auth-btn, #navbar [aria-label="개인 상담 신청"] { padding-inline: .45rem; }
+}

@@ -136,11 +136,11 @@ test('parent section has a no-score mini checklist plus a parent resource', () =
 });
 
 test('programs section is relabeled to the locked nav IA and redirects parenting', () => {
-  assert.match(programsSource, /heroTitle: '관계·부부 코칭'/);
+  assert.match(programsSource, /heroTitle: '나와 가족을 위한 상담·코칭'/);
   assert.match(programsSource, /heroTitle: '사역팀 팀워크'/);
   assert.doesNotMatch(programsSource, /tab-individual|tab-church|individual:관계·부부/);
-  assert.match(programsSource, /관계·부부 코칭/);
-  assert.match(programsSource, /to: 'parenting'/);
+  assert.match(programsSource, /나와 가족을 위한 상담·코칭/);
+  assert.match(programsSource, /href="\/#parenting"/);
   assert.match(programsSource, /Parenting에서 자세히 보기/);
   assert.doesNotMatch(programsSource, /individual:개인\/가정/);
 });
@@ -149,7 +149,7 @@ test('home featured programs include parenting seminar as the parent-education e
   assert.match(homeSource, /title: '부모교육 세미나'/);
   assert.match(homeSource, /parenting-seminar\.html\?apply_source=home_programs/);
   assert.match(homeSource, /title: '에니어그램 기질 검사'/);
-  assert.doesNotMatch(homeSource, /관계·부부 코칭 보기/);
+  assert.doesNotMatch(homeSource, /나와 가족을 위한 상담·코칭 보기/);
   assert.doesNotMatch(homeSource, /button2: '4주 과정 신청'/);
 });
 
