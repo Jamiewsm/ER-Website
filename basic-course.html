@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/sunn-us/SUIT/fonts/static/woff2/SUIT.css" />
-  <link rel="stylesheet" href="css/site-tailwind.css?v=20261218-phase1" />
+  <link rel="stylesheet" href="css/site-tailwind.css?v=20261218-tuition" />
   <link rel="stylesheet" href="css/basic-course-landing.css?v=20261219-menu" />
   <link rel="stylesheet" href="/css/site-header.css" />
 <link rel="stylesheet" href="/css/menu-pages.css?v=20261219">
@@ -194,7 +194,15 @@
             <div class="er-ey">BASIC COURSE　 /　 에니어그램 기본과정</div>
             <h1>8주 동안,<br>혼자 배우지 않습니다.</h1>
             <p>매주 강의에서 발견한 내 모습을 코치와 함께 돌아봅니다. <br>일대일로 나눈 이야기를 일상의 관계 속에서 실천해 봅니다.</p>
-            <div class="er-price">온라인 Zoom　 ·　 한국 45만 원　 ·　 미국 $330</div>
+            <div class="er-price">온라인 Zoom · 정가 ₩450,000 / $330</div>
+            <div class="er-course-offer" hidden></div>
+            <div class="er-cert-info">
+                <a class="er-credential" href="/enneagram-certification/">ER에니어그램전문가 2급 자격증 과정 ↗</a>
+                <div>기본과정 수료 후 2급 검정에 합격하면 자격증을 취득합니다.</div>
+                <div>등록 민간자격 <span>제2026-008332호</span> · 국가공인 자격이 아닙니다.</div>
+                <div>한국직업능력연구원 <a href="https://www.pqi.or.kr/inf/qul/infQulList.do" target="_blank" rel="noopener noreferrer" class="underline">민간자격정보서비스에서 조회 ↗</a></div>
+                <div>발급기관 에니어그램 포 레스토레이션 · 검정료 ₩30,000 별도</div>
+            </div>
             <div class="er-row">
                 <a class="er-action" id="course-apply" href="#cohorts">기수 선택　→</a>
                 <a class="er-more" href="#cohorts">전체 일정 보기</a>
@@ -209,7 +217,7 @@
       <div><strong>8시간</strong><p>매주 1:1 멘토링 · 1시간씩</p></div>
       <div><strong>8명</strong><p>한 반 정원</p></div>
     </div>
-    <div class="er-early" hidden><span></span>　 <b></b></div>
+    <div class="er-early" hidden><span></span></div>
 
     <section id="cohorts" class="px-4 sm:px-6 py-16 bg-er-surface">
       <div class="max-w-4xl mx-auto">
@@ -360,7 +368,7 @@
               <li class="flex justify-between gap-3 border-b border-er-accentLight/60 pb-2"><span class="break-keep">한국</span><strong class="text-er-dark shrink-0 text-right">₩450,000</strong></li>
               <li class="flex justify-between gap-3 border-b border-er-accentLight/60 pb-2"><span class="break-keep">미국</span><strong class="text-er-dark shrink-0 text-right">$330</strong></li>
               <li class="font-bold text-er-dark">수강료 할인 · 중복 적용 불가</li>
-              <li id="course-discount">봄반 얼리버드 10% · 2027년 1월 10일까지<br>미국 태평양 시간 오후 11시 59분 마감<br>한국 시간 1월 11일 오후 4시 59분 마감<br>1인 ₩405,000 / $297</li>
+              <li id="course-discount">봄반 얼리버드 10% 할인 · 2027년 1월 10일까지<br>미국 태평양 시간 오후 11시 59분 마감<br>한국 시간 1월 11일 오후 4시 59분 마감<br>1인 ₩405,000 / $297</li>
               <li>부부 함께 신청 시 각 10% · 동일 기수에 각각 신청<br>1인 ₩405,000 / $297 · 합계 ₩810,000 / $594</li>
               <li id="couple-deadlines"></li>
               <li class="border-t border-er-accentLight pt-4 font-bold text-er-dark">장학금 신청 · 검토 후 별도 안내</li>
@@ -543,7 +551,10 @@
       });
     }
     if (next?.earlyBirdEnd && Date.now() <= Date.parse(next.earlyBirdEnd)) {
-      offer.querySelector('b').textContent = next.earlyBirdEndKo + '까지 10% 할인 (미국 태평양 시간) · ₩405,000 / $297';
+      const earlyPrice = document.querySelector('.er-course-offer');
+      earlyPrice.hidden = false;
+      earlyPrice.textContent = '얼리버드 10% 할인 · ₩405,000 / $297';
+      offer.querySelector('span').textContent += ' · 얼리버드 ' + next.earlyBirdEndKo + ' 오후 11시 59분 마감 (미국 태평양 시간)';
     } else {
       discount.remove();
     }

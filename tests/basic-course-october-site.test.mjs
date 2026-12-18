@@ -131,3 +131,14 @@ test('Spring 2027 개강 시기와 할인·장학 안내가 카탈로그와 랜�
   assert.match(landing, /풀타임 사역자\(목회자·선교사·선교단체 간사\)와 배우자/);
   assert.match(landing, /장학 신청란/);
 });
+
+test('기본과정 상단에 정가를 먼저 표시하고 2급 자격 취득 조건을 분리한다', () => {
+  const hero = landing.split('<section class="er-feature er-course">')[1].split('</section>')[0];
+  assert.match(hero, /정가 ₩450,000 \/ \$330[\s\S]*er-course-offer/);
+  assert.match(landing, /얼리버드 10% 할인 · ₩405,000 \/ \$297/);
+  assert.match(hero, /ER에니어그램전문가 2급 자격증 과정/);
+  assert.match(hero, /수료 후 2급 검정에 합격/);
+  assert.match(hero, /등록 민간자격.*2026-008332.*국가공인 자격이 아닙니다/);
+  assert.match(hero, /검정료 ₩30,000 별도/);
+  assert.match(apply, /정가 ₩450,000 \/ \$330[\s\S]*\$\{earlyBirdNote\}/);
+});

@@ -621,6 +621,20 @@
 .er-enrollment, .er-feature, .er-giving-banner, .er-hours, .er-why, .er-early, .er-org { font-family: "Apple SD Gothic Neo",sans-serif; letter-spacing: -.03em; word-break: keep-all; color: #233f32; }
 .er-ey { font: 600 13px Arial,sans-serif; letter-spacing: .14em; color: #865d32; }
 .er-enrollment { background: #fffdf6f5; padding: 21px 25px; border-left: 4px solid #926236; margin: 22px 0 0; max-width: 550px; text-align: left; box-shadow: 0 7px 24px #39280e10; }
+.er-credential { display: inline-block; font-size: 15px; color: #30543e; text-decoration: underline; text-underline-offset: 4px; margin: 5px 0; }
+.er-fees { font-size: 15px; margin-top: 10px; font-variant-numeric: tabular-nums; }
+.er-fees div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 8px; }
+.er-fees div + div { color: #85481c; font-weight: 600; }
+.er-fees small { display: block; margin-top: 4px; color: #625b4f; }
+.er-cert-info { max-width: min(490px, 50%); font-size: 14px; line-height: 1.65; margin-top: 14px; }
+.er-course-offer { color: #85481c; font-size: 16px; margin-top: 3px; }
+.er-cert-info .er-credential { font-size: 17px; font-weight: 600; }
+.er-cert-info span { white-space: nowrap; }
+@media (max-width: 760px) {
+    .er-cert-info { max-width: none; }
+    .er-course .er-row { display: grid; grid-template-columns: max-content max-content; justify-items: start; }
+    .er-fees { font-size: 14px; }
+}
 .er-enrollment h3 { font-size: 25px; margin: 6px 0 2px; font-weight: 700; }
 .er-enrollment p, .er-enrollment strong { font-size: 16px; }
 .er-enrollment strong { color: #94501e; margin-right: auto; }
