@@ -21,11 +21,12 @@ const application = {
 
 // 조건부 UPDATE를 공유 객체에 원자적으로 적용해 서버의 영속 발송 선점을 검증한다.
 function applicationQuery(row, calls, options) {
-  let update; const nullFields = [];
+  let update; const nullFields = []; const matches = [];
   const execute = () => {
     if (!update) return { data: structuredClone(row), error: null };
     const claim = Boolean(update.confirmation_email_attempted_at);
     if (claim && options.claimError) return { data: null, error: { message: 'synthetic claim failure' } };
+    if (matches.some(([field, value]) => row[field] !== value)) return { data: null, error: null };
     if (nullFields.some((field) => row[field] != null)) return { data: null, error: null };
     if (!claim) calls.updates.push(update);
     if (!claim && options.recordError) return { data: null, error: { message: 'synthetic record failure' } };
@@ -35,7 +36,11 @@ function applicationQuery(row, calls, options) {
   return {
     select() { return this; },
     update(value) { update = JSON.parse(JSON.stringify(value)); return this; },
-    eq(field, value) { assert.equal(field, 'id'); assert.equal(value, row.id); return this; },
+    eq(field, value) {
+      if (field === 'scholarship_review') matches.push([field, value]);
+      else { assert.equal(field, 'id'); assert.equal(value, row.id); }
+      return this;
+    },
     is(field, value) { assert.equal(value, null); nullFields.push(field); return this; },
     maybeSingle: async () => execute(),
     then(resolve, reject) { return Promise.resolve(execute()).then(resolve, reject); },
@@ -240,15 +245,19 @@ for (const [event, timestamp] of [
   });
 }
 
+const ministryRequest = '사역자 반액 장학 신청: 희망\n사역 정보: 가상 교회\n장학 신청: 희망';
 const ministryMessage = '전화번호: 010-0000-0000\n전임 사역자 및 사모: 해당\n사역 정보: 테스트 교회';
 for (const [region, amount, formatted] of [['KR', 225000, '₩225,000'], ['OVERSEAS', 165, '$165']]) {
-  test(`사역자 ${region} 등록 준비와 통합 메일은 같은 50% 금액을 사용한다`, async () => {
+  test(`사역자 ${region} 별도 신청 확인과 승인 후에만 반액을 안내한다`, async () => {
     const h = loadHandler({ message: ministryMessage, payment_region: region });
-    assert.equal((await h.invoke()).status, 200);
+    assert.equal((await h.invoke()).status, 409);
+    assert.equal((await h.invoke('registration', { scholarship_decision: 'ministry_half' })).status, 409);
+    assert.equal(h.calls.reservations.length, 0);
+    assert.equal((await h.invoke('registration', { scholarship_decision: 'verified_ministry_half' })).status, 200);
     assert.equal(h.calls.reservations[0][region === 'KR' ? 'p_payment_amount_krw' : 'p_payment_amount_usd'], amount);
     const html = h.calls.emails[0].html;
     assert.ok(html.includes(`<strong style="font-size:24px;color:#17634b">${formatted}</strong>`));
-    assert.match(html, /사역자 50% 할인 적용/);
+    assert.match(html, /반액 장학금이 승인/);
     if (region === 'KR') {
       assert.match(html, /원화 계좌이체 ₩225,000/);
       assert.doesNotMatch(html, /원화 계좌이체 ₩450,000/);
@@ -265,12 +274,12 @@ for (const message of ['', '전임 사역자 및 사모: 해당 없음', '전임
 }
 for (const field of ['receipt_email_sent_at', 'registration_email_sent_at']) {
   test(`${field}가 있으면 정원 예약만 하고 안내를 중복 발송하지 않는다`, async () => {
-    const h = loadHandler({ [field]: '2026-09-14T00:00:00Z', message: ministryMessage });
+    const h = loadHandler({ [field]: '2026-09-14T00:00:00Z', message: '' });
     const res = await h.invoke();
     assert.equal(res.status, 200);
     assert.deepEqual(await res.json(), { ok: true, registration: { prepared: true, status: 'payment_pending' }, email: { skipped: true, reason: 'already_sent' } });
     assert.equal(h.calls.reservations.length, 1);
-    assert.equal(h.calls.reservations[0].p_payment_amount_krw, 225000);
+    assert.equal(h.calls.reservations[0].p_payment_amount_krw, 450000);
     assert.equal(h.calls.emails.length, 0);
   });
 }
@@ -308,11 +317,11 @@ test('발송 선점 기록 저장에 실패하면 메일 API를 호출하지 않
 });
 for (const [code, discounted] of [['growth_101', false], ['growth_201', true], ['growth_202', true]]) {
   test(`실제로 개설된 ${code}는 원화 3개월 금액과 월 분납액을 안내한다`, async () => {
-    const h = loadHandler({ program_key: code, cohort_key: 'growth-test', payment_region: 'OVERSEAS', message: discounted ? ministryMessage : '' }, {
+    const h = loadHandler({ program_key: code, cohort_key: 'growth-test', payment_region: 'OVERSEAS', message: discounted ? ministryRequest : '' }, {
       growthCourse: { id: 'course-id', code, kind: 'growth', title: '심화성장 테스트' },
       growthCohort: { id: 'cohort-id', course_id: 'course-id' },
     });
-    assert.equal((await h.invoke()).status, 200);
+    assert.equal((await h.invoke('registration', discounted ? { scholarship_decision: 'ministry_half' } : {})).status, 200);
     assert.equal(h.calls.reservations[0].p_payment_currency, 'KRW');
     assert.equal(h.calls.reservations[0].p_payment_amount_krw, discounted ? 75000 : 150000);
     assert.equal(h.calls.reservations[0].p_payment_amount_usd, null);
@@ -536,7 +545,17 @@ for (const [region, discount] of [['KR', false], ['KR', true], ['OVERSEAS', fals
     const message = discount ? ministryMessage.replaceAll('\n', '\r\n') : '';
     const h = loadIntake({ message, payment_region: region, payment_preference: region === 'KR' ? 'kr_bank' : 'zelle', is_full_time_ministry: discount });
     assert.equal((await h.invoke()).status, 200);
-    const amount = region === 'KR' ? (discount ? 225000 : 450000) : (discount ? 165 : 330);
+    if (discount) {
+      const row = h.calls.inserts[0];
+      assert.equal(row.scholarship_review, 'pending');
+      assert.equal(row.payment_amount_krw, null);
+      assert.equal(row.payment_amount_usd, null);
+      assert.doesNotMatch(h.calls.emails[1].html, /할인 적용|계좌이체|Zelle|납부 금액/);
+      assert.ok(h.calls.updates[0].receipt_email_sent_at);
+      assert.ok(!h.calls.updates[0].confirmation_email_sent_at);
+      return;
+    }
+    const amount = region === 'KR' ? 450000 : 330;
     const field = region === 'KR' ? 'payment_amount_krw' : 'payment_amount_usd';
     assert.equal(h.calls.inserts[0][field], amount);
     assert.equal(h.calls.emails.length, 2, '운영자 알림 한 통과 신청자 안내 한 통');
@@ -553,7 +572,7 @@ for (const [region, discount] of [['KR', false], ['KR', true], ['OVERSEAS', fals
   });
 }
 
-test('사역자 심화 접수는 원화 총 75000원·3개월 월 25000원을 저장하고 안내한다', async () => {
+test('사역자 심화 접수는 승인 전 분납 안내와 금액 확정을 보류한다', async () => {
   const h = loadIntake({ program_key: 'growth_101', cohort_key: 'growth-2026', message: ministryMessage, payment_region: 'OVERSEAS' }, {
     growthCourse: { id: 'growth-id', code: 'growth_101', title: '심화성장101', kind: 'growth' },
     growthCohort: { id: 'growth-cohort', course_id: 'growth-id' },
@@ -561,9 +580,9 @@ test('사역자 심화 접수는 원화 총 75000원·3개월 월 25000원을 �
   assert.equal((await h.invoke()).status, 200);
   assert.equal(h.calls.inserts[0].cohort_key, 'growth-2026');
   assert.equal(h.calls.inserts[0].payment_currency, 'KRW');
-  assert.equal(h.calls.inserts[0].payment_amount_krw, 75000);
+  assert.equal(h.calls.inserts[0].payment_amount_krw, null);
   assert.equal(h.calls.inserts[0].payment_amount_usd, null);
-  assert.match(h.calls.emails[1].html, /월 ₩25,000씩 3회/);
+  assert.match(h.calls.emails[1].html, /장학 신청 안내/);
   assert.doesNotMatch(h.calls.emails[1].html, /USD|10월|Zelle/);
 });
 
@@ -653,14 +672,14 @@ for (const [label, message, createdAt, krw, usd, text] of [
   ['얼리버드', header(), duringEarlyBird, 405000, 297, /얼리버드 10% 할인 적용/],
   ['얼리버드 마감 후 정가', header(), afterEarlyBird, 450000, 330, null],
   ['부부', header('부부 동반 신청: 해당', '배우자 이름: 가상 배우자'), afterEarlyBird, 405000, 297, /부부 10% 할인 적용/],
-  ['사역자·배우자', header('전임 사역자 및 사모: 해당'), afterEarlyBird, 225000, 165, /사역자 50% 할인 적용/],
-  ['사역자와 얼리버드·부부는 중복되지 않는다', header('전임 사역자 및 사모: 해당', '부부 동반 신청: 해당'), duringEarlyBird, 225000, 165, /사역자 50% 할인 적용/],
+  ['사역자·배우자', header(ministryRequest), afterEarlyBird, 225000, 165, /반액 장학금이 승인/],
+  ['사역자와 얼리버드·부부는 중복되지 않는다', header(ministryRequest, '부부 동반 신청: 해당'), duringEarlyBird, 225000, 165, /반액 장학금이 승인/],
   ['부부와 얼리버드는 중복되지 않는다', header('부부 동반 신청: 해당'), duringEarlyBird, 405000, 297, /부부 10% 할인 적용/],
 ]) {
   for (const [region, expected, field] of [['KR', krw, 'p_payment_amount_krw'], ['OVERSEAS', usd, 'p_payment_amount_usd']]) {
     test(`Spring 2027 ${label}: ${region} 금액과 메일이 일치한다`, async () => {
       const h = loadHandler({ cohort_key: spring, created_at: createdAt, message, payment_region: region });
-      assert.equal((await h.invoke()).status, 200);
+      assert.equal((await h.invoke('registration', message.includes('사역자 반액') ? { scholarship_decision: 'ministry_half' } : {})).status, 200);
       assert.equal(h.calls.reservations[0][field], expected);
       const html = h.calls.emails[0].html;
       if (text) assert.match(html, text); else assert.doesNotMatch(html, /할인 적용/);
@@ -676,19 +695,101 @@ test('자유 입력란에 적은 할인·장학 표시 문장은 인정하지 �
   assert.doesNotMatch(h.calls.emails[0].html, /할인 적용|장학 신청 안내/);
 });
 
-test('장학 신청은 금액을 바꾸지 않고 신청자 안내에 검토 안내를 포함한다', async () => {
+test('장학 미승인 시 일반 수강료를 안내하며 재정 상황을 노출하지 않는다', async () => {
   const h = loadHandler({ cohort_key: spring, created_at: afterEarlyBird, message: header('장학 신청: 희망', '재정 상황: 가상 사정') });
-  assert.equal((await h.invoke()).status, 200);
+  assert.equal((await h.invoke('registration', { scholarship_decision: 'declined' })).status, 200);
   assert.equal(h.calls.reservations[0].p_payment_amount_krw, 450000);
-  assert.match(h.calls.emails[0].html, /장학 신청 안내/);
+  assert.match(h.calls.emails[0].html, /승인되지 않았습니다/);
   assert.doesNotMatch(h.calls.emails[0].html, /가상 사정/);
 });
 
-test('접수 단계에서도 Spring 얼리버드와 장학 안내가 저장 금액·메일에 반영된다', async () => {
+test('장학 접수 시 얼리버드 기간에도 납부 안내를 보류한다', async () => {
   const h = loadIntake({ message: header('장학 신청: 희망', '재정 상황: 가상 사정') }, { now: Date.parse(duringEarlyBird) });
   assert.equal((await h.invoke()).status, 200);
-  assert.equal(h.calls.inserts[0].payment_amount_krw, 405000);
+  assert.equal(h.calls.inserts[0].payment_amount_krw, null);
   assert.ok(h.calls.emails[0].html.includes('장학 신청 있음'));
-  assert.match(h.calls.emails[1].html, /얼리버드 10% 할인 적용/);
+  assert.doesNotMatch(h.calls.emails[1].html, /할인 적용|결제 방법/);
   assert.match(h.calls.emails[1].html, /장학 신청 안내/);
+});
+
+for (const [decision, message, amount] of [
+  ['ministry_half', ministryRequest, 225000],
+  ['financial_half', header('장학 신청: 희망', '재정 상황: 가상 사정'), 225000],
+  ['financial_full', header('장학 신청: 희망', '재정 상황: 가상 사정'), 0],
+  ['declined', ministryRequest, 405000],
+]) {
+  test(`신청부터 심사 결과까지 · ${decision} · 접수시점 할인 보존 및 중복 차단`, async () => {
+    const intake = loadIntake({ message, scholarship_decision: 'financial_full', payment_amount_krw: 0 },
+      { now: Date.parse(duringEarlyBird) });
+    assert.equal((await intake.invoke()).status, 200);
+    const row = { ...intake.calls.inserts[0], ...intake.calls.updates[0], created_at: duringEarlyBird };
+    assert.equal(row.scholarship_review, 'pending');
+    assert.equal(row.payment_amount_krw, null);
+    assert.ok(row.receipt_email_sent_at);
+    assert.ok(!row.confirmation_email_sent_at);
+    assert.doesNotMatch(intake.calls.emails[1].html, /카카오뱅크|Zelle|가상 사정|송금 메모/);
+    const h = loadHandler(row);
+    assert.equal((await h.invoke()).status, 409);
+    assert.equal(h.calls.reservations.length, 0);
+    assert.equal(h.calls.emails.length, 0);
+    const body = { scholarship_decision: decision };
+    assert.equal((await h.invoke('registration', body)).status, 200);
+    assert.equal(h.row.scholarship_review, decision);
+    assert.equal(h.row.scholarship_reviewed_by, 'synthetic-head');
+    assert.ok(h.row.scholarship_reviewed_at);
+    assert.equal(h.calls.reservations[0].p_payment_amount_krw, amount);
+    assert.equal(h.calls.emails.length, 1);
+    const html = h.calls.emails[0].html;
+    assert.doesNotMatch(html, /가상 사정|사역자 50% 할인/);
+    if (!amount) {
+      assert.match(html, /전액 장학금이 승인/);
+      assert.doesNotMatch(html, /입금자|Zelle|송금|결제 방법/);
+    } else if (decision === 'declined') assert.match(html, /얼리버드 10% 할인 적용/);
+    else assert.match(html, /반액 장학금이 승인/);
+    assert.equal((await h.invoke('registration', body)).status, 200);
+    assert.equal(h.calls.emails.length, 1);
+    assert.equal(h.calls.reservations.length, 1);
+    assert.equal((await h.invoke('registration', { scholarship_decision: decision === 'declined' ? 'ministry_half' : 'declined' })).status, 409);
+  });
+}
+
+test('비담당자·신청 유형 불일치·이미 안내한 구형 신청은 결정을 저장하지 않는다', async () => {
+  for (const [row, role, decision, status] of [
+    [{ message: ministryRequest }, 'coach', 'ministry_half', 403],
+    [{ message: ministryRequest }, 'head_coach', 'financial_full', 409],
+    [{ message: ministryRequest }, 'head_coach', 'unexpected', 409],
+    [{ message: ministryMessage, receipt_email_sent_at: duringEarlyBird }, 'head_coach', 'verified_ministry_half', 409],
+    [{ message: '' }, 'head_coach', 'financial_half', 409],
+  ]) {
+    const h = loadHandler(row, { role });
+    assert.equal((await h.invoke('registration', { scholarship_decision: decision })).status, status);
+    assert.equal(h.calls.updates.length + h.calls.emails.length + h.calls.reservations.length, 0);
+  }
+});
+
+test('장학 결정 동시 요청 시 한 건만 저장하고 결과 메일도 한 번만 전송한다', async () => {
+  const sharedRow = { ...application, message: ministryRequest, scholarship_review: 'pending' };
+  const h = loadHandler({}, { sharedRow });
+  const responses = await Promise.all(['ministry_half', 'declined'].map(scholarship_decision =>
+    h.invoke('registration', { scholarship_decision })));
+  assert.deepEqual(responses.map(r => r.status).sort(), [200, 409]);
+  assert.equal(h.calls.reservations.length, 1);
+  assert.equal(h.calls.emails.length, 1);
+});
+
+test('정원 대기 후 재시도는 저장된 장학 결정을 재사용한다', async () => {
+  const sharedRow = { ...application, message: ministryRequest, scholarship_review: 'pending' };
+  const h = loadHandler({}, { sharedRow, waitlisted: true });
+  assert.equal((await h.invoke('registration', { scholarship_decision: 'ministry_half' })).status, 409);
+  assert.equal(h.calls.emails.length, 0);
+  const retry = loadHandler({}, { sharedRow });
+  assert.equal((await retry.invoke()).status, 200);
+  assert.equal(retry.calls.reservations[0].p_payment_amount_krw, 225000);
+  assert.equal(retry.calls.emails.length, 1);
+});
+
+test('장학 승인 뒤 취소된 신청은 재시도로 되살리지 않는다', async () => {
+  const h = loadHandler({ status: 'cancelled', message: ministryRequest, scholarship_review: 'ministry_half' });
+  assert.equal((await h.invoke()).status, 409);
+  assert.equal(h.calls.reservations.length + h.calls.emails.length, 0);
 });

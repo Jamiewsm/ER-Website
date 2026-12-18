@@ -242,3 +242,45 @@ test("education migrations and review-only notice draft preserve every existing 
     await db.close();
   }
 });
+
+test("pending scholarships block status and amount edits until a single authorized review", async () => {
+  const db = await createDB();
+  try {
+    await db.exec(`
+      create function require_head_coach() returns void language plpgsql as $$begin if not public.edu_is_head() then raise exception 'head_coach_required';end if;end$$;
+      create table public_notices(legacy_key integer,summary text,body text,body_is_html boolean,program_period text,updated_at timestamptz);
+      alter table program_applications add column payment_region text, add column payment_currency text,
+        add column payment_amount_krw bigint, add column payment_amount_usd numeric,
+        add column confirmation_email_attempted_at timestamptz, add column confirmation_email_sent_at timestamptz,
+        add column registration_email_sent_at timestamptz;
+      create or replace function auth.role() returns text language sql as
+        $$ select current_setting('request.jwt.claim.role',true) $$;
+      insert into program_applications(id,status,payment_amount_krw) values ('${uid(180)}','confirmed',225000);
+    `);
+    await seed(db);
+    await db.exec(await readFile(new URL("../supabase/migrations/20260908091000_education_registration_capacity.sql", import.meta.url), "utf8"));
+    await db.exec(await readFile(new URL("../supabase/migrations/20261218150000_program_scholarship_review.sql", import.meta.url), "utf8"));
+    const id = uid(181);
+    await db.exec(`insert into program_applications(id,status,scholarship_review) values ('${id}','received','pending')`);
+    const update = set => db.exec(`update program_applications set ${set} where id='${id}'`);
+    for (const set of ["status='confirmed'", "status='payment_pending'", "payment_amount_krw=225000", "payment_amount_usd=165"]) {
+      await assert.rejects(update(set), /program_scholarship_pending/);
+    }
+    const reserve = () => db.query("select * from admin_prepare_program_application_registration($1,'enneagram_basic_2027_02',8,'KR','KRW',null,225000)", [id]);
+    await asUser(db, users.head, async () => {
+      await assert.rejects(reserve(), /program_scholarship_pending/);
+    });
+    const approve = `scholarship_review='ministry_half',scholarship_reviewed_by='${uid(182)}',scholarship_reviewed_at=now()`;
+    await assert.rejects(update(approve), /scholarship_review_locked/);
+    await db.exec("set request.jwt.claim.role='service_role'");
+    await update(approve);
+    await assert.rejects(update("scholarship_review='declined'"), /scholarship_review_locked/);
+    await db.exec("set request.jwt.claim.role='authenticated'");
+    await asUser(db, users.head, async () => {
+      assert.equal((await reserve()).rows[0].status, "payment_pending");
+    });
+    assert.equal((await db.query("select count(*)::int as n from program_applications where payment_amount_krw=225000")).rows[0].n, 2);
+  } finally {
+    await db.close();
+  }
+});
