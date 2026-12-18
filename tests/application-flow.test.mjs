@@ -297,3 +297,16 @@ test('homepage offer follows the enrollment and discount cutoffs in the course c
   clock.now = Date.parse('2028-01-01');
   assert.doesNotMatch(offer(), /수강 신청|10%/);
 });
+
+test('ministry scholarship alone requests review without triggering automatic half price', async () => {
+  const a = app({open:true});
+  await a.submit({
+    phone:'000', category:'성경적 에니어그램 기본과정', cohort_key:'enneagram_basic_2027_02',
+    payment_region:'KR', payment_preference:'kr_bank', covenant_agree:'on',
+    is_full_time_ministry:'yes', ministry_context:'교회 사역'
+  }, 'enneagram_basic_spring');
+  const message = a.requests[0].payload.message;
+  assert.match(message, /^사역자 반액 장학 신청: 희망$/m);
+  assert.match(message, /^장학 신청: 희망$/m);
+  assert.doesNotMatch(message, /전임 사역자 및 사모: 해당/);
+});

@@ -142,7 +142,7 @@ function renderSupport() {
             </details>
             <details>
                 <summary>전액 장학도 받을 수 있나요?</summary>
-                <p>목회자·선교사·사역자·사모와 그 가족에게 모든 프로그램·상담·코칭 비용의 절반을 반액 장학으로 지원합니다. 경제적 어려움이 큰 분께 전액을 지원한 사례가 있습니다. 참여를 희망하는 과정과 상황을 알려 주시면 등록 전에 지원 가능 여부와 비용을 안내드립니다.</p>
+                <p>목회자·선교사·사역자·사모와 그 가족은 모든 프로그램·상담·코칭 비용의 절반을 지원하는 반액 장학금을 신청할 수 있습니다. 신청 후 검토를 거쳐 지원 여부를 안내합니다. 경제적 어려움이 큰 분께 전액을 지원한 사례가 있습니다. 참여를 희망하는 과정과 상황을 알려 주시면 등록 전에 지원 가능 여부와 비용을 안내드립니다.</p>
             </details>
             <details>
                 <summary>후원금이 어떻게 쓰였는지 알 수 있나요?</summary>
@@ -153,6 +153,7 @@ function renderSupport() {
                 <p>${escapeHtml(receiptNotice)}</p>
             </details>
             <div class="help"><a class="textlink" href="mailto:hello@er-coaching.com">후원 문의 · hello@er-coaching.com</a>
+                <a class="textlink" href="/insights/share/?card=scholarship">후원 카드 만들기</a>
                 <button class="textlink" onclick="shareScholarshipPage()">후원 페이지 공유하기</button></div>
             <p id="scholarship-share-status" role="status"></p>
             <div class="help"><span>장학 지원이 필요하신가요?</span><a class="textlink" target=_blank rel=noopener href="/#apply?track=ministry">사역자 장학 신청 안내 ↗</a></div>

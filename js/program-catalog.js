@@ -111,6 +111,9 @@
     const ts = now == null ? Date.now() : now;
     return BASIC_COURSE_COHORTS.map((cohort) => ({
       ...cohort,
+      deadlineKo: new Date(cohort.recruitmentEnd).toLocaleDateString('ko-KR', {
+        timeZone: 'America/Los_Angeles', month: 'long', day: 'numeric'
+      }),
       open: isCohortRecruitmentOpen(cohort, ts)
     }));
   }

@@ -148,6 +148,18 @@ function renderSection(sectionId, payload = null, options = {}) {
     }
 
     main.innerHTML = html;
+    if (sectionId === 'apply' && payload?.apply_source === 'gift'
+        && ['KR', 'OVERSEAS'].includes(payload.gift_region)
+        && window.ERProgramCatalog?.getOpenBasicCourseCohorts().some(cohort => cohort.focus === payload.focus)) {
+        const proxy = main.querySelector('[name="is_proxy_application"]');
+        const region = main.querySelector('[name="payment_region"]');
+        if (proxy && region) {
+            proxy.checked = true;
+            proxy.dispatchEvent(new Event('change'));
+            region.value = payload.gift_region;
+            region.dispatchEvent(new Event('change'));
+        }
+    }
     if (sectionId !== 'home' && typeof closeParentsWorkshopPromo === 'function') {
         closeParentsWorkshopPromo();
     }

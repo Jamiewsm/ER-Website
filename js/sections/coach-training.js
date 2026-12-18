@@ -82,7 +82,7 @@ function renderCoachTraining() {
     return `
         <div class="bg-er-base min-h-screen">
             <div class="er-edition">
-                <section class="pub-hero" style="--scene:url(/assets/er-visual/home-green-seat-764.webp)">
+                <section class="pub-hero" style="--scene:url(/images/chair.png)">
                     <div class="pub-wrap">
                         <div class="pub-ey">Coach training　 /　 ER 전문가 과정</div>
                         <h1>나의 회복에서,<br>다른 사람의 회복을<br>돕는 사람으로.</h1>

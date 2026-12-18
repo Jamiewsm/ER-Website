@@ -77,6 +77,7 @@ function renderAnnualReport() {
                 <p>에니어그램 기본과정 수료생</p>
                 <div class="pub-row">
                     <a class="pub-btn" href="/#community">회복 이야기 읽기　→</a>
+                    <a class="pub-line" href="/insights/share/?card=report">보고서 공유하기</a>
                 </div>
             </div>
         </section>

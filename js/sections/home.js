@@ -88,11 +88,11 @@ function renderHome() {
     </svg>`;
 
     const images = {
-        background: { src: 'assets/er-visual/home-background-1535.webp', srcset: 'assets/er-visual/home-background-480.webp 480w, assets/er-visual/home-background-768.webp 768w, assets/er-visual/home-background-1535.webp 1535w', width: 1535, height: 864 },
-        parenting: { src: 'assets/er-visual/home-parent-child-768.webp', srcset: 'assets/er-visual/home-parent-child-480.webp 480w, assets/er-visual/home-parent-child-768.webp 768w, assets/er-visual/home-parent-child-1100.webp 1100w', width: 1100, height: 605 },
-        couple: { src: 'assets/er-visual/home-couple-768.webp', srcset: 'assets/er-visual/home-couple-480.webp 480w, assets/er-visual/home-couple-768.webp 768w, assets/er-visual/home-couple-1100.webp 1100w', width: 1100, height: 605 },
-        team: { src: 'assets/er-visual/home-team-768.webp', srcset: 'assets/er-visual/home-team-480.webp 480w, assets/er-visual/home-team-768.webp 768w, assets/er-visual/home-team-1100.webp 1100w', width: 1100, height: 605 },
-        hands: { src: 'assets/er-visual/home-hands-green-763.webp', srcset: 'assets/er-visual/home-hands-green-480.webp 480w, assets/er-visual/home-hands-green-763.webp 763w', width: 763, height: 386 }
+        background: { src: 'assets/er-visual/home-background-1535.webp', srcset: 'assets/er-visual/home-background-1535.webp 1535w', width: 1535, height: 864 },
+        parenting: { src: 'assets/er-visual/home-parent-child-1100.webp', srcset: 'assets/er-visual/home-parent-child-1100.webp 1100w', width: 1100, height: 605 },
+        couple: { src: 'assets/er-visual/home-couple-1100.webp', srcset: 'assets/er-visual/home-couple-1100.webp 1100w', width: 1100, height: 605 },
+        team: { src: 'assets/er-visual/home-team-1100.webp', srcset: 'assets/er-visual/home-team-1100.webp 1100w', width: 1100, height: 605 },
+        hands: { src: '/images/living.png', srcset: '/images/living.png 1535w', width: 1535, height: 627 }
     };
 
     const seminarFee = {
@@ -115,7 +115,7 @@ function renderHome() {
             title: '부부 세미나',
             text: '교회·기관이 교인 부부를 위해 개최를 요청하는 세미나입니다. 개인 부부는 상담·코칭으로 신청합니다.',
             ...seminarFee,
-            image: { src: 'assets/er-visual/home-card-speaker.webp', width: 1120, height: 374 },
+            image: { src: 'images/speaker.png', width: 2170, height: 725 },
             artwork: 'speaker',
             position: '24% center',
             button: '부부 세미나 안내',
@@ -166,7 +166,7 @@ function renderHome() {
                 ]]
             ],
             price: '과정 안내',
-            image: { src: 'assets/er-visual/home-card-education.webp', width: 920, height: 517 },
+            image: { src: 'images/course.png', width: 2048, height: 1150 },
             artwork: 'education',
             position: 'center',
             button: '전문가 과정 보기',
@@ -292,7 +292,7 @@ function renderHome() {
                                 <h3>에니어그램 8주 기본과정</h3>
                                 <p>${cohort.startShortKo} · 온라인 Zoom · 정원 8명</p>
                                 <div class="er-row">
-                                    ${earlyBird ? `<strong>${cohort.earlyBirdEndKo}까지 10% 할인</strong>` : ''}
+                                    ${earlyBird ? `<strong>${cohort.earlyBirdEndKo}까지 10% 할인 · 미국 태평양 시간<br>₩405,000 / $297</strong>` : ''}
                                     <a class="er-more" href="/basic-course">과정 보기 ↗</a>
                                     <a class="er-action" href="/#apply?track=paid&amp;focus=${cohort.focus}&amp;apply_source=home_hero_offer">수강 신청</a>
                                 </div>
@@ -361,6 +361,7 @@ function renderHome() {
                             </li>
                         `).join('')}
                     </ul>
+                    <a href="/insights/">ER 인사이트 읽기 →</a>
                     <a href="#report2026">2026년 연간 사역 보고서 보기 →</a>
                     <a href="/basic-course">2027년 8주 기본과정 보기 →</a>
                 </section>
@@ -515,7 +516,7 @@ function renderHome() {
 
                     <div class="mt-10 overflow-hidden rounded-2xl border border-[#d8cbb8] bg-er-green text-er-surface shadow-[0_24px_60px_rgba(101,116,83,0.18)]">
                         <div class="relative min-h-[21rem] px-6 py-10 sm:px-10 lg:px-20 lg:py-14">
-                            <img src="assets/er-visual/home-green-seat-764.webp" srcset="assets/er-visual/home-card-coaching.webp" width="1600" height="900" loading="lazy" decoding="async" alt="" class="home-coaching-photo absolute inset-0 h-full w-full object-cover">
+                            <img src="assets/er-visual/home-card-coaching.webp" srcset="assets/er-visual/home-card-coaching.webp" width="1600" height="900" loading="lazy" decoding="async" alt="" class="home-coaching-photo absolute inset-0 h-full w-full object-cover">
                             <div class="home-coaching-shade absolute inset-0"></div>
                             <div class="relative max-w-xl">
                                 <h2 class="text-3xl font-black leading-tight tracking-[-0.02em] break-keep sm:text-4xl">어디에서 시작할까요?</h2>

@@ -113,7 +113,7 @@ function renderCoaches() {
                     <div class="w-8 h-8 rounded-full bg-er-greenTint text-er-green flex items-center justify-center shrink-0">
                         ${svgCross}
                     </div>
-                    <span class="text-er-body font-medium text-sm break-keep">목회자·선교사·사역자·사모와 그 가족에게는 모든 프로그램·상담·코칭에 <span class="font-bold text-er-inkSoft">반액 장학</span>을 제공합니다.</span>
+                    <span class="text-er-body font-medium text-sm break-keep">목회자·선교사·사역자·사모와 그 가족은 <span class="font-bold text-er-inkSoft">반액 장학</span>을 신청할 수 있습니다. 검토 후 지원 여부를 안내드립니다.</span>
                 </div>
                 <a class="shrink-0 text-er-green underline" href="/#support">장학금 후원</a>
             </div>

@@ -85,7 +85,7 @@ function renderCommunity() {
                         <a class="pub-line" href="/#parenting">부모교육 보기 →</a>
                     </article>
                     <article>
-                        <img alt="" loading="lazy" src="/assets/er-visual/home-couple-768.webp">
+                        <img alt="" loading="lazy" src="/assets/er-visual/home-couple-1100.webp">
                         <div class="pub-ey">심화과정 수강 · 부부</div>
                         <blockquote class="pub-story">“부부가 함께 심리를 배우며 서로의 기질 차이를 이해하게 되었고, 상대를 바꾸려 하기보다 존중하는 대화 방식으로 전환할 수 있었습니다.”</blockquote>
                         <a class="pub-line" href="/#programs?tab=individual">상담·코칭 보기 →</a>

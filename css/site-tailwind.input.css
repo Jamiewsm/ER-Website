@@ -169,8 +169,8 @@
 }
 
 /* Shared menu photography and typography. */
-.er-hero--about { --photo: url('/assets/er-visual/home-hands-green-763.webp'); }
-.er-hero--coach-training { --photo: url('/assets/er-visual/home-green-seat-764.webp'); }
+.er-hero--about { --photo: url('/images/living.png'); }
+.er-hero--coach-training { --photo: url('/images/chair.png'); }
 .er-hero {
     position: relative;
     isolation: isolate;
@@ -243,7 +243,7 @@
     .er-hero-inner > p, .er-hero--support p:not(.er-kicker) { font-size: .9375rem; }
 }
 
-.er-hero--coaches, .er-hero--apply, .er-hero--notices { --photo: url('/assets/er-visual/home-green-seat-764.webp'); }
+.er-hero--coaches, .er-hero--apply, .er-hero--notices { --photo: url('/images/chair.png'); }
 .er-hero--stories { --photo: url('/assets/er-visual/home-menu-window.webp'); }
 .er-hero--types { --photo: url('/assets/er-visual/home-menu-study.webp'); }
 .er-hero--org { --photo: url('/assets/er-visual/home-menu-audience.webp'); }
@@ -284,7 +284,7 @@
 .journey-quote blockquote::before { content: '“'; display: block; color: #927546; font: 4rem/.6 Georgia,serif; }
 .journey-course {
     --forest: #123e30;
-    --seedling: url('/assets/er-visual/home-hands-green-763.webp');
+    --seedling: url('/images/living.png');
     position: relative;
     isolation: isolate;
     overflow: hidden;
@@ -370,7 +370,7 @@
 .program-nested { width: 100%; margin-bottom: 1.5rem; }
 .program-target { scroll-margin-top: 6rem; }
 .program-intro[data-theme="test"] {
-    --photo: url('/assets/er-visual/home-green-seat-764.webp');
+    --photo: url('/images/chair.png');
     --bg: #dbe5d7;
     --ink: #233f32;
     --accent: #43664b;
@@ -400,7 +400,7 @@
     --accent: #c2def3;
 }
 .program-intro[data-theme="coach"] {
-    --photo: url('/assets/er-visual/home-card-speaker.webp');
+    --photo: url('/images/speaker.png');
     --bg: #152d46;
     --ink: #fbfaf3;
     --accent: #e1c294;
@@ -555,7 +555,7 @@
 .er-giving details[open] summary:after { content: "−"; }
 .er-giving details p { margin-top: 13px; font-size: 16px; color: #46584e; }
 .er-giving .help { padding-top: 26px; font-size: 16px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.er-giving .closing { background: linear-gradient(90deg,#142f25fa,#19382cd9 44%,transparent 100%),url(../assets/er-visual/home-hands-green-763.webp) right 48%/65% auto no-repeat,#18382b; color: white; }
+.er-giving .closing { background: linear-gradient(90deg,#142f25fa,#19382cd9 44%,transparent 100%),url(../images/living.png) right 48%/65% auto no-repeat,#18382b; color: white; }
 .er-giving .closing .wrap { padding: 68px 0; }
 .er-giving .closing h2 { font-size: 38px; }
 .er-giving .closing p { color: #e0e7db; margin: 15px 0 23px; max-width: 480px; }
@@ -606,7 +606,7 @@
     .er-giving .faq { padding: 42px 0; }
     .er-giving .faq summary { font-size: 16px; }
     .er-giving .help { display: grid; font-size: 14px; }
-    .er-giving .closing { background: linear-gradient(0deg,#18382b 45%,#18382bda 55%,transparent 90%),url(../assets/er-visual/home-hands-green-763.webp) center top/100% auto no-repeat,#18382b; }
+    .er-giving .closing { background: linear-gradient(0deg,#18382b 45%,#18382bda 55%,transparent 90%),url(../images/living.png) center top/100% auto no-repeat,#18382b; }
     .er-giving .closing .wrap { padding: 170px 0 38px; }
     .er-giving .closing p { font-size: 16px; }
     .er-giving .closing .primary { width: 100%; }
@@ -639,7 +639,7 @@
 .er-hours strong { font: 500 39px Georgia,AppleMyungjo,serif; }
 .er-hours p { font-size: 15px; margin-top: 6px; color: #eceadf; }
 .er-early, .er-org { text-align: center; background: #f4ebda; color: #765126; padding: 18px; font-size: 17px; }
-.er-giving-banner { padding: 55px 7%; margin-top: 46px; background: linear-gradient(90deg,#f3eee2 39%,transparent 76%),url('/assets/er-visual/home-hands-green-763.webp') right 46%/65% auto no-repeat,#f3eee2; border-radius: 14px; }
+.er-giving-banner { padding: 55px 7%; margin-top: 46px; background: linear-gradient(90deg,#f3eee2 39%,transparent 76%),url('/images/living.png') right 46%/65% auto no-repeat,#f3eee2; border-radius: 14px; }
 .er-giving-banner h2 { font-size: 43px; }
 .er-giving-banner a { display: inline-block; margin-top: 25px; }
 .er-why { padding: 26px; border-left: 1px solid #eee7da; }
@@ -670,7 +670,7 @@
     .er-enrollment p, .er-enrollment strong { font-size: 14px; }
     .er-enrollment strong { width: 100%; }
     .er-enrollment .er-row { gap: 10px 20px; padding-top: 10px; }
-    .er-giving-banner { --pic: url('/assets/er-visual/home-hands-green-763.webp'); padding-top: 205px; }
+    .er-giving-banner { --pic: url('/images/living.png'); padding-top: 205px; }
     .er-why { padding: 16px 20px; border-bottom: 1px solid #eee7da; }
     .er-why small { float: right; }
 }

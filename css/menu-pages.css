@@ -6,7 +6,7 @@
 .cover-church { --cover: url('/assets/er-visual/home-menu-audience.webp'); }
 .cover-couple { --cover: url('/assets/er-visual/home-couple-1100.webp'); }
 .cover-parenting { --cover: url('/assets/er-visual/home-card-parenting.webp'); }
-.cover-team { --cover: url('/assets/er-visual/home-card-speaker.webp'); }
+.cover-team { --cover: url('/images/speaker.png'); }
 .cover-workshop { --cover: url('/assets/er-visual/home-background-1535.webp'); }
 .cover-child { --cover: url('/assets/er-visual/home-parent-child-1100.webp'); }
 .menu-cover {
@@ -185,7 +185,7 @@
 .er-edition article img { width: 100%; aspect-ratio: 1.52; object-fit: cover; display: block; margin-bottom: 22px; }
 .er-edition article p { font-size: 16px; }
 .er-edition article .pub-line { margin-top: 12px; }
-.er-edition .pub-wide { background: linear-gradient(90deg,#163a2c 32%,transparent 87%),url(/assets/er-visual/home-hands-green-763.webp) right 45%/70% auto no-repeat,#163a2c; }
+.er-edition .pub-wide { background: linear-gradient(90deg,#163a2c 32%,transparent 87%),url(/images/living.png) right 45%/70% auto no-repeat,#163a2c; }
 .er-edition .pub-end { text-align: center; }
 .er-edition .pub-end .pub-row, .er-edition .pub-end .pub-ey { justify-content: center; }
 .er-edition .pub-story { font-size: 22px; line-height: 1.65; letter-spacing: -.04em; }
@@ -216,7 +216,7 @@
     .er-edition { font-size: 16px; }
     .er-edition .pub-wrap { width: 88%; }
     .er-edition .pub-hero, .er-edition .pub-wide { background: linear-gradient(180deg,transparent 130px,#163a2c 265px),var(--scene) center top/auto 294px no-repeat,#163a2c; }
-    .er-edition .pub-wide { --scene: url(/assets/er-visual/home-hands-green-763.webp); }
+    .er-edition .pub-wide { --scene: url(/images/living.png); }
     .er-edition .pub-hero .pub-wrap { padding: 230px 0 38px; }
     .er-edition .pub-wide { padding: 240px 0 44px; }
     .er-edition .pub-year { font-size: 34px; margin-top: 20px; }

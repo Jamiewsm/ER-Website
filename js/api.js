@@ -207,14 +207,15 @@ async function handleApplySubmit(event, source, successPayload) {
   var earlyCohortKey = (formData.get('cohort_key') || '').toString().trim();
   if (earlyCohortKey) extraLines.push('희망 기수: ' + earlyCohortKey);
   if (isFullTimeMinistry) {
-    extraLines.push('전임 사역자 및 사모: 해당');
+    // Request review without the legacy marker that awards an automatic discount.
+    extraLines.push('사역자 반액 장학 신청: 희망');
     if (ministryContext) extraLines.push('사역 정보: ' + ministryContext);
   }
   if (isCoupleApplication) {
     extraLines.push('부부 동반 신청: 해당');
     if (spouseName) extraLines.push('배우자 이름: ' + spouseName);
   }
-  if (isScholarshipRequest) {
+  if (isFullTimeMinistry || isScholarshipRequest) {
     extraLines.push('장학 신청: 희망');
     if (scholarshipContext) extraLines.push('재정 상황: ' + scholarshipContext);
   }
@@ -232,7 +233,7 @@ async function handleApplySubmit(event, source, successPayload) {
   if (installmentPreference) extraLines.push('납부 방식: ' + installmentPreference);
   if (covenantAgree) extraLines.push('공동체 약속: ' + covenantAgree);
   var message = extraLines.length
-    ? (extraLines.join('\n') + (rawMessage ? '\n\n' + rawMessage : ''))
+    ? (extraLines.map(oneLine).join('\n') + (rawMessage ? '\n\n' + rawMessage : ''))
     : rawMessage;
   var turnstileToken = (formData.get('turnstile_token') || '').toString().trim();
   if (!turnstileToken && window.turnstile && applyTurnstileWidgetId !== null) {
