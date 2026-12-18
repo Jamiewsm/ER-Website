@@ -210,10 +210,15 @@ test('all seminar fees and travel terms agree on home, comparison and detail pag
   assert.ok(home.includes('4주 부모교육 워크숍'));
 });
 
-test('home distinguishes cumulative attendance, completed cohorts and ongoing training', () => {
+test('home distinguishes cumulative attendance, annual cohorts and ongoing training', () => {
   const html = app().context.renderHome();
   assert.match(html, /500명 이상[\s\S]*누적 참여/);
-  assert.match(html, /3개 기수[\s\S]*기본과정 수료[\s\S]*2026년/);
+  assert.match(html, /11개 기수[\s\S]*2026년 운영/);
+  assert.match(html, /에니어그램 기본과정 · 3개월<\/p>\s*<strong>5개 기수/);
+  assert.match(html, /심화과정 101 · 10주<\/p>\s*<strong>4개 기수<\/strong>\s*<small>진행 중인 기수 포함/);
+  assert.match(html, /심화과정 201 · 10주<\/p>\s*<strong>1개 기수/);
+  assert.match(html, /코치 트레이닝 · 1년<\/p>\s*<strong>1개 기수<\/strong>\s*<small>첫 기수 마무리 중/);
+  assert.match(html, /2027년 8주 기본과정 보기/);
   assert.match(html, /21명[\s\S]*심화·코치 훈련 참여 중[\s\S]*2026년 12월 기준/);
   assert.doesNotMatch(html, /전문가 경험|10년\+|10년 이상/);
   const hosts = html.match(/class="seminar-track">\s*<ul>(.*?)<\/ul>\s*<ul aria-hidden="true">(.*?)<\/ul>/);

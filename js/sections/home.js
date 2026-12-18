@@ -54,11 +54,14 @@ function renderHome() {
         { icon: 'fa-regular fa-calendar-check', title: '일상 속 변화와 실천', text: '작은 변화가 만드는 큰 성장' }
     ];
 
-    const stats = [
-        { value: '500명 이상', label: '누적 참여' },
-        { value: '3개 기수', label: '기본과정 수료', date: '2026년' },
-        { value: '21명', label: '심화·코치 훈련 참여 중', date: '2026년 12월 기준' }
+    // Annual delivery counts include cohorts still in progress, not individual graduates.
+    const courses2026 = [
+        { name: '에니어그램 기본과정', duration: '3개월', count: 5 },
+        { name: '심화과정 101', duration: '10주', count: 4, note: '진행 중인 기수 포함' },
+        { name: '심화과정 201', duration: '10주', count: 1 },
+        { name: '코치 트레이닝', duration: '1년', count: 1, note: '첫 기수 마무리 중' }
     ];
+    const cohortCount = courses2026.reduce((total, course) => total + course.count, 0);
 
     const hostPath = 'assets/er-visual/hosts';
     const seminarHosts = [
@@ -338,13 +341,28 @@ function renderHome() {
 
             <section aria-label="참여 실적" class="home-stats bg-[#405239] text-er-surface">
                 <div>
-                    ${stats.map(stat => `
-                        <div>
-                            <strong>${stat.value}</strong>
-                            <p>${stat.label}${stat.date ? `<small>${stat.date}</small>` : ''}</p>
-                        </div>
-                    `).join('')}
+                    <div><strong>500명 이상</strong><p>누적 참여</p></div>
+                    <div>
+                        <button type="button" aria-expanded="false" aria-controls="annual-courses" onclick="toggleAnnualCourses(this)">
+                            <strong>${cohortCount}개 기수</strong>
+                            <span>2026년 운영<small>과정별 보기 <span aria-hidden="true">⌄</span></small></span>
+                        </button>
+                    </div>
+                    <div><strong>21명</strong><p>심화·코치 훈련 참여 중<small>2026년 12월 기준</small></p></div>
                 </div>
+                <section id="annual-courses" aria-label="2026년 과정별 운영 내역" hidden>
+                    <h2>2026년 교육 과정 <small>12월 기준 · 진행 중인 기수 포함</small></h2>
+                    <ul>
+                        ${courses2026.map(course => `
+                            <li>
+                                <p>${course.name} · ${course.duration}</p>
+                                <strong>${course.count}개 기수</strong>
+                                ${course.note ? `<small>${course.note}</small>` : ''}
+                            </li>
+                        `).join('')}
+                    </ul>
+                    <a href="/basic-course">2027년 8주 기본과정 보기 →</a>
+                </section>
             </section>
 
             <section aria-labelledby="seminar-hosts-title" class="seminar-hosts border-b border-er-sand bg-er-surface py-9 lg:py-12">
@@ -523,4 +541,11 @@ function renderHome() {
             </section>
         </div>
     `;
+}
+
+
+function toggleAnnualCourses(button) {
+    const panel = document.getElementById(button.getAttribute('aria-controls'));
+    panel.hidden = !panel.hidden;
+    button.setAttribute('aria-expanded', String(!panel.hidden));
 }

@@ -10,7 +10,7 @@
     margin: auto;
     padding: 1.25rem 0;
 }
-.home-stats > div > div {
+.home-stats > div > div, .home-stats button {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -20,14 +20,28 @@
 }
 .home-stats > div > div + div { border-left: 1px solid rgb(255 255 255 / 20%); }
 .home-stats strong { font-size: 1.625rem; letter-spacing: -.035em; }
-.home-stats p { font-size: .875rem; }
+.home-stats p, .home-stats button { font-size: .875rem; }
 .home-stats small { display: block; font-size: .75rem; opacity: .8; }
 @media (max-width: 767px) {
     .home-stats > div { padding: 1rem 0; }
-    .home-stats > div > div { flex-direction: column; justify-content: start; gap: .25rem; text-align: center; }
+    .home-stats > div > div, .home-stats button { flex-direction: column; justify-content: start; gap: .25rem; text-align: center; }
     .home-stats strong { font-size: 1.125rem; }
-    .home-stats p { font-size: .75rem; }
+    .home-stats p, .home-stats button { font-size: .75rem; }
     .home-stats small { font-size: .6875rem; }
+}
+
+.home-stats button { min-height: 44px; text-align: inherit; }
+.home-stats button small { text-decoration: underline; text-underline-offset: 3px; }
+.home-stats button[aria-expanded="true"] small span { display: inline-block; transform: rotate(180deg); }
+#annual-courses { max-width: 66rem; margin: auto; border-top: 1px solid #ffffff38; padding: 1.5rem 1rem; text-align: center; }
+#annual-courses h2 { font-size: 1.15rem; font-weight: 600; }
+#annual-courses ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem .5rem; margin: 1.5rem 0 1rem; }
+#annual-courses strong { font-size: 1.25rem; }
+#annual-courses a { display: inline-block; padding: .75rem; text-decoration: underline; text-underline-offset: 4px; font-size: .875rem; }
+@media (max-width: 767px) {
+    #annual-courses ul { grid-template-columns: repeat(2, 1fr); }
+    #annual-courses li { display: flex; flex-direction: column; }
+    #annual-courses li p { min-height: 3em; text-wrap: balance; word-break: keep-all; }
 }
 
 /* The static layout also serves reduced-motion readers. */
