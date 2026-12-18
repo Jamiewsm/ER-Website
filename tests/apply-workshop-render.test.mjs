@@ -138,9 +138,10 @@ test('October Enneagram basic course link renders a dedicated direct application
   assert.match(html, /class="[^"]*text-er-green[^"]*"[^>]*>과정 상세 안내 보기/);
   assert.match(html, /name="kakao_id"/);
   assert.match(html, /카카오톡 ID/);
-  assert.doesNotMatch(html, /name="is_full_time_ministry"|name="is_scholarship_request"|name="ministry_context"|name="scholarship_context"/);
-  assert.doesNotMatch(html, /장학금 신청|사역자 반액 장학금을 신청합니다|재정 지원 장학금을 신청합니다/);
-  assert.match(html, /풀타임 사역자\(목회자·선교사·선교단체 간사\)와 배우자에게는 수강료 반액 장학금이 적용됩니다/);
+  assert.match(html, /name="is_full_time_ministry"/);
+  assert.match(html, /name="ministry_context"[^>]*data-required-when-visible/);
+  assert.match(html, /풀타임 사역자\(또는 배우자\)로서 반액 장학을 신청합니다/);
+  assert.doesNotMatch(html, /name="is_scholarship_request"|name="scholarship_context"|재정 지원 장학금을 신청합니다|장학금 신청/);
   assert.match(html, /name="is_couple_application"/);
   assert.match(html, /name="spouse_name"[^>]*data-required-when-visible/);
   assert.match(html, /할인은 중복 적용되지 않고/);
@@ -187,7 +188,8 @@ test('October basic confirmation explains one receipt and payment email followed
   assert.match(html, /기본과정 신청이 접수되었습니다/);
   assert.match(html, /한국은 원화, 해외는 USD/);
   assert.match(html, /신청 접수와 결제 안내가 담긴 메일/);
-  assert.doesNotMatch(html, /50% 할인|장학 신청은 심사|재정 지원 장학금/);
+  assert.match(html, /사역자 반액 장학.*심사 결과/);
+  assert.doesNotMatch(html, /50% 할인|재정 지원 장학금/);
   assert.match(html, /강의계획안과 자기관찰보고서 작성 안내/);
   assert.doesNotMatch(html, /Stripe/);
   assert.doesNotMatch(html, /24시간 이내|메일이 자동 발송되었습니다|사전 성찰 설문 링크/);
