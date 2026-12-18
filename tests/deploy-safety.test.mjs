@@ -68,7 +68,7 @@ function makeVerifyFixture({ omitTestMarker = false, optimizedHome = false } = {
   const root = makeDir('er-deploy-verify-');
   writeFile(root, 'index.html', '유형검사 내러티브 테스트 child-type-test/child-type-test.html js/sections/home.js?v=20260613g');
   writeFile(root, 'js/sections/home.js', optimizedHome
-    ? 'home-parent-child-768.webp home-couple-768.webp home-team-768.webp home-hands-green-763.webp home-green-seat-764.webp'
+    ? 'home-parent-child-1100.webp home-couple-1100.webp home-team-1100.webp images/living.png home-background-1535.webp'
     : 'home-parent-child-photo.jpg home-couple-photo.jpg home-team-photo.jpg hands and green.png green and seat.png');
   writeFile(root, 'child-type-test/child-type-test.html', 'child type page is present');
   writeFile(root, 'test.html', 'css/test.css js/diagnostic-experiment.js js/report-support-materials.js js/test.js');
