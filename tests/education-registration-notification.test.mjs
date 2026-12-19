@@ -355,6 +355,8 @@ function loadIntake(overrides = {}, options = {}) {
   const environment = {
     SUPABASE_URL: 'https://database.example.invalid', SUPABASE_SERVICE_ROLE_KEY: 'synthetic-service',
     RESEND_API_KEY: 'synthetic-resend', TURNSTILE_SECRET_KEY: 'synthetic-turnstile',
+    APPLICATION_NOTIFY_EMAIL: 'office@example.invalid',
+    SCHOLARSHIP_NOTIFY_EMAIL: options.scholarshipEmail,
   };
   let handler;
   class IntakeClock extends Date {
@@ -802,4 +804,19 @@ test('장학 승인 뒤 취소된 신청은 재시도로 되살리지 않는다'
   const h = loadHandler({ status: 'cancelled', message: ministryRequest, scholarship_review: 'ministry_half' });
   assert.equal((await h.invoke()).status, 409);
   assert.equal(h.calls.reservations.length + h.calls.emails.length, 0);
+});
+
+test('장학 심사 알림만 전용 주소로 보내고 일반 접수 및 신청자 수신처는 유지한다', async () => {
+  const dedicated = 'head@example.invalid';
+  const office = 'office@example.invalid';
+  for (const [message, scholarshipEmail, expected] of [
+    [ministryRequest, dedicated, dedicated],
+    [header('장학 신청: 희망', '재정 상황: 가상 사정'), dedicated, dedicated],
+    ['', dedicated, office],
+    [ministryRequest, undefined, office],
+  ]) {
+    const h = loadIntake({ message }, { scholarshipEmail });
+    assert.equal((await h.invoke()).status, 200);
+    assert.deepEqual(h.calls.emails.map(mail => mail.to), [[expected], [application.contact]]);
+  }
 });

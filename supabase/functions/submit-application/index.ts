@@ -257,7 +257,9 @@ Deno.serve(async (req) => {
 
     const resendKey = Deno.env.get('RESEND_API_KEY') || '';
     const fromEmail = Deno.env.get('APPLICATION_FROM_EMAIL') || 'ER <enrollment@er-coaching.com>';
-    const notifyEmail = Deno.env.get('APPLICATION_NOTIFY_EMAIL') || 'json@er-coaching.com';
+    const defaultNotifyEmail = Deno.env.get('APPLICATION_NOTIFY_EMAIL') || 'json@er-coaching.com';
+    const scholarshipEmail = Deno.env.get('SCHOLARSHIP_NOTIFY_EMAIL')?.trim();
+    const notifyEmail = pending && scholarshipEmail ? scholarshipEmail : defaultNotifyEmail;
     const replyTo = Deno.env.get('APPLICATION_REPLY_TO') || 'json@er-coaching.com';
     const label = growthCourse?.title || programLabel(programKey, category, cohortKey);
     const applicantEmail = isBasicCourse ? contact : extractEmailFromContact(contact);
