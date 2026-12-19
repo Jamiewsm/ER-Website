@@ -32,3 +32,7 @@ verify_jwt = false
 
 [functions.er-website-mcp]
 verify_jwt = false
+
+# Anonymous course reviews use origin checks and a dedicated Turnstile action.
+[functions.submit-course-review]
+verify_jwt = false
