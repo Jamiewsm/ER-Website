@@ -50,7 +50,7 @@ test('live SPA home highlights core programs and programs section keeps result_c
   assert.match(homeSource, /\/couple-seminar/);
   assert.match(homeSource, /title:\s*'부모교육 세미나'/);
   assert.match(homeSource, /title:\s*'사역팀 팀워크 세미나'/);
-  assert.match(homeSource, /title:\s*'성경적 에니어그램 기본과정 8주'/);
+  assert.match(homeSource, /title:\s*'성경적 에니어그램 8주 기본과정'/);
   assert.match(homeSource, /title:\s*'에니어그램 교육'/);
   assert.doesNotMatch(homeSource, /1:1 유형\(Typing\) 상담/);
   assert.doesNotMatch(homeSource, /관계·부부 코칭 보기/);

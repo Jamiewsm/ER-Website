@@ -70,10 +70,12 @@ test('catalog fallback also excludes basic course from the generic form', () => 
 });
 test('closed home and landing agree on recruitment without inventing a new cohort', () => {
   const a=app(), html=a.context.renderHome();
-  const card=html.match(/<article[^>]*>(?:(?!<\/article>)[\s\S])*성경적 에니어그램 기본과정 8주(?:(?!<\/article>)[\s\S])*<\/article>/)?.[0];
+  const card=html.match(/<article[^>]*>(?:(?!<\/article>)[\s\S])*성경적 에니어그램 8주 기본과정(?:(?!<\/article>)[\s\S])*<\/article>/)?.[0];
   assert.ok(card);assert.match(card,/모집 마감/);assert.doesNotMatch(card,/모집 중/);
   assert.match(a.context.renderApply({focus:'enneagram_basic'}),/모집 중인 기본과정 기수가 없습니다|모집 마감/);
   const landing=read('basic-course.html');
+  assert.match(landing, /<h1>성경적 에니어그램<br>8주 기본과정<\/h1>/);
+  assert.match(landing, /property="og:title" content="성경적 에니어그램 8주 기본과정 \| ER"/);
   assert.match(landing,/연 3회|Spring|여름|가을/);
   assert.match(landing,/₩450,000/);assert.match(landing,/\$330/);
 });
@@ -218,7 +220,7 @@ test('home distinguishes cumulative attendance, annual cohorts and ongoing train
   assert.match(html, /심화과정 101 · 10주<\/p>\s*<strong>4개 기수<\/strong>\s*<small>진행 중인 기수 포함/);
   assert.match(html, /심화과정 201 · 10주<\/p>\s*<strong>1개 기수/);
   assert.match(html, /코치 트레이닝 · 1년<\/p>\s*<strong>1개 기수<\/strong>\s*<small>첫 기수 마무리 중/);
-  assert.match(html, /2027년 8주 기본과정 보기/);
+  assert.match(html, /2027년 성경적 에니어그램 8주 기본과정 보기/);
   assert.match(html, /21명[\s\S]*심화·코치 훈련 참여 중[\s\S]*2026년 12월 기준/);
   assert.doesNotMatch(html, /전문가 경험|10년\+|10년 이상/);
   const hosts = html.match(/class="seminar-track">\s*<ul>(.*?)<\/ul>\s*<ul aria-hidden="true">(.*?)<\/ul>/);
@@ -254,7 +256,7 @@ test('each public type has a scene, practice and basic course invitation without
     assert.match(panel, /<blockquote>“.+”<\/blockquote>/);
     assert.match(panel, /오늘 해볼 한 가지/);
     assert.match(panel, /href="\/basic-course"/);
-    assert.match(panel, /<h2>에니어그램 기본과정 8주<\/h2>/);
+    assert.match(panel, /<h2>성경적 에니어그램 8주 기본과정<\/h2>/);
     assert.match(panel, /정원 8명.*매주 1:1 멘토링/);
     panels.add(panel.match(/<p>([^<]+[?])<\/p>/)[1]);
   }

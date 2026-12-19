@@ -67,7 +67,7 @@ test('October application route uses October focus and collects region-aware pay
 });
 
 test('expert course is an umbrella journey and has no standalone application CTA', () => {
-  assert.match(training, /에니어그램 기본과정, 101 하위유형 스터디, 선택 심화, 1년 코칭스쿨/);
+  assert.match(training, /성경적 에니어그램 8주 기본과정, 101 하위유형 스터디, 선택 심화, 1년 코칭스쿨/);
   assert.match(training, /href="\/basic-course\.html"/);
   assert.doesNotMatch(training, /renderSection\('apply'/);
   assert.doesNotMatch(training, /신청\/문의|코치양성 문의/);

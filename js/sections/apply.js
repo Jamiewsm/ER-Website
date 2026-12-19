@@ -413,12 +413,12 @@ function renderBasicCourseApply(submitSource, focus) {
                     <div class="grid gap-0 md:grid-cols-[0.78fr_1fr] lg:grid-cols-1">
                         <div class="course-apply-poster-wrap flex min-h-48 flex-col items-center justify-center bg-er-greenDeep px-8 py-10 text-center text-white sm:min-h-60 lg:min-h-[28rem]">
                             <span class="text-[11px] font-bold uppercase tracking-[0.28em] text-er-greenTint">${posterEyebrow}</span>
-                            <p class="mt-4 font-display text-3xl font-extrabold leading-tight break-keep">성경적 에니어그램<br>기본과정 8주</p>
+                            <p class="mt-4 font-display text-3xl font-extrabold leading-tight break-keep">성경적 에니어그램<br>8주 기본과정</p>
                             <p class="mt-4 text-sm text-white/80 break-keep">${posterLead}</p>
                             <a class="mt-3 text-sm text-white underline" href="/enneagram-certification/" target="_blank" rel="noopener">ER에니어그램전문가 2급 자격증 과정 · 검정 별도 ↗</a>
                         </div>
                         <div class="p-5 sm:p-6">
-                            <h1 class="text-[1.65rem] font-bold leading-tight text-er-dark sm:text-3xl">성경적 에니어그램 기본과정 8주</h1>
+                            <h1 class="text-[1.65rem] font-bold leading-tight text-er-dark sm:text-3xl break-keep" style="text-wrap: balance">성경적 에니어그램 8주 기본과정</h1>
                             <p class="mt-2 text-base font-semibold leading-relaxed text-er-primary break-keep">
                                 관계 속에서 드러나는 나를 이해하는 시간
                             </p>
@@ -647,8 +647,8 @@ function renderBasicCourseApply(submitSource, focus) {
                         </div>
 
                         <p id="apply-submit-status" class="hidden rounded-lg px-4 py-3 text-sm break-keep" role="status" aria-live="polite"></p>
-                        <button id="apply-submit-btn" type="submit" data-default-label="성경적 에니어그램 기본과정 신청하기" data-loading-label="접수 중..." class="w-full rounded-lg bg-er-dark py-4 font-bold text-white shadow-md transition-colors hover:bg-gray-800">
-                            성경적 에니어그램 기본과정 신청하기
+                        <button id="apply-submit-btn" type="submit" data-default-label="성경적 에니어그램 8주 기본과정 신청하기" data-loading-label="접수 중..." class="w-full rounded-lg bg-er-dark py-4 font-bold text-white shadow-md transition-colors hover:bg-gray-800">
+                            성경적 에니어그램 8주 기본과정 신청하기
                         </button>
                     </form>
 
@@ -719,57 +719,57 @@ function renderApply(payload = null) {
         },
         enneagram_basic: {
             track: 'paid',
-            title: '성경적 에니어그램 기본과정 8주 신청',
+            title: '성경적 에니어그램 8주 기본과정 신청',
             desc: '연 3회(봄·여름·가을) · 정원 8명 · 온라인 기본과정 신청을 남겨 주세요.',
-            bannerTitle: '성경적 에니어그램 기본과정 8주',
+            bannerTitle: '성경적 에니어그램 8주 기본과정',
             bannerBody: '9가지 유형의 핵심 동기와 패턴을 배우고, 관계와 회복의 관점으로 삶에 적용하는 온라인 과정입니다.',
             category: '성경적 에니어그램 기본과정 8주 ($330 / ₩450,000)',
-            message: '성경적 에니어그램 기본과정 8주 신청합니다.'
+            message: '성경적 에니어그램 8주 기본과정 신청합니다.'
         },
         enneagram_basic_july: {
             track: 'paid',
-            title: '성경적 에니어그램 기본과정 8주 신청',
+            title: '성경적 에니어그램 8주 기본과정 신청',
             desc: '연 3회(봄·여름·가을) · 정원 8명 · 온라인 기본과정 신청을 남겨 주세요.',
-            bannerTitle: '성경적 에니어그램 기본과정 8주',
+            bannerTitle: '성경적 에니어그램 8주 기본과정',
             bannerBody: '9가지 유형의 핵심 동기와 패턴을 배우고, 관계와 회복의 관점으로 삶에 적용하는 온라인 과정입니다.',
             category: '성경적 에니어그램 기본과정 8주 ($330 / ₩450,000)',
-            message: '성경적 에니어그램 기본과정 8주 신청합니다.'
+            message: '성경적 에니어그램 8주 기본과정 신청합니다.'
         },
         enneagram_basic_october: {
             track: 'paid',
-            title: '성경적 에니어그램 기본과정 8주 신청',
+            title: '성경적 에니어그램 8주 기본과정 신청',
             desc: '연 3회(봄·여름·가을) · 정원 8명 · 온라인 기본과정 신청을 남겨 주세요.',
-            bannerTitle: '성경적 에니어그램 기본과정 8주',
+            bannerTitle: '성경적 에니어그램 8주 기본과정',
             bannerBody: '9가지 유형의 핵심 동기와 패턴을 배우고, 관계와 회복의 관점으로 삶에 적용하는 온라인 과정입니다.',
             category: '성경적 에니어그램 기본과정 8주 ($330 / ₩450,000)',
-            message: '성경적 에니어그램 기본과정 8주 신청합니다.'
+            message: '성경적 에니어그램 8주 기본과정 신청합니다.'
         },
         enneagram_basic_spring: {
             track: 'paid',
-            title: '성경적 에니어그램 기본과정 8주 신청',
+            title: '성경적 에니어그램 8주 기본과정 신청',
             desc: '2027 봄반 · 2월 둘째 주 개강 · 정원 8명',
-            bannerTitle: '성경적 에니어그램 기본과정 8주',
+            bannerTitle: '성경적 에니어그램 8주 기본과정',
             bannerBody: '9가지 유형의 핵심 동기와 패턴을 배우고, 관계와 회복의 관점으로 삶에 적용하는 온라인 과정입니다.',
             category: '성경적 에니어그램 기본과정 8주 ($330 / ₩450,000)',
-            message: '성경적 에니어그램 기본과정 8주 봄반 신청합니다.'
+            message: '성경적 에니어그램 8주 기본과정 봄반 신청합니다.'
         },
         enneagram_basic_summer: {
             track: 'paid',
-            title: '성경적 에니어그램 기본과정 8주 신청',
+            title: '성경적 에니어그램 8주 기본과정 신청',
             desc: '2027 여름반 · 6월 개강 · 정원 8명',
-            bannerTitle: '성경적 에니어그램 기본과정 8주',
+            bannerTitle: '성경적 에니어그램 8주 기본과정',
             bannerBody: '9가지 유형의 핵심 동기와 패턴을 배우고, 관계와 회복의 관점으로 삶에 적용하는 온라인 과정입니다.',
             category: '성경적 에니어그램 기본과정 8주 ($330 / ₩450,000)',
-            message: '성경적 에니어그램 기본과정 8주 여름반 신청합니다.'
+            message: '성경적 에니어그램 8주 기본과정 여름반 신청합니다.'
         },
         enneagram_basic_autumn: {
             track: 'paid',
-            title: '성경적 에니어그램 기본과정 8주 신청',
+            title: '성경적 에니어그램 8주 기본과정 신청',
             desc: '2027 가을반 · 10월 개강 · 정원 8명',
-            bannerTitle: '성경적 에니어그램 기본과정 8주',
+            bannerTitle: '성경적 에니어그램 8주 기본과정',
             bannerBody: '9가지 유형의 핵심 동기와 패턴을 배우고, 관계와 회복의 관점으로 삶에 적용하는 온라인 과정입니다.',
             category: '성경적 에니어그램 기본과정 8주 ($330 / ₩450,000)',
-            message: '성경적 에니어그램 기본과정 8주 가을반 신청합니다.'
+            message: '성경적 에니어그램 8주 기본과정 가을반 신청합니다.'
         },
         couple: {
             track: 'paid',

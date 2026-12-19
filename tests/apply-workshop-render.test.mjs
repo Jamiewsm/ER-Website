@@ -124,12 +124,12 @@ test('October Enneagram basic course link renders a dedicated direct application
     apply_source: 'instagram'
   });
 
-  assert.match(html, /성경적 에니어그램 기본과정 8주/);
+  assert.match(html, /성경적 에니어그램 8주 기본과정/);
   assert.match(html, /관계 속에서 드러나는 나를 이해하는 시간/);
   assert.match(html, /Spring 2027|Year-round|연 3회/);
   assert.doesNotMatch(html, /enneagram-basic-july-2026\.jpg/);
   assert.match(html, /type="hidden" name="category" value="성경적 에니어그램 기본과정 8주 \(\$330 \/ ₩450,000\)"/);
-  assert.match(html, /성경적 에니어그램 기본과정 신청하기/);
+  assert.match(html, /성경적 에니어그램 8주 기본과정 신청하기/);
   assert.match(html, /data-submit-source="paid:enneagram_basic_october:instagram" data-apply-focus="enneagram_basic" onsubmit="handleApplyFormSubmit\(event\)"/);
   assert.match(html, /name="cohort_key" required/);
   assert.match(html, /name="contact"[^>]*type="email"|type="email"[^>]*name="contact"/);
@@ -178,7 +178,7 @@ test('October Enneagram basic course apply route shows closed notice after recru
 
   assert.match(html, /모집 마감/);
   assert.match(html, /모집 중인 기본과정 기수가 없습니다|매년 Spring/);
-  assert.doesNotMatch(html, /에니어그램 기본과정 신청하기/);
+  assert.doesNotMatch(html, /성경적 에니어그램 8주 기본과정 신청하기/);
 });
 
 test('October basic confirmation explains one receipt and payment email followed by course guidance', () => {

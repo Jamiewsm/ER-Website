@@ -33,7 +33,7 @@ function renderAnnualReport() {
                 <div class="pub-wrap">
                     <div>
                         <strong>5개 기수</strong>
-                        <small>에니어그램 기본과정</small>
+                        <small>성경적 에니어그램 8주 기본과정</small>
                     </div>
                     <div>
                         <strong>4개 기수</strong>
@@ -105,7 +105,7 @@ function renderAnnualReport() {
                 <h2>새해에도 함께 걸어요.</h2>
                 <p>2월 둘째 주, 온라인으로 8주 기본과정을 시작합니다.</p>
                 <div class="pub-row">
-                    <a class="pub-btn" href="/basic-course">2027년 기본과정 보기 →</a>
+                    <a class="pub-btn" href="/basic-course">2027년 성경적 에니어그램 8주 기본과정 보기 →</a>
                     <a class="pub-line" href="/church-programs">세미나 초청 안내</a>
                 </div>
             </div>
