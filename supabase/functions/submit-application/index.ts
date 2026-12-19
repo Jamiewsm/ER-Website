@@ -13,6 +13,7 @@ import {
   basicCourseManualPaymentFromEnv,
   basicCourseOctoberPricing,
   scholarshipRequested,
+  allowedScholarshipDecision,
   basicCourseProductName,
   growthCoursePricing,
   isGrowthCourseProgram,
@@ -196,6 +197,7 @@ Deno.serve(async (req) => {
     const pricing = isBasicCourse ? basicCourseOctoberPricing(message, requestedCohortKey)
       : growthCourse ? growthCoursePricing() : null;
     const pending = Boolean(pricing && scholarshipRequested(message));
+    const ministry = pending && isBasicCourse && allowedScholarshipDecision(message, 'ministry_half');
     const phone = String(payload.phone || '').trim();
     if (isBasicCourse && !phone) {
       return new Response(JSON.stringify({ error: 'missing_phone' }), {
@@ -266,12 +268,12 @@ Deno.serve(async (req) => {
         from: fromEmail,
         to: notifyEmail,
         replyTo: applicantEmail || undefined,
-        subject: `[ER 신청] ${label} — ${name}`,
+        subject: ministry ? `[ER 장학 심사 요청] ${label}` : `[ER 신청] ${label} — ${name}`,
         html: adminApplicationNoticeHtml({
           name,
           contact,
           programKey,
-          category,
+          category: isBasicCourse ? label : category,
           message,
           source,
           applicationId: row.id,
@@ -305,9 +307,9 @@ Deno.serve(async (req) => {
           from: fromEmail,
           to: applicantEmail,
           replyTo,
-          subject: pending ? `[ER] ${label} 장학 검토 안내` : pricing ? `[ER] ${label} 신청 접수 및 등록 안내` : `[ER] ${label} 신청 접수 확인`,
+          subject: ministry ? '[ER] 사역자 장학금 신청이 접수되었습니다' : pending ? `[ER] ${label} 장학 검토 안내` : pricing ? `[ER] ${label} 신청 접수 및 등록 안내` : `[ER] ${label} 신청 접수 확인`,
           idempotencyKey: pending ? `scholarship-receipt/${row.id}` : `application-confirmation/${row.id}`,
-          html: pending ? scholarshipReceivedHtml(name, label) : pricing
+          html: pending ? scholarshipReceivedHtml(name, label, ministry) : pricing
             ? programApplicationConfirmationHtml({
               name,
               programLabel: label,

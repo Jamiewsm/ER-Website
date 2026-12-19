@@ -158,23 +158,23 @@ export function basicCourseJulyPricing(_paymentPreference?: string): BasicCourse
 }
 
 export function basicCourseOctoberProductName(): string {
-  return 'ER 성경적 에니어그램 기본과정 8주 (2026년 10월)';
+  return 'ER 성경적 에니어그램 8주 기본과정 (2026년 10월)';
 }
 
 export function basicCourseProductName(cohortKey?: string): string {
   if (cohortKey === BASIC_COURSE_SPRING_2027_COHORT_KEY) {
-    return 'ER 성경적 에니어그램 기본과정 8주 (2027 Spring)';
+    return 'ER 성경적 에니어그램 8주 기본과정 (2027년 봄반)';
   }
   if (cohortKey === BASIC_COURSE_SUMMER_2027_COHORT_KEY) {
-    return 'ER 성경적 에니어그램 기본과정 8주 (2027 여름)';
+    return 'ER 성경적 에니어그램 8주 기본과정 (2027년 여름반)';
   }
   if (cohortKey === BASIC_COURSE_AUTUMN_2027_COHORT_KEY) {
-    return 'ER 성경적 에니어그램 기본과정 8주 (2027 가을)';
+    return 'ER 성경적 에니어그램 8주 기본과정 (2027년 가을반)';
   }
   if (cohortKey === BASIC_COURSE_OCTOBER_2026_COHORT_KEY) {
     return basicCourseOctoberProductName();
   }
-  return 'ER 성경적 에니어그램 기본과정 8주';
+  return 'ER 성경적 에니어그램 8주 기본과정';
 }
 
 /** @deprecated 기존 Edge Function 호환용 */

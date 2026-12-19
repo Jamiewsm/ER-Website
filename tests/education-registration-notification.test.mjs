@@ -186,7 +186,7 @@ for (const [region, overrides, currency, amount] of [
     }]);
     assert.equal(harness.calls.emails.length, 1);
     const email = harness.calls.emails[0];
-    assert.equal(email.subject, '[ER] ER 성경적 에니어그램 기본과정 8주 (2026년 10월) 신청 접수 및 등록 안내');
+    assert.equal(email.subject, '[ER] ER 성경적 에니어그램 8주 기본과정 (2026년 10월) 신청 접수 및 등록 안내');
     assert.deepEqual(email.to, ['synthetic@example.invalid']);
     assert.match(email.html, /2026년 10월/);
     assert.ok(email.html.includes(amount));
@@ -699,7 +699,7 @@ test('장학 미승인 시 일반 수강료를 안내하며 재정 상황을 노
   const h = loadHandler({ cohort_key: spring, created_at: afterEarlyBird, message: header('장학 신청: 희망', '재정 상황: 가상 사정') });
   assert.equal((await h.invoke('registration', { scholarship_decision: 'declined' })).status, 200);
   assert.equal(h.calls.reservations[0].p_payment_amount_krw, 450000);
-  assert.match(h.calls.emails[0].html, /승인되지 않았습니다/);
+  assert.match(h.calls.emails[0].html, /장학 지원을 드리기 어렵게 되었습니다/);
   assert.doesNotMatch(h.calls.emails[0].html, /가상 사정/);
 });
 
@@ -741,6 +741,16 @@ for (const [decision, message, amount] of [
     assert.equal(h.calls.emails.length, 1);
     const html = h.calls.emails[0].html;
     assert.doesNotMatch(html, /가상 사정|사역자 50% 할인/);
+    if (message === ministryRequest) {
+      assert.match(intake.calls.emails[0].subject, /장학 심사 요청/);
+      assert.ok(intake.calls.emails[0].html.includes('https://coach.er-coaching.com/admin'));
+      assert.equal(intake.calls.emails[1].subject, '[ER] 사역자 장학금 신청이 접수되었습니다');
+      assert.match(intake.calls.emails[1].html, /심사 결과를 받기 전에는 납부하지 마세요/);
+      const title = decision === 'declined' ? '장학금 심사 결과 및 수강 안내드립니다' : '사역자 반액 장학금이 승인되었습니다';
+      assert.equal(h.calls.emails[0].subject, '[ER] ' + title);
+      assert.ok(html.includes(title) && html.indexOf(title) < html.indexOf('총 납부 금액'));
+      assert.match(html, /성경적 에니어그램 8주 기본과정/);
+    }
     if (!amount) {
       assert.match(html, /전액 장학금이 승인/);
       assert.doesNotMatch(html, /입금자|Zelle|송금|결제 방법/);
