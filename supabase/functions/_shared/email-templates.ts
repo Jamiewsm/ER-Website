@@ -29,7 +29,7 @@ export function adminApplicationNoticeHtml(input: {
     input.pricing
       ? `<p>안내 금액: <strong>${input.paymentRegion === 'KR' ? `₩${formatKrw(input.pricing.amountKrw)}` : `$${input.pricing.amountUsd}`}</strong></p>${courseDiscountHtml(input.pricing, input.paymentRegion === 'KR')}`
       : '',
-    input.scholarshipRequested ? '<p><strong>장학 신청 있음</strong> — 신청 유형과 내용을 검토한 뒤 승인 또는 미승인을 결정해 주세요. 구형 사역자 표시는 신청 의사를 별도로 확인해 주세요.</p>' : '',
+    input.scholarshipRequested ? '<p><strong>장학 신청 있음</strong> — 코치 포털에서 ‘장학 심사’를 선택하고 신청 내용을 검토해 주세요. 구형 사역자 표시는 신청 의사를 별도로 확인해 주세요.</p><p><a href="https://coach.er-coaching.com/admin">코치 포털에서 장학 심사하기 →</a></p>' : '',
     `<p>유입: ${escapeHtml(input.source || '-')}</p>`,
     `<pre style="white-space:pre-wrap;font-family:inherit">${escapeHtml(input.message || '(없음)')}</pre>`,
     `<p style="color:#666;font-size:12px">ID: ${escapeHtml(input.applicationId)}</p>`,
@@ -75,7 +75,7 @@ export function basicCourseRegistrationHtml(input: {
 }): string {
   return programApplicationConfirmationHtml({
     ...input,
-    programLabel: 'ER 성경적 에니어그램 기본과정 8주 (2026년 10월 기수)',
+    programLabel: 'ER 성경적 에니어그램 8주 기본과정 (2026년 10월 기수)',
   });
 }
 
@@ -107,18 +107,23 @@ export function programApplicationConfirmationHtml(input: {
   const courseDetails = isGrowth
     ? '수업 일정과 반 배정은 담당자가 확인 후 안내해 드립니다.'
     : '수업 일정과 반 배정은 담당자가 안내해 드립니다.';
+  const decision = input.scholarshipDecision;
+  const introduction = decision === 'declined'
+    ? '장학금 신청 내용을 검토했으나, 아쉽게도 이번에는 장학 지원을 드리기 어렵게 되었습니다. 수강과 관련해 상의하고 싶은 부분이 있으시면 이 메일에 편하게 답장해 주세요.'
+    : decision ? '반액 장학금이 승인되었습니다. 정가의 50%를 지원합니다.'
+    : '신청이 정상적으로 접수되었습니다. 수강료와 등록 절차를 안내해 드립니다.';
   return wrapEmail(
-    '신청 접수 및 등록 안내',
+    courseRegistrationTitle(decision),
     `
       <p>${escapeHtml(input.name)}님, 안녕하세요.</p>
-      <p><strong>${escapeHtml(input.programLabel)}</strong> 신청이 정상적으로 접수되었습니다.<br>수강료와 등록 절차를 다음과 같이 안내해 드립니다.</p>
+      <p><strong>${escapeHtml(input.programLabel)}</strong></p>
+      <p>${introduction}</p>
+      ${decision === 'declined' ? courseDiscountHtml(p, isKorea) : ''}
       <h2>수강료 안내</h2>
       <table role="presentation" width="100%" style="border-collapse:collapse;background:#f5f7f6;border:1px solid #e2e8e4">
         <tr><td style="padding:18px 20px">총 납부 금액 (${isKorea ? 'KRW' : 'USD'})<br><strong style="font-size:24px;color:#17634b">${amount}</strong></td></tr>
       </table>
-      ${courseDiscountHtml(p, isKorea)}
-      ${input.scholarshipDecision === 'declined' ? '<p>이번 장학 신청은 승인되지 않았습니다. 적용 가능한 일반 할인은 위 금액에 반영됩니다.</p>'
-        : input.scholarshipDecision ? '<p>반액 장학금이 승인되었습니다. 정가의 50%를 지원합니다.</p>' : ''}
+      ${decision === 'declined' ? '' : courseDiscountHtml(p, isKorea)}
       ${installment ? `<p>${escapeHtml(installment)}</p>` : ''}
       <h2>결제 방법</h2>
       <ul>${methods}</ul>
@@ -156,9 +161,23 @@ function courseDiscountHtml(pricing: CoursePricingInfo, isKorea: boolean): strin
   return `<p>${label} ${Math.round(rate * 100)}% 할인 적용 · 정가 <s>${regular}</s></p>`;
 }
 
-export function scholarshipReceivedHtml(name: string, label: string): string {
-  return wrapEmail('장학 신청 안내', `<p>${escapeHtml(name)}님, ${escapeHtml(label)} 신청을 접수했습니다.</p>
-    <p>장학 지원은 담당자의 검토와 승인이 필요합니다. 지원 여부와 최종 금액을 안내받기 전에는 납부하지 마세요.</p>`);
+export function courseRegistrationTitle(decision?: string): string {
+  switch (decision) {
+    case 'verified_ministry_half':
+    case 'ministry_half': return '사역자 반액 장학금이 승인되었습니다';
+    case 'financial_full': return '전액 장학금이 승인되었습니다';
+    case 'financial_half': return '반액 장학금이 승인되었습니다';
+    case 'declined': return '장학금 심사 결과 및 수강 안내드립니다';
+    default: return '신청 접수 및 등록 안내';
+  }
+}
+
+export function scholarshipReceivedHtml(name: string, label: string, ministry = false): string {
+  return wrapEmail(ministry ? '사역자 장학금 신청이 접수되었습니다' : '장학 신청 안내',
+    `<p>${escapeHtml(name)}님, <strong>${escapeHtml(label)}</strong> 장학금 신청을 접수했습니다.</p>
+    <p>ER 회복의 여정에 함께해 주셔서 감사합니다. ${ministry ? '수석코치가 신청 내용을 확인하는 대로 검토하고' : '담당자가 검토를 마치는 대로'} 심사 결과와 최종 수강료를 이메일로 안내해 드립니다.</p>
+    <p><strong>심사 결과를 받기 전에는 납부하지 마세요.</strong></p>
+    <p>궁금한 점은 이 메일에 답장해 주세요.</p>`);
 }
 
 function buildUsPaymentMethodsHtml(payment: BasicCourseManualPaymentInfo, preference?: string): string {

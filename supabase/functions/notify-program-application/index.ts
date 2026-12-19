@@ -3,6 +3,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.1';
 import { corsHeaders } from '../_shared/cors.ts';
 import {
   basicCourseGraduationHtml,
+  courseRegistrationTitle,
   programApplicationConfirmationHtml,
 } from '../_shared/email-templates.ts';
 import { requireHeadCoach } from '../_shared/head-coach.ts';
@@ -249,7 +250,7 @@ Deno.serve(async (req) => {
       confirmationAttemptStarted = Boolean(resendKey);
       const label = growthCourse?.title
         || (isBasicCourse ? basicCourseProductName(String(app.cohort_key || '')) : basicCourseOctoberProductName());
-      subject = decision ? `[ER] ${label} 장학 심사 결과 및 등록 안내` : `[ER] ${label} 신청 접수 및 등록 안내`;
+      subject = decision ? `[ER] ${courseRegistrationTitle(decision)}` : `[ER] ${label} 신청 접수 및 등록 안내`;
       html = programApplicationConfirmationHtml({
         name: app.name,
         programLabel: label,
