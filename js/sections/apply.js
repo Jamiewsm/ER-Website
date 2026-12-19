@@ -374,6 +374,26 @@ function renderOrganizationProgramApply(submitSource, focus, attribution = '') {
     `;
 }
 
+function updateMinistryEstimate(form) {
+    const fields = form.elements;
+    const requested = fields.is_full_time_ministry.checked;
+    const summary = form.querySelector('#ministry-estimate');
+    summary.hidden = !requested;
+    form.querySelector('#basic-transfer-guide').hidden = requested;
+    if (!requested) return;
+
+    const cohort = getBasicCourseCohortsForApply().find(c => c.key === fields.cohort_key.value);
+    const early = cohort?.earlyBirdEnd && Date.now() <= Date.parse(cohort.earlyBirdEnd);
+    const discount = fields.is_couple_application.checked ? '부부 동반 10% 할인' : early ? '얼리버드 10% 할인' : '';
+    const region = fields.payment_region.value;
+    const amount = (kr, us) => region === 'KR' ? kr : region === 'OVERSEAS' ? us : kr + ' / ' + us;
+    const regular = amount('₩450,000', '$330');
+    summary.querySelector('[data-regular]').textContent = regular;
+    summary.querySelector('[data-approved]').textContent = amount('₩225,000', '$165');
+    summary.querySelector('[data-declined]').textContent = discount ? amount('₩405,000', '$297') : regular;
+    summary.querySelector('[data-discount]').textContent = discount || '정가 적용';
+}
+
 function renderBasicCourseApply(submitSource, focus) {
     const cohorts = getBasicCourseCohortsForApply();
     const openCohorts = cohorts.filter((cohort) => cohort.open);
@@ -444,7 +464,7 @@ function renderBasicCourseApply(submitSource, focus) {
                         희망 기수를 선택한 뒤 신청해 주세요. 일반 신청은 접수와 결제 안내를 한 통의 메일로 보내드립니다. 한국은 원화, 해외는 USD 기준이며, 장학금을 신청하신 분은 심사 결과와 최종 금액을 안내받은 뒤 납부해 주세요.
                     </p>
 
-                    <form id="apply-form" class="space-y-5" data-submit-source="${escapeApplyAttribute(submitSource)}" data-apply-focus="enneagram_basic" onsubmit="handleApplyFormSubmit(event)">
+                    <form id="apply-form" class="space-y-5" data-submit-source="${escapeApplyAttribute(submitSource)}" data-apply-focus="enneagram_basic" onsubmit="handleApplyFormSubmit(event)" onchange="updateMinistryEstimate(this)">
                         <input type="hidden" name="category" value="성경적 에니어그램 기본과정 8주 ($330 / ₩450,000)">
 
                         <div>
@@ -520,8 +540,17 @@ function renderBasicCourseApply(submitSource, focus) {
                                 </span>
                             </label>
                             <div id="basic-course-ministry-details" class="mt-4 hidden" aria-hidden="true">
-                                <label for="apply-ministry-context" class="mb-2 block text-sm font-bold text-gray-700">사역 정보</label>
-                                <textarea name="ministry_context" rows="2" disabled data-required-when-visible class="w-full resize-none rounded-lg border border-amber-200 bg-white px-4 py-3 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-er-accent" placeholder="본인 또는 배우자의 직분, 지역, 교회·선교지·소속 단체를 간단히 적어주세요." id="apply-ministry-context"></textarea>
+                                <label for="ministry-person" class="mb-2 block text-sm font-bold text-gray-700">누가 풀타임으로 사역하시나요?</label>
+                                <select name="ministry_person" id="ministry-person" disabled data-required-when-visible class="w-full rounded-lg border bg-white px-4 py-3">
+                                    <option value="">선택해 주세요</option>
+                                    <option value="self">수강자 본인</option>
+                                    <option value="spouse">수강자의 배우자</option>
+                                </select>
+                                <label for="ministry-org" class="mt-4 mb-2 block text-sm font-bold text-gray-700">사역 중인 교회·선교단체 또는 사역지</label>
+                                <input name="ministry_org" id="ministry-org" type="text" maxlength="100" disabled data-required-when-visible class="w-full rounded-lg border bg-white px-4 py-3">
+                                <label for="apply-ministry-context" class="mt-4 mb-2 block text-sm font-bold text-gray-700">풀타임 사역 내용을 소개해 주세요</label>
+                                <p id="ministry-help" class="mb-2 text-sm leading-relaxed text-er-primary break-keep">본인 또는 배우자의 직분과 맡은 사역, 한 주 동안 어떤 일정으로 전임 사역을 하시는지 적어 주세요. 다른 분의 이름이나 연락처는 적지 않으셔도 됩니다.</p>
+                                <textarea name="ministry_context" rows="4" maxlength="700" disabled data-required-when-visible aria-describedby="ministry-help" class="w-full resize-none rounded-lg border bg-white px-4 py-3" placeholder="예) 배우자가 전임 교육목사로 주 5일 청소년부 예배와 교사 훈련, 가정 심방을 담당합니다." id="apply-ministry-context"></textarea>
                             </div>
                         </div>
 
@@ -557,7 +586,17 @@ function renderBasicCourseApply(submitSource, focus) {
 
                         <div class="rounded-lg border border-er-accentLight bg-er-base/60 p-4">
                             <p class="text-sm font-bold text-er-dark">결제 정보</p>
-                            <p class="mt-1 text-xs leading-relaxed text-er-primary break-keep">한국은 카카오뱅크 3333-37-8817302 계좌이체, 미국은 Zelle 또는 Venmo로 안내드립니다.</p>
+                            <section id="ministry-estimate" hidden aria-live="polite" class="mt-4 rounded-lg bg-white p-4 text-sm leading-relaxed text-er-dark">
+                                <h3 class="font-bold">사역자 반액 장학 · 1인 예상 수강료</h3>
+                                <dl class="mt-3 space-y-2">
+                                    <div class="flex justify-between gap-2"><dt>정가</dt><dd data-regular></dd></div>
+                                    <div class="flex justify-between gap-2 text-er-green"><dt>승인 시</dt><dd data-approved></dd></div>
+                                    <div class="flex justify-between gap-2"><dt>미승인 시</dt><dd data-declined></dd></div>
+                                </dl>
+                                <p class="mt-1 text-xs text-er-muted">미승인 시 <span data-discount></span> · 접수 시점 기준</p>
+                                <p class="mt-3 break-keep">지금은 결제수단만 선택해 주세요. 심사 결과와 최종 금액을 이메일로 받으신 후 납부해 주세요.</p>
+                            </section>
+                            <p id="basic-transfer-guide" class="mt-1 text-xs leading-relaxed text-er-primary break-keep">한국은 카카오뱅크 3333-37-8817302 계좌이체, 미국은 Zelle 또는 Venmo로 안내드립니다.</p>
                             <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                                 <div>
                                     <label for="apply-payment-region" class="mb-2 block text-sm font-bold text-gray-700">결제 지역</label>
@@ -571,9 +610,9 @@ function renderBasicCourseApply(submitSource, focus) {
                                     <label for="apply-payment-preference" class="mb-2 block text-sm font-bold text-gray-700">희망 결제수단</label>
                                     <select name="payment_preference" required class="w-full rounded-lg border border-gray-200 bg-white px-4 py-3 text-gray-700 outline-none transition-all focus:border-transparent focus:ring-2 focus:ring-er-accent" id="apply-payment-preference">
                                         <option value="" disabled selected>선택해 주세요</option>
-                                        <option value="kr_bank">한국 원화 계좌이체 · 정가 ₩450,000</option>
-                                        <option value="zelle">미국 Zelle · 정가 $330</option>
-                                        <option value="venmo">미국 Venmo · 정가 $330</option>
+                                        <option value="kr_bank">한국 원화 계좌이체</option>
+                                        <option value="zelle">미국 Zelle</option>
+                                        <option value="venmo">미국 Venmo</option>
                                     </select>
                                 </div>
                             </div>
@@ -1060,16 +1099,23 @@ function renderThankYou(payload = null) {
         `;
     }
     if (isJulyBasicCourseFocus(payload?.focus)) {
+        const ministry = receipt?.ministry === true;
+        const nextStep = ministry
+            ? '수석코치가 신청 내용을 확인하는 대로 검토하고, 심사 결과와 최종 수강료를 이메일로 안내드립니다. <strong>결과를 받기 전에는 납부하지 마세요.</strong>'
+            : receipt?.warning ? '결제 안내를 받기 전에는 납부하지 마세요.'
+            : receipt ? '신청 접수와 결제 안내가 담긴 메일을 확인해 주세요. 한국은 원화, 해외는 USD 기준으로 안내드립니다.'
+            : '일반 신청은 신청 접수와 결제 안내가 담긴 메일을 확인해 주세요. 한국은 원화, 해외는 USD 기준입니다. 사역자 반액 장학 신청자는 심사 결과를 받은 뒤 납부해 주세요.';
         return `
             <div class="min-h-screen bg-er-base px-4 py-14">
                 <div class="mx-auto max-w-md rounded-lg border border-er-accentLight bg-white p-8 text-center shadow-soft">
                     <div class="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-green-50 text-xl text-green-600">
                         <i class="fas fa-check"></i>
                     </div>
-                    <h2 class="mb-3 text-xl font-bold text-er-dark">기본과정 신청이 접수되었습니다</h2>
+                    <h2 class="mb-3 text-xl font-bold text-er-dark">${ministry ? '사역자 장학금 신청이 접수되었습니다' : '기본과정 신청이 접수되었습니다'}</h2>
+                    ${ministry ? '<p class="text-sm text-er-primary">ER 회복의 여정에 함께해 주셔서 감사합니다.</p>' : ''}
                     ${receiptHtml}
                     <p class="text-sm leading-relaxed text-er-primary break-keep">
-                        ${receipt?.warning ? '메일 발송 확인 후 결제 안내를 받으실 수 있습니다.' : '일반 신청은 신청 접수와 결제 안내가 담긴 메일을, 사역자 반액 장학 신청은 심사 대기 안내 메일을 확인해 주세요.'} 한국은 원화, 해외는 USD 기준으로 안내하며, 사역자 반액 장학을 신청하신 경우에는 심사 결과와 최종 금액을 안내받은 뒤 납부해 주세요.<br>
+                        ${nextStep}<br><br>
                         담당자가 결제 내역과 수강 가능 여부를 확인한 뒤 등록을 확정하고, <strong>강의계획안과 자기관찰보고서 작성 안내</strong>를 보내드립니다. 메일이 보이지 않으면 스팸함을 확인하거나 <a href="mailto:json@er-coaching.com" class="underline">json@er-coaching.com</a>으로 문의해 주세요.
                     </p>
                     <div class="mt-8 grid gap-3">
