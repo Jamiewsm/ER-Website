@@ -100,6 +100,12 @@ function renderCommunity() {
                 <p class="pub-caption">ER 홈페이지에 공개된 참여 후기에서 발췌했습니다. 사진은 이해를 돕기 위한 이미지입니다.</p>
             </div>
         </section>
+        <section class="pub-wrap pub-pad">
+            <div class="pub-ey">성경적 에니어그램 8주 기본과정</div>
+            <h2>수료생이 직접 남긴 이야기</h2>
+            <div id="course-stories" aria-live="polite">후기를 불러오는 중입니다.</div>
+            <a class="pub-line" href="/insights/next/#review">수료 후기 남기기 →</a>
+        </section>
     </div>
     <details class="journey" ${selected !== storyTopics[0] ? 'open' : ''}>
         <summary class="cursor-pointer text-xl font-bold">주제별 회복 이야기 더 보기</summary>
@@ -110,4 +116,43 @@ function renderCommunity() {
         <div id="story-cards" aria-live="polite">${storyCards(selected)}</div>
     </details>
     <div class="er-edition">${renderGivingInvitation()}</div>`;
+}
+
+async function loadCourseStories() {
+    const container = document.getElementById('course-stories');
+    if (!container) return;
+    try {
+        const { data, error } = await window.supabaseClient.rpc('published_course_reviews');
+        if (error) throw error;
+        container.replaceChildren();
+        if (!data.length) container.textContent = '기본과정을 마치셨나요? 일상에서 경험한 변화를 나눠 주세요.';
+        const questions = { concern: '수강 전 고민', discovery: '새롭게 발견한 나', change_story: '일상에서 달라진 장면' };
+        for (const story of data) {
+            const entries = Object.entries(questions).filter(([key]) => story[key]);
+            const expandable = entries.length > 1;
+            const card = document.createElement(expandable ? 'details' : 'article');
+            card.className = 'py-4 border-b';
+            card.style.overflowWrap = 'anywhere';
+            if (expandable) {
+                const summary = document.createElement('summary');
+                summary.className = 'cursor-pointer font-bold';
+                const quote = Array.from(story.change_story || story.discovery || story.concern);
+                const preview = quote.slice(0, 48).join('') + (quote.length > 48 ? '…' : '');
+                summary.textContent = preview;
+                card.ontoggle = () => { summary.textContent = card.open ? '후기 접기' : preview; };
+                card.append(summary);
+            }
+            for (const [key, title] of entries) {
+                const label = document.createElement('h3');
+                label.textContent = title;
+                const body = document.createElement('p');
+                body.style.whiteSpace = 'pre-wrap';
+                body.textContent = story[key];
+                card.append(label, body);
+            }
+            container.append(card);
+        }
+    } catch {
+        container.textContent = '지금은 새 후기를 불러올 수 없습니다. 잠시 후 다시 확인해 주세요.';
+    }
 }

@@ -13,20 +13,6 @@ document.querySelectorAll('[data-filter]').forEach(button => {
   };
 });
 
-if (find('#review')) {
-  const dialog = find('dialog');
-  find('#review').onclick = () => dialog.showModal();
-  dialog.onclose = () => {
-    dialog.querySelectorAll('textarea').forEach(field => { field.value = ''; });
-    find('#email').href = 'mailto:json@er-coaching.com';
-  };
-  dialog.oninput = () => {
-    const body = Array.from(dialog.querySelectorAll('textarea'), field =>
-      field.parentNode.firstChild.textContent + '\n' + field.value).join('\n\n');
-    find('#email').href = 'mailto:json@er-coaching.com?subject=기본과정%20수료%20후기&body=' + encodeURIComponent(body);
-  };
-}
-
 if (find('#gift')) {
   const cohorts = window.ERProgramCatalog?.getOpenBasicCourseCohorts() || [];
   find('#cohorts').textContent = cohorts.length ? '' : '현재 신청 가능한 기수가 없습니다.';

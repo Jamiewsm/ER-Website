@@ -148,6 +148,7 @@ function renderSection(sectionId, payload = null, options = {}) {
     }
 
     main.innerHTML = html;
+    if (sectionId === 'community') loadCourseStories();
     if (sectionId === 'apply' && payload?.apply_source === 'gift'
         && ['KR', 'OVERSEAS'].includes(payload.gift_region)
         && window.ERProgramCatalog?.getOpenBasicCourseCohorts().some(cohort => cohort.focus === payload.focus)) {
