@@ -1,4 +1,4 @@
-// 홈 — 에니어그램 기본과정 8주 모집 배너 (연 3회)
+// 홈 — 성경적 에니어그램 8주 기본과정 모집 배너 (연 3회)
 (function () {
   var BANNER_ID = 'basic-course-season-banner';
   var STORAGE_KEY = 'er_basic_course_banner_dismissed_date';
@@ -60,7 +60,7 @@
             <span class="psb-badge">모집중</span>
             <span class="psb-eyebrow">${nextCohortLabel()}</span>
           </header>
-          <h2 id="bcb-title" class="psb-title">에니어그램 기본과정 8주</h2>
+          <h2 id="bcb-title" class="psb-title">성경적 에니어그램 8주 기본과정</h2>
           <p class="psb-sub">관계 속에서 드러나는 나를 이해하는 시간</p>
           <p class="psb-lead">하나님 안에서 본래의 나로 회복되는 8주 여정입니다. 매년 봄·여름·가을 세 번 개강합니다.</p>
           <ul class="psb-meta" aria-label="기본과정 안내">

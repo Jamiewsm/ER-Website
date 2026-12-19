@@ -2004,7 +2004,7 @@
                         ? ['교회 워크숍 문의', '기관 프로그램 문의', '기업/팀 워크숍 문의', '리더 디브리핑 문의']
                 : (window.ERProgramCatalog && typeof window.ERProgramCatalog.getPaidCategoryOptions === 'function'
                     ? window.ERProgramCatalog.getPaidCategoryOptions()
-                    : ['테스트 결과지 해석상담 ($50)', '유형(Typing) 상담 ($100)', '개별 코칭 1회 ($80)', '에니어그램 기본과정 8주 ($300)', '회복 여정 4회 ($300)', '회복 여정 8회 ($480)', '부부 코칭 1회 ($220)']);
+                    : ['테스트 결과지 해석상담 ($50)', '유형(Typing) 상담 ($100)', '개별 코칭 1회 ($80)', '성경적 에니어그램 8주 기본과정 ($330 / ₩450,000)', '회복 여정 4회 ($300)', '회복 여정 8회 ($480)', '부부 코칭 1회 ($220)']);
 
             return `
                 <div class="bg-er-base min-h-screen py-20 px-4">

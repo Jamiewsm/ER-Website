@@ -98,11 +98,11 @@ function renderCoachTraining() {
                         <div class="pub-wrap pub-pad">
                             <div class="pub-ey">Growth path　 /　 단계별 안내</div>
                             <h2>지금 어디에서 시작할까요?</h2>
-                            <p class="pub-intro">에니어그램 기본과정, 101 하위유형 스터디, 선택 심화, 1년 코칭스쿨로 이어집니다. 심화 스터디 중 코칭스쿨 지원에는 101만 필수입니다.</p><br>
+                            <p class="pub-intro">성경적 에니어그램 8주 기본과정, 101 하위유형 스터디, 선택 심화, 1년 코칭스쿨로 이어집니다. 심화 스터디 중 코칭스쿨 지원에는 101만 필수입니다.</p><br>
                             <div class="pub-step">
                                 <div class="pub-label">01</div>
                                 <div>
-                                    <h3>기본과정 8주</h3>
+                                    <h3>성경적 에니어그램 8주 기본과정</h3>
                                     <small>자신을 이해하는 시간</small>
                                 </div>
                                 <div>
@@ -243,7 +243,7 @@ function renderCoachTraining() {
                     </div>
                     <p class="mt-4 text-xs text-er-muted break-keep">연말 리트릿에서 한 해를 정리하고, 다음 해 개인 훈련 목표를 수립합니다.</p>
                     <div class="mt-6 rounded-2xl bg-er-greenTint/50 border border-er-sand/60 p-5">
-                        <p class="text-sm text-er-body leading-relaxed break-keep">전문가 과정 전체를 별도 기수로 모집하거나 별도 신청을 받지 않습니다. 시작을 원하시면 현재 모집 중인 에니어그램 기본과정부터 확인해 주세요.</p>
+                        <p class="text-sm text-er-body leading-relaxed break-keep">전문가 과정 전체를 별도 기수로 모집하거나 별도 신청을 받지 않습니다. 시작을 원하시면 현재 모집 중인 성경적 에니어그램 8주 기본과정부터 확인해 주세요.</p>
                         <a href="/basic-course.html" class="mt-4 inline-flex px-6 py-3 rounded-full bg-er-green text-white text-sm font-bold hover:bg-er-greenDark transition-all">
                             현재 기본과정 안내 보기
                         </a>

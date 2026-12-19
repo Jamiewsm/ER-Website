@@ -42,3 +42,7 @@
 .bc-cohort-card[data-open="false"] {
   opacity: 0.72;
 }
+
+@media (min-width: 1101px) {
+  .er-feature.er-course { background-size: auto, cover; }
+}

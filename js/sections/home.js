@@ -145,7 +145,7 @@ function renderHome() {
         },
         {
             badge: showBasicCourseRecruitment ? '모집 중' : '모집 마감',
-            title: '성경적 에니어그램 기본과정 8주',
+            title: '성경적 에니어그램 8주 기본과정',
             text: showBasicCourseRecruitment ? '연 3회(봄·여름·가을) · 정원 8명 · 8주 온라인 과정' : '다음 기수 일정은 확정 후 안내',
             price: '한국 ₩450,000 · 미국 $330',
             image: images.background,
@@ -178,7 +178,7 @@ function renderHome() {
         {
             quote: '제 자녀를 같은 방식으로 양육하면 된다고 생각했는데, 아이마다 필요한 반응이 달라 계속 부딪혔습니다. 상담을 통해 부모의 반응 패턴과 아이들의 기질 차이를 함께 이해하면서, 각 아이에게 맞는 양육 언어를 적용할 수 있게 되었습니다.',
             person: parentingStory.person || '김OO 님',
-            label: '에니어그램 기본과정 수강',
+            label: '성경적 에니어그램 8주 기본과정 수강',
             avatar: '김'
         },
         {
@@ -289,7 +289,7 @@ function renderHome() {
                         <aside class="er-enrollment">
                             ${showBasicCourseRecruitment ? `
                                 <div class="er-ey">${cohort.eyebrow.toUpperCase()}　 /　 ${cohort.seasonKo}반 모집</div>
-                                <h3>에니어그램 8주 기본과정</h3>
+                                <h3 style="text-wrap: balance">성경적 에니어그램 8주 기본과정</h3>
                                 <p>${cohort.startShortKo} · 온라인 Zoom · 정원 8명</p>
                                 <a class="er-credential" href="/enneagram-certification/">ER에니어그램전문가 2급 자격증 과정 ↗</a>
                                 <div class="er-fees">
@@ -368,7 +368,7 @@ function renderHome() {
                     </ul>
                     <a href="/insights/">ER 인사이트 읽기 →</a>
                     <a href="#report2026">2026년 연간 사역 보고서 보기 →</a>
-                    <a href="/basic-course">2027년 8주 기본과정 보기 →</a>
+                    <a href="/basic-course">2027년 성경적 에니어그램 8주 기본과정 보기 →</a>
                 </section>
             </section>
 
