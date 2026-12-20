@@ -7,17 +7,17 @@ Git `main`, feature branch, 수동 wrangler deploy 가 서로 다를 수 있으�
 
 ---
 
-## Live state (마지막 배포 검증: 2026-12-19T15:34:42Z)
+## Live state (마지막 배포 검증: 2026-12-20T01:36:09Z)
 
 | Surface | Git ref (의도) | Live SHA / fingerprint | Deployed at (UTC) | Method | Notes |
 |---------|----------------|------------------------|-------------------|--------|-------|
-| **Site** (landing, menu, home, child-type-test shell) | `source` @ `8cb1b2d10bc28fc491e851e9ce7927851acb2c26` | source `8cb1b2d10bc28fc491e851e9ce7927851acb2c26`; live guard passed | 2026-12-19T13:05:12Z | GitHub Actions Deploy Production | guard success; [run](https://github.com/Jamiewsm/ER-Website/actions/runs/50490811934/attempts/1); auto path inference on main push |
+| **Site** (landing, menu, home, child-type-test shell) | `source` @ `5fac51aa07c6ab6fed5844482c090c3447146785` | source `5fac51aa07c6ab6fed5844482c090c3447146785`; live guard passed | 2026-12-20T01:36:09Z | GitHub Actions Deploy Production | guard success; [run](https://github.com/Jamiewsm/ER-Website/actions/runs/50565710969/attempts/1); auto path inference on main push |
 | **Test runtime** | `source` @ `1eccb6d341c915b7de1d15f7b2d0d20b29fa4200` | source `1eccb6d341c915b7de1d15f7b2d0d20b29fa4200`; live guard passed | 2026-12-06T00:58:03Z | GitHub Actions Deploy Production | guard success; [run](https://github.com/Jamiewsm/ER-Website/actions/runs/47590522022/attempts/1); merged PR #261: feat(test): typing-session accuracy proposals (Anara unfinished items) |
 | **Supabase Edge — 신청 관련 2함수** | 서버 source `968fc7be09fe42e1feed6ee7de4d609413e4bdbc` (#317); merge `decc1042caecec320f500335a41baf004d1f0400` | `submit-application` v40 / `notify-program-application` v26; ACTIVE; 사역자 장학 접수·심사 메일 구분 | submit 2026-12-19T15:34:42.614Z / notify 2026-12-19T15:34:33.289Z | Supabase MCP Edge Function 배포 | project `osdynbadhtfgoxilgmpy`; JWT false/true 보존; 웹 배포와 분리; `SCHOLARSHIP_NOTIFY_EMAIL` 미등록, 장학 알림은 기존 `APPLICATION_NOTIFY_EMAIL` 경로 |
 
 ### Drift 요약
 
-- **Site:** source `8cb1b2d10bc28fc491e851e9ce7927851acb2c26`; 2026-12-19T13:05:12Z live guard success. [배포 실행](https://github.com/Jamiewsm/ER-Website/actions/runs/50490811934/attempts/1)과 원장 PR 병합 커밋을 구분한다.
+- **Site:** source `5fac51aa07c6ab6fed5844482c090c3447146785`; 2026-12-20T01:36:09Z live guard success. [배포 실행](https://github.com/Jamiewsm/ER-Website/actions/runs/50565710969/attempts/1)과 원장 PR 병합 커밋을 구분한다.
 - **Test runtime:** source `1eccb6d341c915b7de1d15f7b2d0d20b29fa4200`; 2026-12-06T00:58:03Z test-only guard success. [배포 실행](https://github.com/Jamiewsm/ER-Website/actions/runs/47590522022/attempts/1).
 - **Supabase 신청 함수:** #317 반영 후 live `submit-application` v40 / `notify-program-application` v26. JWT false/true 유지. 사이트·테스트 runtime은 재배포하지 않음.
 - **CI ledger 저장:** 보호된 main에 직접 push하지 않고 CI 원장 PR로 저장한다. 이전 GH006 실패 기록은 아래 배포 이력에 보존한다.
@@ -130,6 +130,12 @@ Git `main`, feature branch, 수동 wrangler deploy 가 서로 다를 수 있으�
 - Source: `8cb1b2d10bc28fc491e851e9ce7927851acb2c26`. 검증 시각이며 별도 실제 upload 완료 시각을 추정하지 않는다.
 - Site job: success; Test job: skipped. 성공한 트랙만 위 표를 갱신한다.
 - [배포 및 guard 로그](https://github.com/Jamiewsm/ER-Website/actions/runs/50490811934/attempts/1), by main-push. auto path inference on main push
+
+<!-- deploy-run:https://github.com/Jamiewsm/ER-Website/actions/runs/50565710969/attempts/1 -->
+### 2026-12-20T01:36:09Z — deploy site
+- Source: `5fac51aa07c6ab6fed5844482c090c3447146785`. 검증 시각이며 별도 실제 upload 완료 시각을 추정하지 않는다.
+- Site job: success; Test job: skipped. 성공한 트랙만 위 표를 갱신한다.
+- [배포 및 guard 로그](https://github.com/Jamiewsm/ER-Website/actions/runs/50565710969/attempts/1), by main-push. auto path inference on main push
 
 ## 갱신 템플릿 (배포 후 복사)
 
