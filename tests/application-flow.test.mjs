@@ -312,12 +312,34 @@ test('basic course keeps ministry half scholarship request and ignores financial
   await a.submit({
     phone:'000', category:'성경적 에니어그램 기본과정', cohort_key:'enneagram_basic_2027_02',
     payment_region:'KR', payment_preference:'kr_bank', covenant_agree:'on',
-    is_full_time_ministry:'yes', ministry_context:'교회 사역',
+    is_full_time_ministry:'yes', ministry_person:'spouse', ministry_org:'가상교회', ministry_context:'교회 사역',
     is_scholarship_request:'yes', scholarship_context:'재정 지원 요청'
   }, 'enneagram_basic_spring');
   const message = a.requests[0].payload.message;
   assert.match(message, /^사역자 반액 장학 신청: 희망$/m);
-  assert.match(message, /^사역 정보: 교회 사역$/m);
+  assert.match(message, /^사역 정보: 배우자 · 가상교회 · 교회 사역$/m);
+  const done = a.context.renderThankYou(a.routes[0][1]);
+  assert.match(done, /사역자 장학금 신청이 접수되었습니다/);
+  assert.match(done, /결과를 받기 전에는 납부하지 마세요/);
+  assert.doesNotMatch(done, /일반 신청은/);
+  assert.doesNotMatch(a.saved.get('er_application_receipt'), /가상교회|배우자/);
   assert.doesNotMatch(message, /^장학 신청: 희망$/m);
   assert.doesNotMatch(message, /재정 상황:|전임 사역자 및 사모: 해당/);
+});
+
+test('ministry request requires person, organization and description; normal receipt omits scholarship instructions', async () => {
+  const fields = { phone:'000', category:'성경적 에니어그램 기본과정', cohort_key:'enneagram_basic_2027_02',
+    payment_region:'KR', payment_preference:'kr_bank', covenant_agree:'on' };
+  const ministry = {is_full_time_ministry:'yes', ministry_person:'self', ministry_org:'가상교회', ministry_context:'전임 교육목사'};
+  for (const key of ['ministry_person', 'ministry_org', 'ministry_context']) {
+    const a = app({open:true});
+    await a.submit({...fields, ...ministry, [key]:' '}, 'enneagram_basic_spring');
+    assert.equal(a.requests.length, 0);
+    assert.match(a.nodes.get('apply-submit-status').textContent, /풀타임 사역 내용/);
+  }
+  const a = app({open:true});
+  await a.submit(fields, 'enneagram_basic_spring');
+  const page = a.context.renderThankYou(a.routes[0][1]);
+  assert.match(page, /신청 접수와 결제 안내/);
+  assert.doesNotMatch(page, /장학|심사 결과/);
 });

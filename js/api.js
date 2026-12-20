@@ -186,6 +186,8 @@ async function handleApplySubmit(event, source, successPayload) {
   var installmentPreference = (formData.get('installment_preference') || '').toString().trim();
   var oneLine = function (value) { return String(value || '').replace(/\s*[\r\n]+\s*/g, ' ').trim(); };
   var isFullTimeMinistry = Boolean(formData.get('is_full_time_ministry'));
+  var ministryPerson = formData.get('ministry_person');
+  var ministryOrg = oneLine(formData.get('ministry_org'));
   var ministryContext = oneLine(formData.get('ministry_context'));
   var isCoupleApplication = Boolean(formData.get('is_couple_application'));
   var spouseName = oneLine(formData.get('spouse_name'));
@@ -207,7 +209,7 @@ async function handleApplySubmit(event, source, successPayload) {
   if (isFullTimeMinistry) {
     // Request head-coach review; do not use the legacy marker that auto-awarded a discount.
     extraLines.push('사역자 반액 장학 신청: 희망');
-    if (ministryContext) extraLines.push('사역 정보: ' + ministryContext);
+    extraLines.push('사역 정보: ' + (ministryPerson === 'spouse' ? '배우자' : '본인') + ' · ' + ministryOrg + ' · ' + ministryContext);
   }
   if (isCoupleApplication) {
     extraLines.push('부부 동반 신청: 해당');
@@ -299,9 +301,9 @@ async function handleApplySubmit(event, source, successPayload) {
     }
     return;
   }
-  if (isBasicCourseApplication && isFullTimeMinistry && !ministryContext) {
-    if (!setApplySubmitStatus('사역 정보를 입력해 주세요.', 'error')) {
-      alert('사역 정보를 입력해 주세요.');
+  if (isBasicCourseApplication && isFullTimeMinistry && (!ministryContext || !ministryOrg || !['self', 'spouse'].includes(ministryPerson))) {
+    if (!setApplySubmitStatus('사역자, 교회·단체 또는 사역지, 풀타임 사역 내용을 모두 입력해 주세요.', 'error')) {
+      alert('사역자, 교회·단체 또는 사역지, 풀타임 사역 내용을 모두 입력해 주세요.');
     }
     return;
   }
@@ -380,6 +382,7 @@ async function handleApplySubmit(event, source, successPayload) {
       throw new Error('application_result_uncertain');
     }
     var receipt = { id: result.id, warning: typeof result.warning === 'string' ? result.warning : '' };
+    if (isBasicCourseApplication) receipt.ministry = isFullTimeMinistry;
     try {
       sessionStorage.setItem('er_application_receipt', JSON.stringify({ receipt: receipt, focus: String(successPayload?.focus || ''), savedAt: Date.now() }));
     } catch (_) {}
