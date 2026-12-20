@@ -7,19 +7,19 @@ Git `main`, feature branch, 수동 wrangler deploy 가 서로 다를 수 있으�
 
 ---
 
-## Live state (마지막 배포 검증: 2026-12-20T01:36:09Z)
+## Live state (마지막 배포 검증: 2026-12-20T07:05:17Z)
 
 | Surface | Git ref (의도) | Live SHA / fingerprint | Deployed at (UTC) | Method | Notes |
 |---------|----------------|------------------------|-------------------|--------|-------|
 | **Site** (landing, menu, home, child-type-test shell) | `source` @ `5fac51aa07c6ab6fed5844482c090c3447146785` | source `5fac51aa07c6ab6fed5844482c090c3447146785`; live guard passed | 2026-12-20T01:36:09Z | GitHub Actions Deploy Production | guard success; [run](https://github.com/Jamiewsm/ER-Website/actions/runs/50565710969/attempts/1); auto path inference on main push |
 | **Test runtime** | `source` @ `1eccb6d341c915b7de1d15f7b2d0d20b29fa4200` | source `1eccb6d341c915b7de1d15f7b2d0d20b29fa4200`; live guard passed | 2026-12-06T00:58:03Z | GitHub Actions Deploy Production | guard success; [run](https://github.com/Jamiewsm/ER-Website/actions/runs/47590522022/attempts/1); merged PR #261: feat(test): typing-session accuracy proposals (Anara unfinished items) |
-| **Supabase Edge — 신청 관련 2함수** | 서버 source `968fc7be09fe42e1feed6ee7de4d609413e4bdbc` (#317); merge `decc1042caecec320f500335a41baf004d1f0400` | `submit-application` v40 / `notify-program-application` v26; ACTIVE; 사역자 장학 접수·심사 메일 구분 | submit 2026-12-19T15:34:42.614Z / notify 2026-12-19T15:34:33.289Z | Supabase MCP Edge Function 배포 | project `osdynbadhtfgoxilgmpy`; JWT false/true 보존; 웹 배포와 분리; `SCHOLARSHIP_NOTIFY_EMAIL` 미등록, 장학 알림은 기존 `APPLICATION_NOTIFY_EMAIL` 경로 |
+| **Supabase Edge — 신청 관련 2함수** | 서버 source `0696f7dd5b20b7f8cfe7fc73a19e11e78b0e807f` (#321); merge `61c9f8b3635d7da19d37f62b7108b7e367c37426` | `submit-application` v41 / `notify-program-application` v27; ACTIVE; 새 사역자 반액 신청 운영 메일 간결화 | submit 2026-12-20T07:05:17.418Z / notify 2026-12-20T07:05:10.296Z | Supabase MCP Edge Function 배포 | project `osdynbadhtfgoxilgmpy`; JWT false/true 보존; 웹 배포와 분리; `SCHOLARSHIP_NOTIFY_EMAIL` 미등록, 장학 알림은 기존 `APPLICATION_NOTIFY_EMAIL` 경로 |
 
 ### Drift 요약
 
 - **Site:** source `5fac51aa07c6ab6fed5844482c090c3447146785`; 2026-12-20T01:36:09Z live guard success. [배포 실행](https://github.com/Jamiewsm/ER-Website/actions/runs/50565710969/attempts/1)과 원장 PR 병합 커밋을 구분한다.
 - **Test runtime:** source `1eccb6d341c915b7de1d15f7b2d0d20b29fa4200`; 2026-12-06T00:58:03Z test-only guard success. [배포 실행](https://github.com/Jamiewsm/ER-Website/actions/runs/47590522022/attempts/1).
-- **Supabase 신청 함수:** #317 반영 후 live `submit-application` v40 / `notify-program-application` v26. JWT false/true 유지. 사이트·테스트 runtime은 재배포하지 않음.
+- **Supabase 신청 함수:** #321 반영 후 live `submit-application` v41 / `notify-program-application` v27. JWT false/true 유지. 사이트·테스트 runtime은 재배포하지 않음.
 - **CI ledger 저장:** 보호된 main에 직접 push하지 않고 CI 원장 PR로 저장한다. 이전 GH006 실패 기록은 아래 배포 이력에 보존한다.
 - **과거 사고 패턴:** full deploy / `.assetsignore` test 제외로 test 404 가능 → bundle prune + assetsignore 수정 (#67).
 
@@ -115,6 +115,15 @@ Git `main`, feature branch, 수동 wrangler deploy 가 서로 다를 수 있으�
 - Source: `16e9ff4b8869597cb9b865afc2dea50454152905`. 검증 시각이며 별도 실제 upload 완료 시각을 추정하지 않는다.
 - Site job: success; Test job: skipped. 성공한 트랙만 위 표를 갱신한다.
 - [배포 및 guard 로그](https://github.com/Jamiewsm/ER-Website/actions/runs/50313796118/attempts/1), by cursor. Recovery after #304 merge: Deploy Production cancelled by concurrency; need site deploy + ledger for 16e9ff4
+
+### 2026-12-20T07:05:17Z — supabase #321 사역자 장학 운영 메일 문구
+- Source: `0696f7dd5b20b7f8cfe7fc73a19e11e78b0e807f`, merge `61c9f8b3635d7da19d37f62b7108b7e367c37426` ([PR #321](https://github.com/Jamiewsm/ER-Website/pull/321)).
+- Auto Deploy On Merge [run 50594446671](https://github.com/Jamiewsm/ER-Website/actions/runs/50594446671): track `skip` (supabase-only). Site/Test job 없음.
+- Supabase MCP: notify v26→v27 (2026-12-20T07:05:10.296Z, JWT true) 후 submit v40→v41 (2026-12-20T07:05:17.418Z, JWT false), ACTIVE.
+- 배포 후 `get_edge_function`으로 notify 6파일 / submit 7파일을 main source와 대조해 일치.
+- SHA-256: submit index `cd846d6221101e338ca6a36ff69d12a8a12de99536e703edc85ec8e6fa3d5c03`; notify index `84e69de3fe4e4ef5adadc3e7fb07c460daa3d887126dd8590d9025eb8a61d894`; email-templates `2a4edc8a5e67cc23c06a05d83e1d8299575e19bc79cbe25b8d216bb844b75ae2`; program-pricing `e70ff13253191feddc08bcc67934097246f5ba4ce697cca4c97f7b4b2f49cd81`.
+- 운영 확인: submit OPTIONS 200, notify 무인증 POST 401. 실제 신청·메일 발송 없음. live site cache-bust `20261220-ministry`와 premium test marker 유지.
+- 수신처: `SCHOLARSHIP_NOTIFY_EMAIL`을 새로 등록하지 않음. 장학 대기 알림은 기존 `APPLICATION_NOTIFY_EMAIL`(미설정 시 `json@er-coaching.com`)을 사용.
 
 ### 2026-12-19T15:34:42Z — supabase #317 사역자 장학 메일
 - Source: `968fc7be09fe42e1feed6ee7de4d609413e4bdbc`, merge `decc1042caecec320f500335a41baf004d1f0400` ([PR #317](https://github.com/Jamiewsm/ER-Website/pull/317)).
