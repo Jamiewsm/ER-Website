@@ -710,8 +710,20 @@ test('장학 접수 시 얼리버드 기간에도 납부 안내를 보류한다'
   assert.equal((await h.invoke()).status, 200);
   assert.equal(h.calls.inserts[0].payment_amount_krw, null);
   assert.ok(h.calls.emails[0].html.includes('장학 신청 있음'));
+  assert.doesNotMatch(h.calls.emails[0].html, /구형 사역자 표시|사역자 반액 장학금 신청/);
   assert.doesNotMatch(h.calls.emails[1].html, /할인 적용|결제 방법/);
   assert.match(h.calls.emails[1].html, /장학 신청 안내/);
+});
+
+test('사역자 반액 신청 운영 메일은 사역 정보 확인만 안내하고 구형 표시 문구는 넣지 않는다', async () => {
+  const h = loadIntake({ message: header(ministryRequest) }, { now: Date.parse(duringEarlyBird) });
+  assert.equal((await h.invoke()).status, 200);
+  const html = h.calls.emails[0].html;
+  assert.match(h.calls.emails[0].subject, /장학 심사 요청/);
+  assert.match(html, /사역자 반액 장학금 신청/);
+  assert.match(html, /신청자의 사역 정보를 확인하신 후 장학금 승인 여부를 결정해 주세요/);
+  assert.match(html, /코치 포털에서 장학 심사하기/);
+  assert.doesNotMatch(html, /구형 사역자 표시|장학 신청 있음/);
 });
 
 for (const [decision, message, amount] of [
@@ -745,6 +757,8 @@ for (const [decision, message, amount] of [
     assert.doesNotMatch(html, /가상 사정|사역자 50% 할인/);
     if (message === ministryRequest) {
       assert.match(intake.calls.emails[0].subject, /장학 심사 요청/);
+      assert.match(intake.calls.emails[0].html, /사역자 반액 장학금 신청/);
+      assert.doesNotMatch(intake.calls.emails[0].html, /구형 사역자 표시/);
       assert.ok(intake.calls.emails[0].html.includes('https://coach.er-coaching.com/admin'));
       assert.equal(intake.calls.emails[1].subject, '[ER] 사역자 장학금 신청이 접수되었습니다');
       assert.match(intake.calls.emails[1].html, /심사 결과를 받기 전에는 납부하지 마세요/);

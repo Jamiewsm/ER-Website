@@ -285,6 +285,7 @@ Deno.serve(async (req) => {
           installmentPreference: installmentPreference || undefined,
           pricing: pending ? undefined : pricing || undefined,
           scholarshipRequested: pending,
+          ministryScholarship: ministry,
         }),
       });
     } catch (emailErr) {

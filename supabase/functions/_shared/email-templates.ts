@@ -18,6 +18,7 @@ export function adminApplicationNoticeHtml(input: {
   installmentPreference?: string;
   pricing?: CoursePricingInfo;
   scholarshipRequested?: boolean;
+  ministryScholarship?: boolean;
 }): string {
   const lines = [
     `<p><strong>신규 신청</strong> (${escapeHtml(input.programKey)})</p>`,
@@ -29,7 +30,11 @@ export function adminApplicationNoticeHtml(input: {
     input.pricing
       ? `<p>안내 금액: <strong>${input.paymentRegion === 'KR' ? `₩${formatKrw(input.pricing.amountKrw)}` : `$${input.pricing.amountUsd}`}</strong></p>${courseDiscountHtml(input.pricing, input.paymentRegion === 'KR')}`
       : '',
-    input.scholarshipRequested ? '<p><strong>장학 신청 있음</strong> — 코치 포털에서 ‘장학 심사’를 선택하고 신청 내용을 검토해 주세요. 구형 사역자 표시는 신청 의사를 별도로 확인해 주세요.</p><p><a href="https://coach.er-coaching.com/admin">코치 포털에서 장학 심사하기 →</a></p>' : '',
+    input.ministryScholarship
+      ? '<p><strong>사역자 반액 장학금 신청</strong></p><p>신청자의 사역 정보를 확인하신 후 장학금 승인 여부를 결정해 주세요.</p><p><a href="https://coach.er-coaching.com/admin">코치 포털에서 장학 심사하기 →</a></p>'
+      : input.scholarshipRequested
+        ? '<p><strong>장학 신청 있음</strong> — 코치 포털에서 ‘장학 심사’를 선택하고 신청 내용을 검토해 주세요.</p><p><a href="https://coach.er-coaching.com/admin">코치 포털에서 장학 심사하기 →</a></p>'
+        : '',
     `<p>유입: ${escapeHtml(input.source || '-')}</p>`,
     `<pre style="white-space:pre-wrap;font-family:inherit">${escapeHtml(input.message || '(없음)')}</pre>`,
     `<p style="color:#666;font-size:12px">ID: ${escapeHtml(input.applicationId)}</p>`,
