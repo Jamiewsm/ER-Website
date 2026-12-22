@@ -448,7 +448,7 @@ function renderBasicCourseApply(submitSource, focus) {
                             <div class="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-er-accentLight pt-4 text-sm text-er-dark">
                                 <p><span class="block text-[11px] text-er-muted">기간</span>${periodLabel}</p>
                                 <p><span class="block text-[11px] text-er-muted">방식</span>온라인 Zoom</p>
-                                <p><span class="block text-[11px] text-er-muted">구성</span>교재 + 강의 + 1:1 멘토링</p>
+                                <p><span class="block text-[11px] text-er-muted">구성</span>교재 + 강의 + 1:1 멘토링 총 5회</p>
                                 <p><span class="block text-[11px] text-er-muted">정원</span>8명</p>
                                 <p class="col-span-2"><span class="block text-[11px] text-er-muted">정가</span>한국 계좌이체 ₩450,000 · 미국 Zelle·Venmo $330</p>
                                 <p class="col-span-2"><span class="block text-[11px] text-er-muted">요일·시간</span>참여자 희망 시간대를 모아 조율합니다</p>

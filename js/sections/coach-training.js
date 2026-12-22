@@ -107,7 +107,7 @@ function renderCoachTraining() {
                                 </div>
                                 <div>
                                     <p>내가 어떤 상황에서 마음을 닫는지, 비슷한 갈등을 왜 반복하는지 실제 경험을 통해 살핍니다.</p>
-                                    <div class="pub-prompt">온라인 강의와 매주 1:1 멘토링 · 수료 후 2급 검정 응시 가능</div>
+                                    <div class="pub-prompt">온라인 강의와 1:1 멘토링 총 5회 · 수료 후 2급 검정 응시 가능</div>
                                     <a class="pub-line" href="/basic-course">기본과정 일정 보기 →</a>
                                 </div>
                             </div>

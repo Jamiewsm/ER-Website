@@ -198,7 +198,7 @@ function renderHome() {
     const footerBenefits = [
         { title: '기독교적 인간 이해', text: '복음 안에서 나를 돌아보는 시간' },
         { title: '소수 정예 교육', text: '기본과정 한 반 정원 8명' },
-        { title: '매주 1:1 멘토링', text: '8주간 코치와 함께하는 8시간' },
+        { title: '1:1 멘토링 총 5회', text: '8주 동안 코치와 회당 1시간씩' },
         { title: '수료 후 성장 과정', text: '심화학습에서 코치 훈련까지' }
     ];
 
