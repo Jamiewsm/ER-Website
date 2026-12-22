@@ -293,7 +293,7 @@
       track: 'paid',
       focus: 'enneagram_basic',
       featured: true,
-      outcome: '연 3회(봄·여름·가을) · 정원 8명 · 8주 온라인 + 1:1 멘토링 · 요일·시간은 참여자와 조율',
+      outcome: '연 3회(봄·여름·가을) · 정원 8명 · 8주 온라인 + 1:1 멘토링 총 5회 · 요일·시간은 참여자와 조율',
       reasonPrimary: '무료 진단 결과를 체계적인 8주 학습으로 확장하기 좋은 시점입니다.',
       reasonSecondary: '9유형의 핵심 동기와 회복 관점을 깊이 배우기 좋습니다.',
       applyMessage: '성경적 에니어그램 8주 기본과정 신청합니다.'

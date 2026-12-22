@@ -139,8 +139,17 @@ test('기본과정 상단에 정가를 먼저 표시하고 2급 자격 취득 �
   assert.match(hero, /정가 ₩450,000 \/ \$330[\s\S]*er-course-offer/);
   assert.match(landing, /얼리버드 10% 할인 · ₩405,000 \/ \$297/);
   assert.match(hero, /ER에니어그램전문가 2급 자격증 과정/);
-  assert.match(hero, /수료 후 2급 검정에 합격/);
-  assert.match(hero, /등록 민간자격.*2026-008332.*국가공인 자격이 아닙니다/);
-  assert.match(hero, /검정료 ₩30,000 별도/);
+  assert.match(hero, /href="#credential"/);
+  const credential = landing.split('<div id="credential">')[1].split('</section>')[0];
+  assert.match(credential, /수료 후 2급 검정에 합격/);
+  assert.match(credential, /등록 민간자격[\s\S]*2026-008332[\s\S]*국가공인 자격이 아닙니다/);
+  assert.match(credential, /검정료 ₩30,000 별도/);
   assert.match(apply, /정가 ₩450,000 \/ \$330[\s\S]*\$\{earlyBirdNote\}/);
+});
+
+test('기본과정은 8주 동안 멘토링 총 5회로 안내한다', () => {
+  for (const source of [landing, home, apply, catalog, read('insights/gift/index.html'), read('insights/share/index.html'), read('js/sections/coach-training.js')]) {
+    assert.match(source, /1:1 멘토링 총 5회/);
+    assert.doesNotMatch(source, /매주 1:1 멘토링|멘토링 8시간/);
+  }
 });

@@ -62,7 +62,7 @@ function basicCourseInvitation(question = '같은 행동에도 다른 마음이 
             <h2>성경적 에니어그램 8주 기본과정</h2>
             <p>${question}</p>
             <p>아홉 유형의 이야기를 통해 나를 움직이는 마음을 살피고, 매주 코치와 함께 내 삶의 한 장면을 돌아봅니다.</p>
-            <div class="course-facts"><span>온라인 Zoom</span><span>정원 8명</span><span>매주 1:1 멘토링</span></div>
+            <div class="course-facts"><span>온라인 Zoom</span><span>정원 8명</span><span>1:1 멘토링 총 5회</span></div>
             <a href="/basic-course" class="journey-action">8주 과정과 일정 보기　→</a>
         </div>
     </section>`;

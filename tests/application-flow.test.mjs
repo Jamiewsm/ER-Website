@@ -257,7 +257,7 @@ test('each public type has a scene, practice and basic course invitation without
     assert.match(panel, /오늘 해볼 한 가지/);
     assert.match(panel, /href="\/basic-course"/);
     assert.match(panel, /<h2>성경적 에니어그램 8주 기본과정<\/h2>/);
-    assert.match(panel, /정원 8명.*매주 1:1 멘토링/);
+    assert.match(panel, /정원 8명.*1:1 멘토링 총 5회/);
     panels.add(panel.match(/<p>([^<]+[?])<\/p>/)[1]);
   }
   assert.equal(panels.size, 9);
