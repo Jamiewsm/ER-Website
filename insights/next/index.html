@@ -12,9 +12,11 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://er-coaching.com/insights/cards/basic.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/insights/style.css">
+<link rel="stylesheet" href="/insights/style.css?v=20261219-reviews">
 
-<script defer src="/insights/site.js"></script>
+<script defer src="/js/config.js"></script>
+<script defer src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"></script>
+<script defer src="/insights/review.js"></script>
 </head>
 <body>
 <nav class="wrap"><a href="/"><img src="/ER-logo-header.png" width="76" alt="ER 홈"></a>
@@ -42,7 +44,7 @@
 <h3>회복 이야기 나누기</h3>
 <p>수료 전과 지금, 내 일상에서 달라진 작은 장면을 글로 남겨 보세요.</p>
 <div class=row>
-<button class="line" id="review">수료 후기 써 보기 →</button></div></div></article>
+<button class="line" id="review">수료 후기 남기기 →</button></div></div></article>
 <article><img alt="" src="/assets/er-visual/home-couple-1100.webp">
 <div><em>03</em>
 <h3>소중한 사람에게 소개하기</h3>
@@ -55,19 +57,24 @@
 <h3>다음 한 사람 돕기</h3>
 <p>경제적 부담으로 참여를 망설이는 사역자와 재정 지원이 필요한 분들의 배움을 응원해 주세요.</p>
 <div class=row>
-<a class=line href="/#support">장학 후원 안내 ↗</a></div></div></article></div></section><dialog><form method="dialog">
-<button>닫기 ×</button></form>
-<h2>회복 이야기 남기기</h2>
-
-<p>실명이나 타인의 개인정보는 제외해 주세요. 공개 여부와 익명 표기는 별도 동의를 받습니다. 창을 닫으면 작성 내용은 사라집니다.</p>
-
-<label>수강 전 어떤 고민이 있었나요?<textarea maxlength="250"></textarea></label>
-
-<label>새롭게 발견한 내 모습은 무엇인가요?<textarea maxlength="250"></textarea></label>
-
-<label>일상에서 달라진 한 장면이 있나요?<textarea maxlength="250"></textarea></label>
-
-<a class="solid" id="email" href="mailto:json@er-coaching.com">메일 앱에서 검토하기 →</a></dialog>
+<a class=line href="/#support">장학 후원 안내 ↗</a></div></div></article></div></section><dialog aria-labelledby="review-title">
+<button class="close" type="button">닫기 ×</button>
+<h2 id="review-title">수료 후기 남기기</h2>
+<form id="review-form">
+<p>기본과정에서 경험한 변화를 한 가지 이상 적어 주세요. 각 답변은 250자까지 쓸 수 있습니다. 이름과 연락처, 다른 사람을 알아볼 수 있는 내용은 빼 주세요.</p>
+<label>수강 전 어떤 고민이 있었나요?<textarea name="concern" maxlength="250"></textarea></label>
+<label>새롭게 발견한 내 모습은 무엇인가요?<textarea name="discovery" maxlength="250"></textarea></label>
+<label>일상에서 달라진 한 장면이 있나요?<textarea name="change_story" maxlength="250"></textarea></label>
+<div class="review-consent">
+<label><input name="consent" type="checkbox"> 익명 공개에 동의합니다 (선택)</label>
+<p>동의하지 않아도 제출할 수 있으며 헤드코치만 확인합니다. 동의하면 검토 후 작성한 답변 전체가 홈페이지 ‘회복 이야기’에 익명으로 게시될 수 있습니다.</p>
+</div>
+<div id="review-check"></div>
+<button type="button" class="line" id="review-retry" hidden>보안 확인 다시 시도</button>
+<button type="submit" class="solid" disabled>후기 제출하기</button>
+</form>
+<p role="status" id="review-status" tabindex="-1"></p>
+</dialog>
 </main>
 </body>
 </html>
