@@ -49,6 +49,22 @@ test('real source builder bounds track and focus, including direct callers', () 
   assert.equal(app.buildApplySubmitSource('paid', 'result_consult', 'test'), 'test');
 });
 
+test('funnel sources used by site links are kept, unknown values are still dropped', () => {
+  const app = renderer();
+  const used = [
+    'nav_couple', 'nav_org', 'home_hero_offer', 'home_relationship_couple',
+    'landing_hero', 'landing_cta', 'landing_cohort_spring', 'landing_cohort_summer', 'landing_cohort_autumn',
+    'report_next_step', 'report_footer', 'workshop_waitlist', 'gift',
+    'naver_blog', 'threads', 'youtube'
+  ];
+  for (const source of used) {
+    assert.equal(app.normalizeApplyAttribution(source), source);
+  }
+  assert.equal(app.normalizeApplyAttribution('not_a_channel'), '');
+  assert.equal(app.buildApplySubmitSource('paid', 'enneagram_basic_spring', 'home_hero_offer'), 'paid:enneagram_basic_spring:home_hero_offer');
+  assert.equal(app.buildApplySubmitSource('paid', 'enneagram_basic_spring', 'naver_blog'), 'paid:enneagram_basic_spring:naver_blog');
+});
+
 test('dedicated form renderers never interpolate source into executable handlers', () => {
   const app = renderer();
   for (const render of [source => app.renderOrganizationProgramApply(source, 'parenting_seminar'), app.renderBasicCourseApply]) {

@@ -115,6 +115,13 @@ test('root Worker excludes the local CSS build tools and source', () => {
   }
 });
 
+test('root Worker excludes internal docs, ops, and scratch files while keeping design tokens public', () => {
+  const assetsIgnore = readFileSync(assetsIgnorePath, 'utf8').split(/\r?\n/);
+  for (const pattern of ['*.md', '*.sql', '*.bak', 'output/**', 'plugins/**', 'ops/**', 'design-system/**', '!design-system/tokens.css']) {
+    assert.ok(assetsIgnore.includes(pattern), `${pattern} must be in .assetsignore`);
+  }
+});
+
 test('live deployment verifier passes required production markers and fails missing test markers', () => {
   const goodRoot = makeVerifyFixture();
   const good = execFileSync(process.execPath, [
