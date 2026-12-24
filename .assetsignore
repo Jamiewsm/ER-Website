@@ -18,3 +18,15 @@ supabase/**
 .mcp-**
 .deploy-**
 .tmp-**
+
+# Internal docs, notes, ops and scratch files — never public assets
+*.md
+*.sql
+*.bak
+.gitignore
+wrangler.toml
+output/**
+plugins/**
+ops/**
+design-system/**
+!design-system/tokens.css

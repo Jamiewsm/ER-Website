@@ -1,4 +1,6 @@
 body { font-family: 'Pretendard Variable', Pretendard, system-ui, -apple-system, sans-serif; background:#FBFAF5; color:#30322D; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+/* .hidden 안전망 — Tailwind Play CDN(test.html)이 늦게 오거나 차단되어도 숨김 영역이 보이지 않게 한다. JS는 classList로 hidden을 토글한다. */
+.hidden { display: none !important; }
 .radio-btn:checked + label { background:var(--er-report-gold); color:#fff; border-color:var(--er-report-gold); }
 .radio-btn:focus-visible + label { outline: 2px solid #657453; outline-offset: 2px; }
 .smooth { transition: all .25s ease; }

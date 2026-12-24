@@ -717,11 +717,27 @@ const APPLY_ATTRIBUTION_SOURCES = new Set([
     'home_programs',
     'notice',
     'instagram',
+    'naver_blog',
+    'threads',
+    'youtube',
     'magazine',
     'child_type_test',
     'parenting',
     'workshop_unavailable',
-    'seminar_to_counseling'
+    'seminar_to_counseling',
+    'gift',
+    'nav_couple',
+    'nav_org',
+    'home_hero_offer',
+    'home_relationship_couple',
+    'landing_hero',
+    'landing_cta',
+    'landing_cohort_spring',
+    'landing_cohort_summer',
+    'landing_cohort_autumn',
+    'report_next_step',
+    'report_footer',
+    'workshop_waitlist'
 ]);
 
 const APPLY_TRACKS = new Set(['paid', 'org', 'ministry', 'support']);
